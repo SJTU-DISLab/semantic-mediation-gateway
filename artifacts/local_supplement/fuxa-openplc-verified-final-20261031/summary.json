@@ -1,0 +1,27 @@
+{
+  "passed": 51,
+  "checks": 51,
+  "training": {
+    "training": 384,
+    "calibration": 192,
+    "test_unit": 1,
+    "separation": "training units 10..17, calibration 30..33; OpenPLC exposes unit 1 only. Confirmation registers 1028..1031 and values 29/71/113 are disjoint from diagnostic registers 1024..1027/values 13/47/101; confirmation values excluded from generated training/calibration writes",
+    "scope": "generated protocol training; independent real FUXA driver evaluation, not industrial-trace learning"
+  },
+  "application_source_churn": {
+    "native": 0,
+    "sdk": 7,
+    "rules": 0,
+    "learned": 0
+  },
+  "sdk_call_sites": 3,
+  "sdk_dependency_files": 1,
+  "additional_implementation_nonblank_lines": {
+    "experiments\\opensource\\fuxa-sdk.js": 39,
+    "experiments\\opensource\\explicit_bridge.py": 45,
+    "src\\intent_gateway\\native_modbus.py": 154
+  },
+  "fuxa_image_version": "1.3.5-2968",
+  "source_normalized_sha256": "a3fa0967642a299d4bdd4e3f5dc417fbd064454209676c7f1f9eff026cba0c11",
+  "maintenance_result": "all three integrations reuse their driver/agent without source edits; common FUXA configuration changes remain necessary"
+}

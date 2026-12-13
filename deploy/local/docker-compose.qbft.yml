@@ -1,0 +1,189 @@
+name: tii-prototype
+
+x-besu-common: &besu-common
+  image: hyperledger/besu:24.12.2
+  restart: unless-stopped
+  environment:
+    BESU_OPTS: "-Xms256m -Xmx384m -XX:MaxDirectMemorySize=96m"
+  mem_limit: 512m
+  mem_reservation: 384m
+  cpus: 0.75
+  stop_grace_period: 30s
+  depends_on:
+    qbft-init:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/127.0.0.1/30303'"]
+    interval: 5s
+    timeout: 3s
+    retries: 24
+    start_period: 15s
+  networks:
+    qbft-net: {}
+
+services:
+  qbft-init:
+    image: hyperledger/besu:24.12.2
+    restart: "no"
+    entrypoint: ["/bin/sh", "/config/init-qbft.sh"]
+    volumes:
+      - ./qbft/qbftConfigFile.json:/config/qbftConfigFile.json:ro
+      - ./qbft/init-qbft.sh:/config/init-qbft.sh:ro
+      - qbft-network:/network
+    mem_limit: 256m
+    cpus: 0.50
+    networks:
+      qbft-net:
+        ipv4_address: 172.29.10.10
+
+  validator-1:
+    <<: *besu-common
+    hostname: validator-1
+    command:
+      - --genesis-file=/network/genesis.json
+      - --data-path=/opt/besu/data
+      - --node-private-key-file=/network/validator-1/key
+      - --static-nodes-file=/network/static-nodes.json
+      - --discovery-enabled=false
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --sync-mode=FULL
+      - --sync-min-peers=1
+      - --data-storage-format=FOREST
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT
+      - --rpc-http-cors-origins=*
+      - --rpc-ws-enabled=true
+      - --rpc-ws-host=0.0.0.0
+      - --rpc-ws-port=8546
+      - --rpc-ws-api=ETH,NET,WEB3,QBFT
+      - --host-allowlist=*
+      - --logging=INFO
+    ports:
+      - "127.0.0.1:${QBFT_RPC_PORT:-18545}:8545"
+      - "127.0.0.1:${QBFT_WS_PORT:-8546}:8546"
+    volumes:
+      - qbft-network:/network
+      - validator-1-data:/opt/besu/data
+    networks:
+      qbft-net:
+        ipv4_address: 172.29.10.11
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/127.0.0.1/8545'"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 15s
+
+  validator-2:
+    <<: *besu-common
+    hostname: validator-2
+    command:
+      - --genesis-file=/network/genesis.json
+      - --data-path=/opt/besu/data
+      - --node-private-key-file=/network/validator-2/key
+      - --static-nodes-file=/network/static-nodes.json
+      - --discovery-enabled=false
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --sync-mode=FULL
+      - --sync-min-peers=1
+      - --data-storage-format=FOREST
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT
+      - --host-allowlist=*
+      - --logging=INFO
+    ports:
+      - "127.0.0.1:${QBFT_RPC_PORT_2:-18546}:8545"
+    volumes:
+      - qbft-network:/network
+      - validator-2-data:/opt/besu/data
+    networks:
+      qbft-net:
+        ipv4_address: 172.29.10.12
+
+  validator-3:
+    <<: *besu-common
+    hostname: validator-3
+    command:
+      - --genesis-file=/network/genesis.json
+      - --data-path=/opt/besu/data
+      - --node-private-key-file=/network/validator-3/key
+      - --static-nodes-file=/network/static-nodes.json
+      - --discovery-enabled=false
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --sync-mode=FULL
+      - --sync-min-peers=1
+      - --data-storage-format=FOREST
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT
+      - --host-allowlist=*
+      - --logging=INFO
+    ports:
+      - "127.0.0.1:${QBFT_RPC_PORT_3:-18547}:8545"
+    volumes:
+      - qbft-network:/network
+      - validator-3-data:/opt/besu/data
+    networks:
+      qbft-net:
+        ipv4_address: 172.29.10.13
+
+  validator-4:
+    <<: *besu-common
+    hostname: validator-4
+    command:
+      - --genesis-file=/network/genesis.json
+      - --data-path=/opt/besu/data
+      - --node-private-key-file=/network/validator-4/key
+      - --static-nodes-file=/network/static-nodes.json
+      - --discovery-enabled=false
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --sync-mode=FULL
+      - --sync-min-peers=1
+      - --data-storage-format=FOREST
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT
+      - --host-allowlist=*
+      - --logging=INFO
+    ports:
+      - "127.0.0.1:${QBFT_RPC_PORT_4:-18548}:8545"
+    volumes:
+      - qbft-network:/network
+      - validator-4-data:/opt/besu/data
+    networks:
+      qbft-net:
+        ipv4_address: 172.29.10.14
+
+volumes:
+  qbft-network:
+    name: tii-qbft-network-config
+  validator-1-data:
+    name: tii-validator-1-data
+  validator-2-data:
+    name: tii-validator-2-data
+  validator-3-data:
+    name: tii-validator-3-data
+  validator-4-data:
+    name: tii-validator-4-data
+
+networks:
+  qbft-net:
+    name: tii-qbft-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.10.0/24

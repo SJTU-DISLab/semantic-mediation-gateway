@@ -1,0 +1,152 @@
+{
+  "memory": {
+    "business_requests": 36,
+    "batch_items": 8,
+    "receipts_verified": 41,
+    "policy_denials": 3,
+    "recovery_checks": 3,
+    "new_request_effects": 6,
+    "checks": 28,
+    "application_error_checks": 8,
+    "unchanged_consumers_accepted": 2,
+    "unchanged_consumers_require_adaptation": 1
+  },
+  "qbft": {
+    "business_requests": 15,
+    "batch_items": 6,
+    "receipts_verified": 29,
+    "policy_denials": 3,
+    "recovery_checks": 3,
+    "new_request_effects": 6,
+    "checks": 21,
+    "application_error_checks": 6,
+    "unchanged_consumers_accepted": 2,
+    "unchanged_consumers_require_adaptation": 1
+  },
+  "runs": {
+    "memory": "acceptance-memory-web-20261031",
+    "qbft": "acceptance-qbft-python-20261031",
+    "output": "validated-20261031"
+  },
+  "effort": {
+    "sdk_existing_source": {
+      "files": 4,
+      "added": 9,
+      "removed": 2
+    },
+    "sdk_per_client": {
+      "web-sdk": {
+        "files": 3,
+        "added": 6,
+        "removed": 1,
+        "paths": [
+          "src/frontend/lib/types/Forms.tsx",
+          "src/frontend/src/components/forms/ApiForm.tsx",
+          "src/frontend/src/forms/StockForms.tsx"
+        ]
+      },
+      "python-sdk": {
+        "files": 1,
+        "added": 3,
+        "removed": 1,
+        "paths": [
+          "inventree/stock.py"
+        ]
+      }
+    },
+    "added_nonblank_lines": {
+      "intentGateway.ts": 12,
+      "intent_gateway_sdk.py": 3,
+      "intent_middleware.py": 54,
+      "Dockerfile.middleware": 4,
+      "Dockerfile.sdk": 2,
+      "routes.json": 6
+    },
+    "shared_http_module_nonblank_lines": 198,
+    "application_release_artifacts": {
+      "sdk": 2,
+      "middleware": 1,
+      "transparent": 0
+    },
+    "application_intent_code_languages": {
+      "sdk": [
+        "TypeScript",
+        "Python"
+      ],
+      "middleware": [
+        "Python"
+      ],
+      "transparent": []
+    },
+    "middleware_existing_source_edits": 0,
+    "middleware_installation": "One new Django module through supported middleware configuration and one custom application image",
+    "transparent_existing_source_edits": 0,
+    "transparent_added_in_application_modules": 0,
+    "routes": 4,
+    "definition": "Existing-source churn = additions + removals. New module counts include all nonblank physical lines. Shared external HTTP/gateway/FEP code and deployment configuration are separate. No measured developer hours."
+  },
+  "images": [
+    {
+      "id": "sha256:3e33b4203a0df94e40f43e958ac9b3ef075d877a5de9a54eda0e16f4c2a623e3",
+      "tags": [
+        "inventree/inventree:1.6.3"
+      ],
+      "digests": [
+        "inventree/inventree@sha256:3e33b4203a0df94e40f43e958ac9b3ef075d877a5de9a54eda0e16f4c2a623e3"
+      ],
+      "size": 533081975
+    },
+    {
+      "id": "sha256:1f2e81e291b3c276d214d60dfb00bd2ee42e200ac507ea75069f428d8a63fff3",
+      "tags": [
+        "intent-inventree-sdk:1.6.3"
+      ],
+      "digests": [
+        "intent-inventree-sdk@sha256:1f2e81e291b3c276d214d60dfb00bd2ee42e200ac507ea75069f428d8a63fff3"
+      ],
+      "size": 544195127
+    },
+    {
+      "id": "sha256:4a8be23f69e099eae62dec1f76af08c18e2a4e3aa4d913aceed7f21a5ba6bce9",
+      "tags": [
+        "intent-inventree-middleware:1.6.3"
+      ],
+      "digests": [
+        "intent-inventree-middleware@sha256:4a8be23f69e099eae62dec1f76af08c18e2a4e3aa4d913aceed7f21a5ba6bce9"
+      ],
+      "size": 533084275
+    },
+    {
+      "id": "sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d",
+      "tags": [
+        "caddy:2.10.2-alpine"
+      ],
+      "digests": [
+        "caddy@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d"
+      ],
+      "size": 22520098
+    }
+  ],
+  "upstream": {
+    "inventree": "221af32fdb4382f29c351d9dd9b39992bfaf8d12",
+    "inventree-python": "8fd8047a65496849dbda3cbcb043413f7ecdb35d"
+  },
+  "sdk_builds": {
+    "python_wheel": {
+      "filename": "inventree-0.25.0-py3-none-any.whl",
+      "sha256": "88e597e77fb9b0337aff1fa508a5d0ff1b5d71789ac47bfe4a499cdfdea1fd0e",
+      "verified_module_sha256": {
+        "inventree/stock.py": "f63cec3448bce5569af20a6e5cb15144404189514733222cf27a4a2981e6a95d",
+        "inventree/intent_gateway_sdk.py": "ea7843e74f0c0182d4e384d7980bcca8311a5d5a7b08fb1cf5868482dc7ecf88"
+      }
+    },
+    "web": {
+      "commands": [
+        "yarn compile",
+        "yarn build"
+      ],
+      "typescript_and_vite_build": "passed"
+    },
+    "runtime_validation": "Web SDK requests carry the expected declaration; the Python workflow imports the same modules verified in the wheel."
+  }
+}

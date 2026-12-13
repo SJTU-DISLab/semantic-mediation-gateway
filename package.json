@@ -1,0 +1,18 @@
+{
+  "name": "intent-aware-service-transparent-blockchain-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local EVM prototype for an intent-aware service-transparent blockchain gateway.",
+  "type": "commonjs",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "2.2.3",
+    "chai": "4.3.10",
+    "ethers": "5.7.2",
+    "hardhat": "2.22.19"
+  }
+}

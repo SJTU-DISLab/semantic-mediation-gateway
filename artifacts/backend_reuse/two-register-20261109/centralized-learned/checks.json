@@ -1,0 +1,128 @@
+[
+  {
+    "name": "policy_denial",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": false,
+        "backend_response_hex": null,
+        "calibration_version": "fuxa-protocol-v1",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0x0c1b0d0f465616a261bb8c451439a36b1e45ee7690ac7166bd2ef004d156eeb129f07ca222e0f787a240d8e9416adc9c42f62edac710451916054c1a21eec5561b",
+        "executed": false,
+        "high_risk": true,
+        "operation_key": "0xb35804ed94668a962e8885348abf49dab534bb1651922920dca6a5507bc28702",
+        "policy": {
+          "allowed": false,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "unsafe_candidate_set",
+          "required_level": 2,
+          "service": "plc-read"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "unsafe_candidate_set",
+        "receipt": null,
+        "recognition_version": "fuxa-protocol-v1",
+        "request_hash": "0x858d39bbdeee6572f74b926d6cbc237f18350495427244dd194c410488c85d1b"
+      }
+    }
+  },
+  {
+    "name": "unsupported_function",
+    "passed": true,
+    "response_hex": "ff01"
+  },
+  {
+    "name": "same_envelope_recovery",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": true,
+        "backend_response_hex": "001700000006011004070001",
+        "calibration_version": "fuxa-protocol-v1",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0xa12ed865108c3d9b6c5d0c4335e0be2c9b2c8778367d6c9369f94992443212d74ec6ca6bcefee957dbeb97295ed027b1c5e0c9348b41c77189e163064ce0b7b61c",
+        "executed": true,
+        "high_risk": true,
+        "operation_key": "0xd71c183b32976229a42f6b6bbedd5b71ae608097af44093170307629dd6d63e3",
+        "policy": {
+          "allowed": true,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "allowed_safe_set",
+          "required_level": 3,
+          "service": "plc-command"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "already_completed",
+        "receipt": {
+          "admission_status": "RECEIPTED",
+          "backend_status": "SUCCESS",
+          "chain_id": 0,
+          "fence": 0,
+          "fep_address": "0x3a418fd0acdba4368974418db47d2d1df3850fc8",
+          "operation_key": "0xd71c183b32976229a42f6b6bbedd5b71ae608097af44093170307629dd6d63e3",
+          "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+          "receipt_hash": "0x95fa61d59a8b2d7f22c988f2c8d5c02af845f9c42b8159ac0d4700597cbb483e",
+          "request_hash": "0xc731342f1382320393c37bc5265a4c5cb529d25d3594f8776998a866f284b8a0",
+          "reservation_block": 0,
+          "response_hash": "0xbb8184e2753c4baa55888094a2d09c499141cb5464f0507c8253b32f9f0f6d50",
+          "scope": "openplc/unit:1/holding:1031",
+          "signature": "0x87db952cf02b959f454c331a5dd25faf255c383ddfea9e3aeda4a78c0bf1d5820520883fcfbd19e4d96eb9d5d95efd661354bcb3914f0b1238a13648114149431b",
+          "timestamp": 1794204863.5983484,
+          "type": "ExecutionReceiptContent",
+          "verifying_contract": "0x0000000000000000000000000000000000000000"
+        },
+        "recognition_version": "fuxa-protocol-v1",
+        "request_hash": "0xc731342f1382320393c37bc5265a4c5cb529d25d3594f8776998a866f284b8a0"
+      }
+    }
+  },
+  {
+    "name": "same_key_payload_conflict",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": true,
+        "backend_response_hex": null,
+        "calibration_version": "fuxa-protocol-v1",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0x3d7249bfb5f638a2240dcb5c4dc40d1d0ec1fa6839d339275818d998b416b22f4657cefc542fcf60db0f36f56c65191f806ae7492ee7b1746c42143009aaa3651b",
+        "executed": false,
+        "high_risk": true,
+        "operation_key": "0xd71c183b32976229a42f6b6bbedd5b71ae608097af44093170307629dd6d63e3",
+        "policy": {
+          "allowed": true,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "allowed_safe_set",
+          "required_level": 3,
+          "service": "plc-command"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "operation_key_conflict",
+        "receipt": null,
+        "recognition_version": "fuxa-protocol-v1",
+        "request_hash": "0xfcc7b9b31abfb48aa99b2f6dbb8b852136d398fb5a380ff5c0de0af77dc5b8fe"
+      }
+    }
+  },
+  {
+    "name": "identity_conflict",
+    "passed": true,
+    "response": {
+      "error": "payload identity conflicts with the mTLS certificate",
+      "ok": false
+    }
+  }
+]

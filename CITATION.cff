@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the gateway or its experiment records."
+type: software
+title: "Semantic Mediation for Trustworthy Management of Legacy Industrial Services"
+authors:
+  - family-names: Liu
+    given-names: Shaowei
+  - family-names: Zhou
+    given-names: Xiangyu
+  - family-names: Ni
+    given-names: Wei
+  - family-names: Wu
+    given-names: Jing
+  - family-names: Long
+    given-names: Chengnian
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/SJTU-DISLab/semantic-mediation-gateway"

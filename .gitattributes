@@ -1,0 +1,4 @@
+* text=auto eol=lf
+artifacts/** -text -whitespace
+*.zip binary
+*.patch -text -whitespace

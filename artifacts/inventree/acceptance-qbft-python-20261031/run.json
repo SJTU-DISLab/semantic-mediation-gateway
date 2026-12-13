@@ -1,0 +1,14 @@
+{
+  "arguments": {
+    "chain": "qbft",
+    "modes": [
+      "sdk",
+      "middleware",
+      "transparent"
+    ],
+    "tag": "acceptance-qbft-python-20261031",
+    "web": false
+  },
+  "started_utc": "2026-10-31T04:44:10Z",
+  "source_base_commit": "625d26e9a2440aedc2760b20b88b023a66636f82"
+}

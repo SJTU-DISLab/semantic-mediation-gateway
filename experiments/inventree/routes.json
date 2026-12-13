@@ -1,0 +1,6 @@
+[
+  {"method":"POST","path_pattern":"/api/stock/add/","service":"inventory-adjust","intent":"COMMAND_EXECUTION","resource_scope":"inventree/stock"},
+  {"method":"POST","path_pattern":"/api/stock/remove/","service":"inventory-adjust","intent":"COMMAND_EXECUTION","resource_scope":"inventree/stock"},
+  {"method":"POST","path_pattern":"/api/stock/count/","service":"inventory-adjust","intent":"COMMAND_EXECUTION","resource_scope":"inventree/stock"},
+  {"method":"POST","path_pattern":"/api/stock/transfer/","service":"inventory-transfer","intent":"ASSET_TRANSFER","resource_scope":"inventree/stock"}
+]

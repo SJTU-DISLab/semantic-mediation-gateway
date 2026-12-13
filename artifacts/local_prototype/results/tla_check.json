@@ -1,0 +1,32 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "formal/docker-compose.yml",
+    "run",
+    "--rm",
+    "tlc"
+  ],
+  "config_sha256": "afabf21f4fdb90bc95b585e84e48caeef502da773dcac9965923c3bd926001b3",
+  "distinct_states": 7690,
+  "exit_code": 0,
+  "generated_at_utc": "2026-08-08T20:21:59.087001+00:00",
+  "invariants": [
+    "TypeOK",
+    "ReservationUniqueness",
+    "StaleOwnerExclusion",
+    "AtMostOnceAdmission",
+    "DenyNeverForward",
+    "ValidatedFenceAtAdmission",
+    "FinalizedSuccessImpliesReceipt",
+    "TerminalStateHasEvidence"
+  ],
+  "model_sha256": "81ee8591b749875e2d323178f4d34d0834d45f75c7d72c08b75748ba3259a7a8",
+  "no_error_found": true,
+  "raw_log": "artifacts/local_prototype/results/tla_check.log",
+  "schema_version": "intent-gateway.tla-check.v2",
+  "search_depth": 17,
+  "states_generated": 51396,
+  "status": "passed"
+}

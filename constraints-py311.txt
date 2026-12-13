@@ -1,0 +1,14 @@
+# Python 3.11，已核验环境的主要依赖版本
+numpy==1.26.1
+pandas==2.1.2
+matplotlib==3.8.1
+cryptography==42.0.5
+coincurve==21.0.0
+eth-abi==5.2.0
+eth-account==0.11.3
+eth-utils==4.1.1
+psycopg==3.2.9
+psycopg-binary==3.2.9
+web3==6.20.4
+pytest==9.0.3
+requests==2.31.0

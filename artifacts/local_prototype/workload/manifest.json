@@ -1,0 +1,29 @@
+{
+  "cross_split_group_count": 0,
+  "generator": "experiments.generate_protocol_workload",
+  "group_disjoint": true,
+  "groups": 600,
+  "groups_by_split": {
+    "calibration": 100,
+    "test": 200,
+    "train": 300
+  },
+  "intent_counts": {
+    "COMMAND_EXECUTION": 2000,
+    "DATA_UPLOAD": 2000,
+    "DEVICE_ADMISSION": 2000,
+    "SECURITY_ALERT": 2000,
+    "SERVICE_ACCESS": 2000,
+    "UNKNOWN": 2000
+  },
+  "label_source": "protocol operation semantics",
+  "records": 12000,
+  "schema_version": 1,
+  "seed": 20260711,
+  "sha256": "0e36a9ba3161e0d318354b19a8af3c814e4584ed71b821aef5de6d1b3a95d68e",
+  "split_counts": {
+    "calibration": 2000,
+    "test": 4000,
+    "train": 6000
+  }
+}

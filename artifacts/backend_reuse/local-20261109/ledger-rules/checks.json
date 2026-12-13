@@ -1,0 +1,104 @@
+[
+  {
+    "name": "policy_denial",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": false,
+        "backend_response_hex": null,
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "executed": false,
+        "fence": null,
+        "high_risk": true,
+        "operation_key": "0xd1f828575ad69b3269fcbf2198dabd748bd7dd9b188f547432f49cb85abcfc6a",
+        "policy_allowed": false,
+        "reason": "unsafe_candidate_set",
+        "receipt": null,
+        "request_hash": "0x69fecae4886baccc0f9c6466f87bd591ef708a58ca470be25d15a5d8d93c02ed",
+        "reservation_state": null,
+        "timings_ms": {}
+      }
+    }
+  },
+  {
+    "name": "unsupported_function",
+    "passed": true,
+    "response_hex": "ff01"
+  },
+  {
+    "name": "same_envelope_recovery",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": true,
+        "backend_response_hex": "001700000006011004070001",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "executed": true,
+        "fence": 3,
+        "high_risk": true,
+        "operation_key": "0x5087f95773a57306785d4fce3dd4977099d66a148a108c467b84ba38ec25e05c",
+        "policy_allowed": true,
+        "reason": "already_finalized",
+        "receipt": {
+          "admission_status": "RECEIPTED",
+          "backend_status": "SUCCESS",
+          "chain_id": 0,
+          "fence": 3,
+          "fep_address": "0xd97b3e45a9c4ad4a31f7c03eb61cdf4d3ba8c218",
+          "operation_key": "0x5087f95773a57306785d4fce3dd4977099d66a148a108c467b84ba38ec25e05c",
+          "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+          "receipt_hash": "0xda73f33cf9bc2abd521341df47ee465653706b6ca6438fa34778a64d4aca0e5b",
+          "request_hash": "0x4c01e2935128da90e43a886b371c226d22561b471293028dff79ba6a1dde9173",
+          "reservation_block": 23,
+          "response_hash": "0xbb8184e2753c4baa55888094a2d09c499141cb5464f0507c8253b32f9f0f6d50",
+          "scope": "openplc/unit:1/holding:1031",
+          "signature": "0x1f9e33728ac40f62621546d55c3f4d7a7a9657b102f3c3c7f1b17d9dea46db0a5c4ea77e2b890605264f05c21eda04cc8339574a020786b60f707069f8a3d4dc1b",
+          "timestamp": 1794204757.5695007,
+          "type": "ExecutionReceiptContent",
+          "verifying_contract": "0x0000000000000000000000000000000000000000"
+        },
+        "request_hash": "0x4c01e2935128da90e43a886b371c226d22561b471293028dff79ba6a1dde9173",
+        "reservation_state": "FINALIZED_SUCCESS",
+        "timings_ms": {}
+      }
+    }
+  },
+  {
+    "name": "same_key_payload_conflict",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": false,
+        "backend_response_hex": null,
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "executed": false,
+        "fence": 3,
+        "high_risk": true,
+        "operation_key": "0x5087f95773a57306785d4fce3dd4977099d66a148a108c467b84ba38ec25e05c",
+        "policy_allowed": true,
+        "reason": "operation_key_conflict",
+        "receipt": null,
+        "request_hash": "0xa754a63a2985de8853aa0d4435d4a3c4dde9a1b577bf104efa20c9dc280050c0",
+        "reservation_state": "FINALIZED_SUCCESS",
+        "timings_ms": {}
+      }
+    }
+  },
+  {
+    "name": "identity_conflict",
+    "passed": true,
+    "response": {
+      "error": "payload identity conflicts with the mTLS certificate",
+      "ok": false
+    }
+  }
+]

@@ -1,0 +1,2281 @@
+[
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 1,
+      "payload": {
+        "address": 1028,
+        "unit_id": 1,
+        "value": 29
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-1"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1028",
+        "29"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "00010000000601060404001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x9c3453a9305be64f1a7542a0e1be6b88b2594c746f9b332da8f14326bc2844ff3478cf1ac5b1ab7733ff8673306e055efcea213c0736e7ed378843b5afa67ef11c",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x70f42938ae777a0d05b01a75c40b80bb552ef3ed91426e1710aaa65d6f9ed825",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x70f42938ae777a0d05b01a75c40b80bb552ef3ed91426e1710aaa65d6f9ed825",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x12c63a63c8eade823398058967d5afd59787e3e1442d980198bd2914d5d3fb4f",
+        "request_hash": "0x931449a1e67807e8d81df51db5cd4d62dcb79c8a752419886f7296ca7d8092ea",
+        "reservation_block": 0,
+        "response_hash": "0x8dc59f5601589895cc06698af222c1ada003b00949d845c903b72c8063d19c27",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0xad30405c86800c5704df340134d5d0d65df49741a3fdc876f9b90df3b2b5a7671224410dc504b3f3feae9f3494ac847d2801a922eac851e45e61b99ad3f0139c1c",
+        "timestamp": 1794204752.447965,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x931449a1e67807e8d81df51db5cd4d62dcb79c8a752419886f7296ca7d8092ea"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 2,
+      "payload": {
+        "address": 1028,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-2"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1028"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000200000005010302001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x7e1253affd6ac991c4729d363f9dd95f8a2ba71a5d494113a71f68fdbda949803b87385a7f75df7306228eb5863494a20c149e78ca52a1a188aa444aa6662af71b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x36c34f028ed1036569c5aa385d8a0e9a3b254ccc03c7bffe28c7c62847a978a0",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x36c34f028ed1036569c5aa385d8a0e9a3b254ccc03c7bffe28c7c62847a978a0",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xcac175ed24328a9dab4f397a8cb9d6deb973d1b4c10efad245c87e2c86688240",
+        "request_hash": "0xd4418d0bf49ef3a67fe54da246d1afd4d60738b4c9fd1daba0d54bb3d46e32c8",
+        "reservation_block": 0,
+        "response_hash": "0xc0dab0ca1116b4f64c97af439d19260264ad4fede394325646182815ab197c29",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0x540a74f74786308eb9f990ad2c46cc67f03166bcd18d58cdbd3e8eeb54292b2d02c41ef912d42c398a7ae3c40a3981ce4fd486ba90214eb0bd221e326df7bbec1b",
+        "timestamp": 1794204752.4881384,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xd4418d0bf49ef3a67fe54da246d1afd4d60738b4c9fd1daba0d54bb3d46e32c8"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 3,
+      "payload": {
+        "address": 1029,
+        "unit_id": 1,
+        "values": [
+          71
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-3"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1029",
+        "[71]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000300000006011004050001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0xc0c181cdd0943eaf62f21b0885f7b6d38081a6f8dc6066054a76733f7337d5030946c5235614871d9885b6a04d8df741291a979d891d0b670dfb86f108d8b65f1c",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x97099d2eefee589f47226f5215394f470a93be06f8df2be7e46283e1835c1b01",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x97099d2eefee589f47226f5215394f470a93be06f8df2be7e46283e1835c1b01",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x3a815bc9f2f8f306586c0eafddce8ed56f71b009981a881dc8de5549141188cd",
+        "request_hash": "0x824119a96110060c07c8e942d2c4d098c7ba6a3e85d8c435123ef93330800a24",
+        "reservation_block": 0,
+        "response_hash": "0xa5854b0e674aa292829e577b36f9575292ae25ce185507e3aa2cd22a748598b3",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0x4d033b6a0fe597df90b52d5d92f99dadcb63a3fc0019604a9d996e01d874a8af6c5549cce6875410da1dd6b64d2c66c8f4443b2c6b02492123045560108f8f541b",
+        "timestamp": 1794204752.5223126,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x824119a96110060c07c8e942d2c4d098c7ba6a3e85d8c435123ef93330800a24"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 4,
+      "payload": {
+        "address": 1029,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-4"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1029"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0004000000050103020047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0xf8a6ed12d174fa37db4129394ff0ee3275be2383ecd789f7afdb2f1275ae03845b0e963f672ba9ab0b19f0bf0af18ef29e9d9e2bb021a0302d6992581a3c2ca11c",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0xd010c47b90af33de7be37f92ae78ed60a151650deb5e454ee11653a256f66f88",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xd010c47b90af33de7be37f92ae78ed60a151650deb5e454ee11653a256f66f88",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x899f106db9dc8db200bdc306b92193f27b4f424254c236b643f9b22e35e4d678",
+        "request_hash": "0x7e1c1dbe0c008cf0ba726ca032c9a724b14bbc4283c1b0c848bc68e1993e1689",
+        "reservation_block": 0,
+        "response_hash": "0xe3d7e2aea918a776793f4f89f933b8b87a7401ae4833e2037008a9bfa7e99ed1",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0x60b4464925c28210643c9631e5eaad8680a05fa57d527050560a9d6688b29c63453d088e60d99c91ac792228262bdb976fa167ed3f7577a51382c277ff1147f31c",
+        "timestamp": 1794204752.5539136,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x7e1c1dbe0c008cf0ba726ca032c9a724b14bbc4283c1b0c848bc68e1993e1689"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 5,
+      "payload": {
+        "address": 1030,
+        "unit_id": 1,
+        "value": 113
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-5"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1030",
+        "113"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000500000006010604060071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x86127a56a91bf3e058d3953251a5297b805f4385ccf24e5552d26e4560a03bff37dc6d5b1b4f5c3473f00673025b749aa69b542c18fda2cfa27a49dadb66deac1b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0xedb17ade7b231d350071286dc473b1492135c445adc49b1a87dc4904f1abce4b",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xedb17ade7b231d350071286dc473b1492135c445adc49b1a87dc4904f1abce4b",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x8b1ae1f1f829c2ce78de3b14fb5dd5bfd5578406bb33332266238616e245ff58",
+        "request_hash": "0xa3bc829544acbc2c7701b38fe72c607f21e5fc8fa4fefa5acc53e30dd08d1b48",
+        "reservation_block": 0,
+        "response_hash": "0x639b227633a50b1907fe26236ffb78f36e5db30debe34e19d5cb662ce1ed894e",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0x9835f05f081f7599d44ee653d88ec0ace936f74bbfa93991903a24a167548c3046c9b1edc0a607e388c67a5942d1999de02dd179ff11d6e8b2383f72ce4ad68b1c",
+        "timestamp": 1794204752.5820718,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xa3bc829544acbc2c7701b38fe72c607f21e5fc8fa4fefa5acc53e30dd08d1b48"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 6,
+      "payload": {
+        "address": 1030,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-6"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1030"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0006000000050103020071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0xe77b9ed62cb763745a49157ae59bab96b780686b1f242f7189a6471fd16898ab171077d89836c4fe76aa8ba2075c21bfde75f776ea149f327267f38cca8e11c91c",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0xa0059b47ca34a875d6cea171a99d5f81abcc50d01cd481d61afd7fadb4772b6a",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xa0059b47ca34a875d6cea171a99d5f81abcc50d01cd481d61afd7fadb4772b6a",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xc3e47ee2cd3702dd38f66a161967d5e34e05f3c1f90644c95cf04eb4d5eba7c4",
+        "request_hash": "0x34d36b54a99aeb9d31d43d33474890e004865554bc66993deb157072fcaa27bd",
+        "reservation_block": 0,
+        "response_hash": "0xc62f2a631e06740ac02cfad601cadc3e72c588611ef59a8adc170c5fd5a549af",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0x7b3be6adddc940c30c12ac23441ccaefde7baf4ac612219fe77982b378e7750531a176c12d64df235a5be6dbb2ccc81e670bd5e52ee3401832d43aa457fcc4de1c",
+        "timestamp": 1794204752.6136808,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x34d36b54a99aeb9d31d43d33474890e004865554bc66993deb157072fcaa27bd"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 7,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          29
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-7"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[29]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000700000006011004070001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x67de42ddd6c37ad6fa1f9919dd2ded3ec4b603d44a4a3f9836d7a13b02131a5d26e963af6b1fa924faff3483d24860cc67f8083a0ef85867cfd3487ac59fa1141b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0xd7d16fbd39dd4c29de89bbcd5fc1e4b0f9ebe65971e585bb4aa4b28223b21c42",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xd7d16fbd39dd4c29de89bbcd5fc1e4b0f9ebe65971e585bb4aa4b28223b21c42",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x87050a95cc9b266b1959c5f16abc4a61fe0b17f4ea66d70149c916b413f51625",
+        "request_hash": "0x6a1879032504b91a5f52c8831cf683aa159c0785c96757b6ba5c3af5fa046260",
+        "reservation_block": 0,
+        "response_hash": "0x34d5a74344518b8e4e2e14b86871e698b6b897d1f20ce2122470a4d0320fcf90",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0xc1ab6608f11bb15e818663d90ec9eb0f662e34f59c02ff8f4aed33dccd54254c528023c296684d69eceee27145e9afaa857f71d3260ff89b95985073e7caaec31c",
+        "timestamp": 1794204752.6457436,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x6a1879032504b91a5f52c8831cf683aa159c0785c96757b6ba5c3af5fa046260"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 8,
+      "payload": {
+        "address": 1031,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-8"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1031"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000800000005010302001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0xf9108a19d9cf97ef5069f361f0c32e3157db1287544b10a348212c31b4e6b17c55fd57566b3764c3fdbbb9a3d37a1efe3427149d68a0cae12fa6c697787c547d1b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x70ccf51cbec359db2e9d3d216a66c3e1964112ad25b5e6b85af7f4fe03581c95",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x70ccf51cbec359db2e9d3d216a66c3e1964112ad25b5e6b85af7f4fe03581c95",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x66523a3ee0a4d9160aecfe141389bb673083a560e9b985ccc86d823934e267ac",
+        "request_hash": "0xcd72dcb25b958d605d30961c068d955939b2236a91f41c49c951684818637619",
+        "reservation_block": 0,
+        "response_hash": "0x9c76b04426eb34a505fc8df0451967012eedf6f13d5e49bc0add551db7deae14",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0xebca6caf32d84763ef36d234878bf9cea3b10ed52d0bbedce2804c267cd8b2dd57af366ec5c6a7ff98bc7e4e13e6000f6a5e5c8fa5d5c1d6dbf95e346aaf01031c",
+        "timestamp": 1794204752.679691,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xcd72dcb25b958d605d30961c068d955939b2236a91f41c49c951684818637619"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 9,
+      "payload": {
+        "address": 1028,
+        "unit_id": 1,
+        "value": 71
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-9"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1028",
+        "71"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000900000006010604040047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0xcc81616d5c1a4cc801ed0ba5f2ad870cb895458dce0ce75d3db7f9ca0179147673e54ee20f7af812b1837b0dc0ef241644399969a3c6252d333f11eb29f96e431c",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x317a83b51cdd3d75e1662b90b0df0c8fd44e9530f6cf06c6a52b37693a76f48e",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x317a83b51cdd3d75e1662b90b0df0c8fd44e9530f6cf06c6a52b37693a76f48e",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xc66eb1150964dec7037a945be7d7e660ab24aebbf44e860a0df0ada5af6541de",
+        "request_hash": "0xa53baa41d22a09cd20134361b1e5dbc9a42b2eb04b14d47959aacc62599d80d5",
+        "reservation_block": 0,
+        "response_hash": "0x76b75ce83ee90e2bf0e1292ee849670c4f121806878774392da1e058f0286807",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0x06c226ebcd3fd6fa7f52e82d1ac92841f4ae4ae083d62b8498791969da514ea1663dca2808307575d7118030870805862ea8015cc39e3d8dfd447d93956254981b",
+        "timestamp": 1794204752.7133212,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xa53baa41d22a09cd20134361b1e5dbc9a42b2eb04b14d47959aacc62599d80d5"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 10,
+      "payload": {
+        "address": 1028,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-10"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1028"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000a000000050103020047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x8037e63f86da292a07a90095d843f71bf5d47f58bad3f213fe493a76546da2a315b752dba26d1c942ec932e1e3201536f0ea611266cea09924ed29c73e8e892d1b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x2b63232d8d68ce6887ba7c863e90963ef3ca5f975e517582ba2cf56cca9cbd10",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x2b63232d8d68ce6887ba7c863e90963ef3ca5f975e517582ba2cf56cca9cbd10",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x9bbc0a9b223576fad257813d25dd3fba23ea8cab4680ccc91b341cd623913472",
+        "request_hash": "0xfa33245a7d18c8e4cc7d7450a38434b502a21851eb67717a279a77d178575e97",
+        "reservation_block": 0,
+        "response_hash": "0xa1180ac1affa0a9db2e4121e804a5e9649f0023ad2dd7fc894beca3585541de2",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0x9be81e2c84f6422f86be4c91930d5e3440540e75ea318f17c3e5bafe73862b6f5f286488fa54d2a965cf0e9640d3ed754b4749befd6b6d168df7f9be0f4fa12d1b",
+        "timestamp": 1794204752.7418542,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xfa33245a7d18c8e4cc7d7450a38434b502a21851eb67717a279a77d178575e97"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 11,
+      "payload": {
+        "address": 1029,
+        "unit_id": 1,
+        "values": [
+          113
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-11"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1029",
+        "[113]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000b00000006011004050001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x0fc55d939d5f8d33a6cc4d1926e391ad8ecd9b0c7b51911b6f71ed2ef59058ea17f7c4cba6d1d696efd476237f1f847704189a2ff62e4a537448f599bf07526c1b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0xd86ef9145ac4940cdfc935607e089e8b76415d8ce9b9ecd6567178a168956fed",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xd86ef9145ac4940cdfc935607e089e8b76415d8ce9b9ecd6567178a168956fed",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x27bc53696580f5e9c889c90d971c792b3418224f6aa68fb7e70381af6db78c57",
+        "request_hash": "0x440312752f4600165f0569dc1c4db2cce3aceb9c9428eb79ea6cb83054124b22",
+        "reservation_block": 0,
+        "response_hash": "0xf2271a5e4406e171fd13681cd51ef9012e42cea07804b05c9cb67ed0d3c6136a",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0xa7a71c9113810f0211f7958650c74142a7b8cf5408916e3ffbe4ce8475115cb91c5d5d13a895421e68252554fc8b37002fdd31808dcd100004b13ef02a9a961f1c",
+        "timestamp": 1794204752.770517,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x440312752f4600165f0569dc1c4db2cce3aceb9c9428eb79ea6cb83054124b22"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 12,
+      "payload": {
+        "address": 1029,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-12"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1029"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000c000000050103020071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x3dcc15a78670471ee4e4d1e3e92c4087ae800fabe8c4df10ab3cdf6a48eadcd6268b9d05c0ae9384c1d488879f2bf65b6ffa7db7b984b3ed3c69339ca400c7a31b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0xaa8801a62aa23ba65108ccec70a4aaaf86a4675d6054f35f268f7c27cc269bb7",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xaa8801a62aa23ba65108ccec70a4aaaf86a4675d6054f35f268f7c27cc269bb7",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x2da87d525459573c22e4f6065b6db020848780644c05e8de089661e3cce2fd71",
+        "request_hash": "0xfb4d9a163846e18fbfa820e4dff520a3c46d743debc10cba853e7a9d26e246eb",
+        "reservation_block": 0,
+        "response_hash": "0xf23d239ae4d3b8279d30c3f05bcb571bbf38e4b63d416f3fd3ad68015973e322",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0xa7ffc1c0aa9a0759452845050a17c4a8e93ccc89272a85679da6573f20d764a04d61107b8f3179defc5f0fe8a26beed6f50a35ded4850ac969d950401bbbbff11b",
+        "timestamp": 1794204752.797083,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xfb4d9a163846e18fbfa820e4dff520a3c46d743debc10cba853e7a9d26e246eb"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 13,
+      "payload": {
+        "address": 1030,
+        "unit_id": 1,
+        "value": 29
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-13"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1030",
+        "29"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000d0000000601060406001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x5dc835ccb6b376e8b53c61c0cadbb230a5f6e2a6e95e959a9aa133ddfcec83837d195757d718c2b49d9f2005e6173ab62448751e3372f418dacac21f3488f0431b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x6a7e1bfe1488a5d4fbb6df1ca1e248b0ce4d0a1f48da7f595705607a1c29a844",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x6a7e1bfe1488a5d4fbb6df1ca1e248b0ce4d0a1f48da7f595705607a1c29a844",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x39d6354cd6efcd6c5051cecff279fc0c5b38ca2121866fc6ff7826014404f2e6",
+        "request_hash": "0x68f26f1598a6c1dc28f24fb93c01436e468f349367d4d7304ad7ed6337a2e6a1",
+        "reservation_block": 0,
+        "response_hash": "0xf38fb48879068c7e249e9ba719af27d9e99c2cec83c55033e0d2d9769bc27b22",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0xd89b32850387f5b7ca6eaf6a3abdd0604b03b9add24f97068cffb470fdb9b119235f448619e8a5a6cb650e02641e6ebeb57723ce43d512389015f9fba9c007f41b",
+        "timestamp": 1794204752.8375847,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x68f26f1598a6c1dc28f24fb93c01436e468f349367d4d7304ad7ed6337a2e6a1"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 14,
+      "payload": {
+        "address": 1030,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-14"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1030"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000e00000005010302001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x49827d17faa9ba77629ffffcc4a44191b625731f964809854f3a465d2854710a1696adc81e89df54c7cf48e63d8fc48a754c53dd1daef10661cae148cf76a4831b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x3499a844d5794508699f0e902f99ee6b9bc09b5279e7f51f1d8658849044f5da",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x3499a844d5794508699f0e902f99ee6b9bc09b5279e7f51f1d8658849044f5da",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x7c2c43ff79f93d48c896b693a5b9ea8cea1d8b49b7dda163192ab3811ecdd61b",
+        "request_hash": "0xf45d6fbf64977abf01dcbd5a0c2bf07e8441d800660a5949d512bb7837965804",
+        "reservation_block": 0,
+        "response_hash": "0x4c73b2fb84a7b9557afb0576f1acbc8d0f25ca7453cc61e1844dcbf2cc5bb09a",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0x05923bbf19356b4f4615f73f02f2bf96b34e67f1b462e47d6834e086021911b17c61ea414a613d72e9776e2c4944aa57aa5730300211ed3a537eae3ed3b65c861c",
+        "timestamp": 1794204752.8640747,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xf45d6fbf64977abf01dcbd5a0c2bf07e8441d800660a5949d512bb7837965804"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 15,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          71
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-15"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[71]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "000f00000006011004070001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0xdef18681d01c3bd792fd1ecdb163f510f4983c833559e9277e07e467f9aae5e059dbf74efd06ac46e0e2e249e530c89e90767859a7601e15f0906f73aa9f3c451b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x4e2109eb6960865dd51d6a1e529122bd558311152be7fd74d05b86a61c80f58e",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x4e2109eb6960865dd51d6a1e529122bd558311152be7fd74d05b86a61c80f58e",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x29325f54ee15c91737d6ca3a06326edcb6a3b04c68d7bfead8929a69cee14386",
+        "request_hash": "0xad8c324b1f5d8f9eef2a0263648d4abc98ed66ece5dcbb4fd2fedeff0c531bc8",
+        "reservation_block": 0,
+        "response_hash": "0xb96de36be301be974446b6dc2df1858d8e092c143547be36dbe3601aabd7f3d9",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0x8bd581bff2e985a59c61f86506b7f2ed1fadf9f036c285d56c9429a6c38579364a581ead8c3c341656a65984ddbd5d724dc20e4c8b2dd8876d37784204fa07ca1c",
+        "timestamp": 1794204752.9228654,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xad8c324b1f5d8f9eef2a0263648d4abc98ed66ece5dcbb4fd2fedeff0c531bc8"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 16,
+      "payload": {
+        "address": 1031,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-16"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1031"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0010000000050103020047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x59e3a3d136654867372366b2049b83c514f3febfb0fbd4ac3a09497994f0a12b48eb4a151323cfe4a62004aa8ba561495c94109f54b23ec0cc9a4e60f3e8184f1b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x6707261766666d2ae162cee1ffed53e7b4b91394ac9274e702c4363df6e9a3ba",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x6707261766666d2ae162cee1ffed53e7b4b91394ac9274e702c4363df6e9a3ba",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xbeb67ec29e45db6c91598d2dd5c4f460490a6b0df2a09e3f3d8dcb65f0340b5e",
+        "request_hash": "0x46a011c2985ac85ecf0bc25de95838ba3a90943f308a5edbedb53bb5c870049b",
+        "reservation_block": 0,
+        "response_hash": "0xa76b6241d84040931286f0600d875be6ade49ab2c37e061ff5bbccc3676805a8",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0xb8f443c6a7b7283045866e079c647c7293b048caaa0fb3760e71f4db23afdbf07d6ec84114c4bcbe13a9dd166875e8c5432cfe81def0f181cc9d5ac3754c6f751c",
+        "timestamp": 1794204752.9903164,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x46a011c2985ac85ecf0bc25de95838ba3a90943f308a5edbedb53bb5c870049b"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 17,
+      "payload": {
+        "address": 1028,
+        "unit_id": 1,
+        "value": 113
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-17"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1028",
+        "113"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001100000006010604040071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x224b790a1ebcfe88541ac6925d75b7b6ff0cbfcf3a86d119b30b01261701ed7670020f60e58cfe5a07af251776814379558049fd2483d4303e9f1e3695de16471c",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x8c9f24a297db396707eadb0578d40509f7136ca281e216a746f198201b8ad779",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x8c9f24a297db396707eadb0578d40509f7136ca281e216a746f198201b8ad779",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x7223b650f5e5a9d21db8800c4dd64e9e12b99051240175d5afceb1106e406587",
+        "request_hash": "0xd9bc6925fdea375b56589e422d3e1e551c8c2d4113becf5e73d5b5c6b333c34d",
+        "reservation_block": 0,
+        "response_hash": "0x6893c2094cf6b2093657716752c6cebf05e782172b788ebadcd685438c9ef714",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0xc613de2debb0e9d0b346100b5a1fa07c1e1450d73298cd02f0f92e5fb8cb7f5b509f245e19bb2571140d9c822d486b8d735f304c178dc032cf7171ea34a827141c",
+        "timestamp": 1794204753.049803,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xd9bc6925fdea375b56589e422d3e1e551c8c2d4113becf5e73d5b5c6b333c34d"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 18,
+      "payload": {
+        "address": 1028,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1028",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-18"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1028"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1028",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0012000000050103020071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0xd2e76810e43885c32c7c9ff34b43662c5397dc79b993f4e44c8d583c64f82bcd3a5b01763fe68ac2fabc65addcba7f73047a2df030c7f56fb726422305e8d9131b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x367b07b312955e946ca8f02796f77edf6bf9e5f872735f485e34b4214a84113b",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x367b07b312955e946ca8f02796f77edf6bf9e5f872735f485e34b4214a84113b",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xdd8a865b7294fd529184f356720a802b172dd941524500bce44838cb46dafebd",
+        "request_hash": "0x648433374554b9f7b17e162369c7f98ee454260e8f12dfd8ef08ec896400d897",
+        "reservation_block": 0,
+        "response_hash": "0xe1d47c003c11ff415d8c9806f4e3b2392f86c11765f45c5e680b8690ab7f69c9",
+        "scope": "openplc/unit:1/holding:1028",
+        "signature": "0x92ef21bf18de94155cdbfcdee9470167b4c4e3b33d6ac3872cf4dc95d7fbd8791626fe3f6c0defbc280c59accd3bf81d6ff21560180c467df524406331c7b12d1c",
+        "timestamp": 1794204753.1310194,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x648433374554b9f7b17e162369c7f98ee454260e8f12dfd8ef08ec896400d897"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 19,
+      "payload": {
+        "address": 1029,
+        "unit_id": 1,
+        "values": [
+          29
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-19"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1029",
+        "[29]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001300000006011004050001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x40b12e89ad846d604425521532e5547220882eedabc473c129be9656f32b1922740a2421f54f8a7b26eb429770c9ee4c69568233f07ad3ef9d20624c40c46fac1b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x36a7b3b7fdb9f002a173bb2de9b2efc8a04228d96f6259c47ad2baef7234a1a5",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x36a7b3b7fdb9f002a173bb2de9b2efc8a04228d96f6259c47ad2baef7234a1a5",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xb17714e105b65b5067b74458afbf1ed53ae58b64287fb982bfa2b6bffc948af0",
+        "request_hash": "0xb527f656f1925b6596322d5b769815802ae1f1c648e0ec94fffa8e93011c7089",
+        "reservation_block": 0,
+        "response_hash": "0xa9149f89dcf5bd7195f1a018786756af982ebc75d9be60d8157431caaec0fb37",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0xe09c827d943d42384722f93b2517cb94fc60daef13b49f83c3c07591ad363aac3049776c5bf389f2aa801b724b476ae0258c78442bb8dd5553b7b0bd8fb73a6e1c",
+        "timestamp": 1794204753.2021184,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0xb527f656f1925b6596322d5b769815802ae1f1c648e0ec94fffa8e93011c7089"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 20,
+      "payload": {
+        "address": 1029,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1029",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-20"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1029"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1029",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001400000005010302001d",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x06d276e8659b306dc2893315e404763556b171559b0d86992b1c215c38f1a0f342630b18cfcbaf1f2bbf5adfb03a4b3e4a8d379199ba41785e4f5bdb8f754b9c1b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0x77806a1c0e6f110312cd6e47c0c8f4cb7f0e0d0e6647920e254765269f125489",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x77806a1c0e6f110312cd6e47c0c8f4cb7f0e0d0e6647920e254765269f125489",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x459b167865dcfcf7dd85b0df16ff443275988095d489358a4c53383930e873be",
+        "request_hash": "0x3351dbea0db22ba74f7246be4857902b459311c172a943cb71d62eb0700a15b4",
+        "reservation_block": 0,
+        "response_hash": "0xf100a38381856036e8cfa99d869b477b980edb45d0070aacabd6dd13bdf7ce1d",
+        "scope": "openplc/unit:1/holding:1029",
+        "signature": "0x29dab6250e1d211ffe830aa9560376327bec60a4e52d06598275b04d36bc01b74b176895510211d51e01c7986d035a63fd0d0e5ec48a99c3857bfe0c4a2cc3821b",
+        "timestamp": 1794204753.2669306,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x3351dbea0db22ba74f7246be4857902b459311c172a943cb71d62eb0700a15b4"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC06",
+      "monotonic_counter": 21,
+      "payload": {
+        "address": 1030,
+        "unit_id": 1,
+        "value": 71
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-21"
+    },
+    "observation": {
+      "function": "FC06",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "value"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1030",
+        "71"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001500000006010604060047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0xf2fec36f03ed826dbe513aa6ff09e233692cda192ab4367171eb0467c1a4ee762be827c1d5e858594d48caa73261a9d11fccd16cc3e68e687251abff3c5b16171c",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x6a7b4ece61e3540047bef672045edf5779d2d508ba7b9dc611bdff9aa43421b2",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x6a7b4ece61e3540047bef672045edf5779d2d508ba7b9dc611bdff9aa43421b2",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xc58b26a63c309ef274d89a5b044b68b676dde3029853ec85834d874e05baad5a",
+        "request_hash": "0x8dd4ac537cde7a64736599fba6090a843094ab1aa8edff2b2e13be0d33dff17d",
+        "reservation_block": 0,
+        "response_hash": "0x2b562a5519e21ee74d17d8490ff8c724cfb7d9f25c4d60006beae6582a32df9f",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0x3d988aa2256e768c61b1a3d1c2d70a636617b5ec7dd040fbeb714e44ae5122f41b92f31797588d017ca75e22c9e78076d3bbfe621e65ac44a59b6bd3d6c56bab1c",
+        "timestamp": 1794204753.3428292,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x8dd4ac537cde7a64736599fba6090a843094ab1aa8edff2b2e13be0d33dff17d"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 22,
+      "payload": {
+        "address": 1030,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1030",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-22"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1030"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1030",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0016000000050103020047",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0x832763cd23bdb5be466c22c942e4962c127644503b0542ca1bd14796cd572a9c57cf5bb725e5425fdd8966a9e49d388fc65e21796cb70c48e33a1bbf7e4f8b611b",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0xb03fa3b84e644ca84d59310565575bfcca21f169b1fd2c793ca8bafac81a8bd6",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xb03fa3b84e644ca84d59310565575bfcca21f169b1fd2c793ca8bafac81a8bd6",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0xebf1c34afcb077b32ed0b7e44337062cdc9578505db1b04985c71e816fc1a43f",
+        "request_hash": "0x8a8de824342011b928c2f23329a38186100b101fc38a2d279f85dd8af2789415",
+        "reservation_block": 0,
+        "response_hash": "0xfca81686f2625f9a55a4254d47d0f3cad54e28f1b3eb53468205c77d2b1052e8",
+        "scope": "openplc/unit:1/holding:1030",
+        "signature": "0x536e9ebea1f3d567a5cb7db6ddacd4f6b6921cfa23df87f16caeec39fdbb33627fa21f66b20197b79da9973942c6e07f3a00f3ce8a038dd9320d9184369b4f751c",
+        "timestamp": 1794204753.4308887,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x8a8de824342011b928c2f23329a38186100b101fc38a2d279f85dd8af2789415"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 23,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          113
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-23"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[113]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001700000006011004070001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x8c9ddd56b4c2a586f955b2e1f5383879676f3fea63a0d26bf97b40b4048e3e0f6685813a213d946cbb924253a2645b712a7a16a8c5c6b73aee2af7428dd004f41b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x9c4df410c548441fca34da4f73f08e85130cd57608164ce0a8379913ec5c1a1f",
+        "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c",
+        "reservation_block": 0,
+        "response_hash": "0xbb8184e2753c4baa55888094a2d09c499141cb5464f0507c8253b32f9f0f6d50",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0xfe64282da1e3a1fae144ee5507acaa48bfc0157775aa4d0b6ac4515409d02ee11cf2f78afc498bb28b18662703de286f1f960320b9a388cdc08823d37f3e3d1d1c",
+        "timestamp": 1794204753.4683282,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC03",
+      "monotonic_counter": 24,
+      "payload": {
+        "address": 1031,
+        "quantity": 1,
+        "unit_id": 1
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-24"
+    },
+    "observation": {
+      "function": "FC03",
+      "payload_fields": [
+        "address",
+        "quantity",
+        "unit_id"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1",
+        "1031"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "0018000000050103020071",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "SERVICE_ACCESS"
+      ],
+      "decision_signature": "0xdea185440379345341b1c42b9d7e5f70ddc4ea7d954094f816e79565d13305da795a57ef62c8f82d052508822eacb029e82ee02b321fe5f08731d1be44d9cb751c",
+      "executed": true,
+      "high_risk": false,
+      "operation_key": "0xc59c46cfa647938dc5b69c0ebe2098c92d1d552e7be71bf3605ba262d3919a0e",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0xc59c46cfa647938dc5b69c0ebe2098c92d1d552e7be71bf3605ba262d3919a0e",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x00177136014c37e91ec83cfce1a847db51a1dad730d0b3c370741ad557ea56e4",
+        "request_hash": "0x80cfdc77e4c1e264e33c0ea72beea971cecd4ada2485aca880225466b11f571e",
+        "reservation_block": 0,
+        "response_hash": "0x7e8e16d64931b41ebb6a8ca186034229a55994f2ba89f76d5b1ef8ca1b26e351",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0x13f6ddc54c1a82ff46f093dc57b3a7c9004a59af77ba9f520acb4b657b3482730237f642a2042bff6b2cab32eef20a1eadc13d2fde547e458a761e66f9714d0c1c",
+        "timestamp": 1794204753.5038545,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x80cfdc77e4c1e264e33c0ea72beea971cecd4ada2485aca880225466b11f571e"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 10023,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          113
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-read",
+      "trace_id": "native-1794204752348163900-23"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[113]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": false,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "unsafe_candidate_set",
+      "required_level": 2,
+      "service": "plc-read"
+    },
+    "result": {
+      "allowed": false,
+      "backend_response_hex": null,
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x12ded37d1ae828e82f654aaaae3bd006b8a1a1abbad29d228a1c45a6418da6287eab5d5168881e785977da8cf71985bb118a6e3182ce8e8b5ce128c3d142efeb1b",
+      "executed": false,
+      "high_risk": true,
+      "operation_key": "0xe303ee3743ab1653c152ee22dbf8c9dcad545d5d9d2f185b01052faba58519ae",
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unsafe_candidate_set",
+        "required_level": 2,
+        "service": "plc-read"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "unsafe_candidate_set",
+      "receipt": null,
+      "recognition_version": "rules-v1",
+      "request_hash": "0x75e4673d63c8a4d17a561e6769e642474e28dc8e7589dd39bfd20b1111bd10da"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 23,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          113
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-23"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[113]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": "001700000006011004070001",
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x8c9ddd56b4c2a586f955b2e1f5383879676f3fea63a0d26bf97b40b4048e3e0f6685813a213d946cbb924253a2645b712a7a16a8c5c6b73aee2af7428dd004f41b",
+      "executed": true,
+      "high_risk": true,
+      "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "already_completed",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 0,
+        "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+        "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "receipt_hash": "0x9c4df410c548441fca34da4f73f08e85130cd57608164ce0a8379913ec5c1a1f",
+        "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c",
+        "reservation_block": 0,
+        "response_hash": "0xbb8184e2753c4baa55888094a2d09c499141cb5464f0507c8253b32f9f0f6d50",
+        "scope": "openplc/unit:1/holding:1031",
+        "signature": "0xfe64282da1e3a1fae144ee5507acaa48bfc0157775aa4d0b6ac4515409d02ee11cf2f78afc498bb28b18662703de286f1f960320b9a388cdc08823d37f3e3d1d1c",
+        "timestamp": 1794204753.4683282,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "recognition_version": "rules-v1",
+      "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c"
+    }
+  },
+  {
+    "envelope": {
+      "device_epoch": 1794204752348163900,
+      "domain": "tii-intent-gateway/operation/v1",
+      "function": "FC16",
+      "monotonic_counter": 23,
+      "payload": {
+        "address": 1031,
+        "unit_id": 1,
+        "values": [
+          114
+        ]
+      },
+      "principal_hash": "0x2d0a291c43de18216771456a91dfdf76fe6c82736c8f8505ec9b0e349ac92eab",
+      "protocol": "modbus/tcp",
+      "resource_scope": "openplc/unit:1/holding:1031",
+      "service_scope": "plc-command",
+      "trace_id": "native-1794204752348163900-23"
+    },
+    "observation": {
+      "function": "FC16",
+      "payload_fields": [
+        "address",
+        "unit_id",
+        "values"
+      ],
+      "payload_schema": "",
+      "payload_values": [
+        "1",
+        "1031",
+        "[114]"
+      ],
+      "protocol": "modbus/tcp",
+      "resource": "openplc/unit:1/holding:1031",
+      "topic": ""
+    },
+    "policy": {
+      "allowed": true,
+      "device_level": 3,
+      "policy_version": 1,
+      "reason": "allowed_safe_set",
+      "required_level": 3,
+      "service": "plc-command"
+    },
+    "result": {
+      "allowed": true,
+      "backend_response_hex": null,
+      "calibration_version": "deterministic",
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "decision_signature": "0x1ee6dff46ce695edd6092c6378a450fcc1947e62f33864f7605244f1fd97f92e6dad89b646445f85b016ce12ffe9f4323e1aa96728797ba9f3a99dd2089e5a2f1b",
+      "executed": false,
+      "high_risk": true,
+      "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      },
+      "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+      "reason": "operation_key_conflict",
+      "receipt": null,
+      "recognition_version": "rules-v1",
+      "request_hash": "0xb3c3f71357a9883f22ff3ce7ec519145a206f777a2359eaab86da653f5f7932c"
+    }
+  }
+]

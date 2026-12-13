@@ -1,0 +1,59 @@
+{
+  "title": "Semantic Mediation for Trustworthy Management of Legacy Industrial Services",
+  "version": "1.0.0",
+  "repository": "https://github.com/SJTU-DISLab/semantic-mediation-gateway",
+  "license": "MIT",
+  "integrity": "SHA256SUMS",
+  "verify": "python scripts/verify_artifact.py",
+  "local_replay": "python scripts/replay_local.py",
+  "experiments": [
+    {
+      "section": "5.5",
+      "method": "TLC bounded model check",
+      "inputs": ["formal/ReservationFencing.tla", "formal/ReservationFencing.cfg"],
+      "evidence": ["artifacts/local_prototype/results/tla_check.json", "artifacts/local_prototype/results/tla_check.log"]
+    },
+    {
+      "section": "7.1",
+      "method": "InvenTree acceptance, custom releases, recovery",
+      "evidence": ["artifacts/inventree/acceptance-memory-web-20261031", "artifacts/inventree/acceptance-qbft-python-20261031", "artifacts/inventree/validated-20261031"]
+    },
+    {
+      "section": "7.1",
+      "method": "FUXA and OpenPLC driver and readback",
+      "evidence": ["artifacts/local_supplement/fuxa-openplc-verified-final-20261031", "artifacts/local_supplement/fuxa-openplc-qbft-verified-20261031"],
+      "source_overrides": "artifacts/local_supplement/source-overrides"
+    },
+    {
+      "section": "7.1",
+      "method": "Local centralized and ledger-specification comparison",
+      "evidence": ["artifacts/backend_reuse/local-20261109", "artifacts/backend_reuse/two-register-20261109"]
+    },
+    {
+      "section": "7.2",
+      "method": "Generated recognition workload and ambiguous templates",
+      "seed": 20260711,
+      "evidence": ["artifacts/local_prototype/workload", "artifacts/local_prototype/results"]
+    },
+    {
+      "section": "7.3",
+      "method": "Local rejection checks and eight-host races and fault injection",
+      "run_id": "jnsm-20260806-a",
+      "evidence": ["artifacts/local_prototype/results/safety_attempts.csv", "artifacts/cloud_experiment/jnsm-20260806-a/faults/race.json", "artifacts/cloud_experiment/jnsm-20260806-a/faults/fault-report.json"]
+    },
+    {
+      "section": "7.4",
+      "method": "InvenTree paired serial stock writes",
+      "seed": 20261031,
+      "evidence": ["artifacts/inventree-performance/serial-memory-20261031", "artifacts/inventree-performance/serial-qbft-20261031", "artifacts/inventree-performance/validated-20261031"]
+    }
+  ],
+  "provenance": [
+    "The release retains processed measurements and original per-run evidence for the listed experiments. Deployment credentials, machine inventories, unrelated development runs and raw cloud performance streams are excluded.",
+    "Local paths in python-wheel.log and web-build.log were replaced by <home> or <project>. The InvenTree acceptance manifest lists hashes for these public copies. No measurements or response digests were edited.",
+    "The image and SDK identifiers in the latency results bind the original paired runs to the original InvenTree acceptance summary.",
+    "The FUXA manifests identify the validated sources. Apply the three files in source-overrides over the current source tree in a separate copy to recover those versions. Verification reads both trees without modifying either.",
+    "The local workload generator hashes UTF-8 text with LF, while the original experiment also recorded the serialized file hash with CRLF. Both are checked.",
+    "The repository uses the public npm registry with the locked package versions and integrity fields. Demo accounts are deterministic local test fixtures."
+  ]
+}

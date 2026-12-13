@@ -1,0 +1,512 @@
+[
+  {
+    "mode": "learned",
+    "state": "initial",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    }
+  },
+  {
+    "mode": "learned",
+    "state": "register_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 2,
+      "changed": 2,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/tags/observed/address",
+          "/devices/openplc/tags/setpoint/address"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "learned",
+    "state": "bulk_write",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/forceFC16"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "learned",
+    "state": "endpoint_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/address"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "native",
+    "state": "initial",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    }
+  },
+  {
+    "mode": "native",
+    "state": "register_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 2,
+      "changed": 2,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/tags/observed/address",
+          "/devices/openplc/tags/setpoint/address"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "native",
+    "state": "bulk_write",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/forceFC16"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "native",
+    "state": "endpoint_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    }
+  },
+  {
+    "mode": "sdk",
+    "state": "initial",
+    "application_source_churn": 7,
+    "deployment_delta_from_native": {
+      "added": 1,
+      "removed": 0,
+      "modified": 2,
+      "changed": 3,
+      "paths": {
+        "added": [
+          "/devices/openplc/property/integrationEndpoint"
+        ],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    }
+  },
+  {
+    "mode": "sdk",
+    "state": "register_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 1,
+      "removed": 0,
+      "modified": 2,
+      "changed": 3,
+      "paths": {
+        "added": [
+          "/devices/openplc/property/integrationEndpoint"
+        ],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 2,
+      "changed": 2,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/tags/observed/address",
+          "/devices/openplc/tags/setpoint/address"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "sdk",
+    "state": "bulk_write",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 1,
+      "removed": 0,
+      "modified": 2,
+      "changed": 3,
+      "paths": {
+        "added": [
+          "/devices/openplc/property/integrationEndpoint"
+        ],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/forceFC16"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "sdk",
+    "state": "endpoint_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 1,
+      "removed": 0,
+      "modified": 2,
+      "changed": 3,
+      "paths": {
+        "added": [
+          "/devices/openplc/property/integrationEndpoint"
+        ],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/integrationEndpoint"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "changed": 0,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      }
+    }
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 2,
+      "changed": 2,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/tags/observed/address",
+          "/devices/openplc/tags/setpoint/address"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/forceFC16"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "application_source_churn": 0,
+    "deployment_delta_from_native": {
+      "added": 0,
+      "removed": 0,
+      "modified": 3,
+      "changed": 3,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/polling",
+          "/devices/openplc/property/address",
+          "/devices/openplc/property/timeout"
+        ]
+      }
+    },
+    "maintenance_config_changes": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "changed": 1,
+      "paths": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "/devices/openplc/property/address"
+        ]
+      }
+    }
+  }
+]

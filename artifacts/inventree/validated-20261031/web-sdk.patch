@@ -1,0 +1,55 @@
+diff --git a/src/frontend/lib/types/Forms.tsx b/src/frontend/lib/types/Forms.tsx
+index 4fdbba6..a901534 100644
+--- a/src/frontend/lib/types/Forms.tsx
++++ b/src/frontend/lib/types/Forms.tsx
+@@ -166,6 +166,7 @@ export type ApiFormFieldSet = Record<string, ApiFormFieldType>;
+  * @param navigate : Optional navigate function to use for following results (if follow is true)
+  */
+ export interface ApiFormProps {
++  gatewayIntent?: 'COMMAND_EXECUTION' | 'ASSET_TRANSFER';
+   url: ApiEndpoints | string;
+   pk?: number | string;
+   pk_field?: string;
+diff --git a/src/frontend/src/components/forms/ApiForm.tsx b/src/frontend/src/components/forms/ApiForm.tsx
+index de38ebf..c4b3977 100644
+--- a/src/frontend/src/components/forms/ApiForm.tsx
++++ b/src/frontend/src/components/forms/ApiForm.tsx
+@@ -40,6 +40,7 @@ import type {
+   ApiFormFieldType,
+   ApiFormProps
+ } from '@lib/types/Forms';
++import { gatewayHeaders } from '../../intentGateway';
+ import { useApi } from '../../contexts/ApiContext';
+ import { isEquivalent } from '../../functions/comparison';
+ import { constructField, extractAvailableFields } from '../../functions/forms';
+@@ -497,8 +498,9 @@ export function ApiForm({
+       url: url,
+       params: method.toLowerCase() == 'get' ? jsonData : undefined,
+       data: hasFiles ? formData : jsonData,
+-      timeout: timeout,
++      timeout: props.gatewayIntent ? 180000 : timeout,
+       headers: {
++        ...gatewayHeaders(props.gatewayIntent),
+         'Content-Type': hasFiles ? 'multipart/form-data' : 'application/json'
+       }
+     })
+diff --git a/src/frontend/src/forms/StockForms.tsx b/src/frontend/src/forms/StockForms.tsx
+index a8f015b..e4b10c3 100644
+--- a/src/frontend/src/forms/StockForms.tsx
++++ b/src/frontend/src/forms/StockForms.tsx
+@@ -55,6 +55,7 @@ import {
+ } from 'react';
+ import { useFormContext, useWatch } from 'react-hook-form';
+ import { useNavigate } from 'react-router-dom';
++import { stockIntent } from '../intentGateway';
+ import { api } from '../App';
+ import RemoveRowButton from '../components/buttons/RemoveRowButton';
+ import {
+@@ -1980,6 +1981,7 @@ function useStockOperationModal({
+ 
+   return modalFunc({
+     url: endpoint,
++    gatewayIntent: stockIntent(endpoint),
+     fields: fields,
+     preFormContent: preFormContent,
+     title: title,

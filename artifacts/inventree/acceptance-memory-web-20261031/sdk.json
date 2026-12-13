@@ -1,0 +1,1181 @@
+{
+  "mode": "sdk",
+  "chain": "memory",
+  "server_version": {
+    "server": "InvenTree",
+    "id": null,
+    "version": "1.6.3",
+    "instance": "InvenTree",
+    "apiVersion": 561,
+    "worker_running": false,
+    "worker_count": 1,
+    "worker_pending_tasks": 88,
+    "plugins_enabled": false,
+    "plugins_install_disabled": true,
+    "email_configured": false,
+    "debug_mode": false,
+    "docker_mode": true,
+    "default_locale": "en-us",
+    "customize": {
+      "logo": "/static/img/inventree.png",
+      "splash": "/static/img/inventree_splash.jpg",
+      "login_message": null,
+      "navbar_message": null,
+      "disable_theme_storage": false
+    },
+    "active_plugins": false,
+    "system_health": null,
+    "database": null,
+    "platform": null,
+    "installer": null,
+    "target": null,
+    "django_admin": null,
+    "settings": {
+      "sso_enabled": false,
+      "sso_registration": false,
+      "registration_enabled": false,
+      "password_forgotten_enabled": true
+    },
+    "system_state": {
+      "cors_allow_all": true
+    }
+  },
+  "client": "official-python-and-web",
+  "records": [
+    {
+      "operation": "add",
+      "response": {
+        "items": [
+          {
+            "pk": 34,
+            "quantity": "7.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment add"
+      },
+      "client_ms": 508.2907001487911,
+      "state": [
+        {
+          "pk": 34,
+          "quantity": "17.0",
+          "location": 1
+        },
+        {
+          "pk": 35,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "remove",
+      "response": {
+        "items": [
+          {
+            "pk": 34,
+            "quantity": "3.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment remove"
+      },
+      "client_ms": 672.3412999417633,
+      "state": [
+        {
+          "pk": 34,
+          "quantity": "14.0",
+          "location": 1
+        },
+        {
+          "pk": 35,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "count",
+      "response": {
+        "items": [
+          {
+            "pk": 34,
+            "quantity": "19.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment count",
+        "location": null
+      },
+      "client_ms": 579.9863999709487,
+      "state": [
+        {
+          "pk": 34,
+          "quantity": "19.0",
+          "location": 1
+        },
+        {
+          "pk": 35,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "transfer",
+      "response": {
+        "items": [
+          {
+            "pk": 34,
+            "quantity": "19.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment transfer",
+        "location": 2
+      },
+      "client_ms": 646.1902000010014,
+      "state": [
+        {
+          "pk": 34,
+          "quantity": "19.0",
+          "location": 2
+        },
+        {
+          "pk": 35,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "batch_add",
+      "response": {
+        "items": [
+          {
+            "pk": 34,
+            "quantity": "2.00000",
+            "status": null,
+            "merge": false
+          },
+          {
+            "pk": 35,
+            "quantity": "2.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment batch"
+      },
+      "client_ms": 650.0949000474066,
+      "state": [
+        {
+          "pk": 34,
+          "quantity": "21.0",
+          "location": 2
+        },
+        {
+          "pk": 35,
+          "quantity": "7.0",
+          "location": 1
+        }
+      ]
+    }
+  ],
+  "web_records": [
+    {
+      "operation": "add",
+      "http_status": 201,
+      "declared_intent": "COMMAND_EXECUTION",
+      "state": {
+        "pk": 36,
+        "quantity": "17",
+        "location": 1
+      }
+    },
+    {
+      "operation": "remove",
+      "http_status": 201,
+      "declared_intent": "COMMAND_EXECUTION",
+      "state": {
+        "pk": 36,
+        "quantity": "14",
+        "location": 1
+      }
+    },
+    {
+      "operation": "count",
+      "http_status": 201,
+      "declared_intent": "COMMAND_EXECUTION",
+      "state": {
+        "pk": 36,
+        "quantity": "19",
+        "location": 1
+      }
+    },
+    {
+      "operation": "transfer",
+      "http_status": 201,
+      "declared_intent": "ASSET_TRANSFER",
+      "state": {
+        "pk": 36,
+        "quantity": "19",
+        "location": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "python_workflow",
+      "passed": true,
+      "operations": 5,
+      "rows_in_batch": 2,
+      "before": [
+        {
+          "pk": 34,
+          "quantity": "10.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            118
+          ]
+        },
+        {
+          "pk": 35,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            119
+          ]
+        }
+      ],
+      "after": [
+        {
+          "pk": 34,
+          "quantity": "21.0",
+          "location": 2,
+          "tracking_count": 6,
+          "tracking_ids": [
+            118,
+            120,
+            121,
+            122,
+            123,
+            124
+          ]
+        },
+        {
+          "pk": 35,
+          "quantity": "7.0",
+          "location": 1,
+          "tracking_count": 2,
+          "tracking_ids": [
+            119,
+            125
+          ]
+        }
+      ]
+    },
+    {
+      "check": "web_ui_workflow",
+      "passed": true,
+      "operations": 4,
+      "before": [
+        {
+          "pk": 36,
+          "quantity": "10.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            126
+          ]
+        },
+        {
+          "pk": 37,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            127
+          ]
+        }
+      ],
+      "after": [
+        {
+          "pk": 36,
+          "quantity": "19.0",
+          "location": 2,
+          "tracking_count": 5,
+          "tracking_ids": [
+            126,
+            128,
+            129,
+            130,
+            131
+          ]
+        },
+        {
+          "pk": 37,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            127
+          ]
+        }
+      ]
+    },
+    {
+      "check": "business_validation",
+      "passed": true,
+      "http_status": 400,
+      "state_unchanged": true
+    },
+    {
+      "check": "application_authentication",
+      "passed": true,
+      "http_status": 401,
+      "state_unchanged": true
+    },
+    {
+      "check": "gateway_policy_denial",
+      "passed": true,
+      "http_status": 403,
+      "state_unchanged": true
+    },
+    {
+      "check": "same_envelope_recovery",
+      "passed": true,
+      "reason": "already_finalized",
+      "state_unchanged": true,
+      "response_sha256": "0xb09d819ab2d78c45ef36147476a31a1d7e3c0c5b7b85092be3c35f3ac4628b77"
+    },
+    {
+      "check": "identical_new_requests",
+      "passed": true,
+      "new_operations": 2,
+      "keys": [
+        "0x4ac735d2b4a57701c0db2043601c55814d7cef82f42a0a6b488b5bc2e8161216",
+        "0x2ae4843621f2b88f913c1eff236594282080c5d52bc0ec59a004728511d7897a"
+      ],
+      "after": [
+        {
+          "pk": 34,
+          "quantity": "23.0",
+          "location": 2,
+          "tracking_count": 8,
+          "tracking_ids": [
+            118,
+            120,
+            121,
+            122,
+            123,
+            124,
+            132,
+            133
+          ]
+        },
+        {
+          "pk": 35,
+          "quantity": "7.0",
+          "location": 1,
+          "tracking_count": 2,
+          "tracking_ids": [
+            119,
+            125
+          ]
+        }
+      ]
+    },
+    {
+      "check": "unchanged_consumer_onboarding",
+      "passed": true,
+      "accepted": false,
+      "error_type": "HTTPError",
+      "http_status": 400,
+      "adaptation_required": true,
+      "before": [
+        {
+          "pk": 34,
+          "quantity": "23.0",
+          "location": 2,
+          "tracking_count": 8,
+          "tracking_ids": [
+            118,
+            120,
+            121,
+            122,
+            123,
+            124,
+            132,
+            133
+          ]
+        },
+        {
+          "pk": 35,
+          "quantity": "7.0",
+          "location": 1,
+          "tracking_count": 2,
+          "tracking_ids": [
+            119,
+            125
+          ]
+        }
+      ],
+      "after": [
+        {
+          "pk": 34,
+          "quantity": "23.0",
+          "location": 2,
+          "tracking_count": 8,
+          "tracking_ids": [
+            118,
+            120,
+            121,
+            122,
+            123,
+            124,
+            132,
+            133
+          ]
+        },
+        {
+          "pk": 35,
+          "quantity": "7.0",
+          "location": 1,
+          "tracking_count": 2,
+          "tracking_ids": [
+            119,
+            125
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc67b2f0994b4d468897625aebc4c9e16ae105268a84829fab82019a7f95ecd13",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 1,
+      "high_risk": true,
+      "operation_key": "0xdeac0bad0d8aa454f508bd624f99929e21330a36675b38a29dec939823597cb3",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 1,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xdeac0bad0d8aa454f508bd624f99929e21330a36675b38a29dec939823597cb3",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0xdc52f73b601c44121d4b8956b95716f58e7319f44b3dc7024203e62f5cf9d5dc",
+        "request_hash": "0xc05c430541e9bcd166f627c9a27c36bdd0599b58a37bdd36c198c11aef30c33d",
+        "reservation_block": 1,
+        "response_hash": "0xb09d819ab2d78c45ef36147476a31a1d7e3c0c5b7b85092be3c35f3ac4628b77",
+        "scope": "inventree/stock",
+        "signature": "0x90e0cee9ab103cdb1ffa58137a4d5b157057a539aa9ea9af65fe35aa4934df8c37f4a922e4f81a90e3e57a263e9fa4ab671c6e061c7c38dfce83a01e0e60b8d31c",
+        "timestamp": 1793421608.3906207,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0xc05c430541e9bcd166f627c9a27c36bdd0599b58a37bdd36c198c11aef30c33d",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.9658999517560005,
+        "end_to_end_gateway": 479.5683000702411,
+        "fep_backend": 127.31390004046261,
+        "fep_durable_admission": 45.00659997574985,
+        "fep_finality_validation": 2.3767000529915094,
+        "fep_receipt_persistence": 139.79050004854798,
+        "fep_receipt_ready_gateway": 470.8757000043988,
+        "finalize": 8.69260006584227,
+        "gateway_to_fep": 466.1561001557857,
+        "policy": 2.186700003221631,
+        "recognition": 0.1314000692218542,
+        "reservation_finality": 2.4014997761696577,
+        "reservation_submit_and_wait": 0.4355998244136572
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xfcd9913b3dee1ef701bd3b2082cbe9e3e7508172db55ff48ac61690432bba65a",
+      "durable_response_sha256": "0xb09d819ab2d78c45ef36147476a31a1d7e3c0c5b7b85092be3c35f3ac4628b77"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/remove/",
+      "body_sha256": "0x319410008bdf95929a9cc6d5b3cbf00c5c8cc35958f919c1e2e45bd219bcb08c",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 2,
+      "high_risk": true,
+      "operation_key": "0x129c8e817cbcb8f91e80b1a011389ba8237545192b092b7ad4d1740e0a2d2861",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 2,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x129c8e817cbcb8f91e80b1a011389ba8237545192b092b7ad4d1740e0a2d2861",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0xd4388fa10c881b5194e8cbfd27bc7e76fc9f260020f8cf2fb9a779961b15580b",
+        "request_hash": "0x8deba30e22b3301d13fcd931917d99316531142a506f2b098a4a7baf29c656b1",
+        "reservation_block": 3,
+        "response_hash": "0x4495d333ba327cf10013c24619d945b2d10bc8605456b51753375189b30f0957",
+        "scope": "inventree/stock",
+        "signature": "0xdd3e0c26442b6d4b73a8abd1db9fd31022ebd7b8f265cbd7efc02b063839b0f97aea1724c56ae5f4578bc72b5532805b1282399719ff0e47fa2a119a77f6a5b71b",
+        "timestamp": 1793421609.4015439,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x8deba30e22b3301d13fcd931917d99316531142a506f2b098a4a7baf29c656b1",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.72180007211864,
+        "end_to_end_gateway": 652.1437999326736,
+        "fep_backend": 149.81539989821613,
+        "fep_durable_admission": 46.85740009881556,
+        "fep_finality_validation": 2.6976000517606735,
+        "fep_receipt_persistence": 295.8239000290632,
+        "fep_receipt_ready_gateway": 613.4168999269605,
+        "finalize": 38.726900005713105,
+        "gateway_to_fep": 609.8068000283092,
+        "policy": 1.209900015965104,
+        "recognition": 0.11519994586706161,
+        "reservation_finality": 2.2849999368190765,
+        "reservation_submit_and_wait": 0.5631998647004366
+      },
+      "http_status": 201,
+      "http_body_sha256": "0x7877d62e93fecbe3b50d0488ced5db60e0a623aa5561a3919d6aea21900f98db",
+      "durable_response_sha256": "0x4495d333ba327cf10013c24619d945b2d10bc8605456b51753375189b30f0957"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/count/",
+      "body_sha256": "0xf493d1d904a893dd1ef0a467a5f99da7d1e62f7081a731c60cd55f4733644d03",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 3,
+      "high_risk": true,
+      "operation_key": "0xaf30256ec1c8aecb2c874d3f50cf3f393e99d126d97910ad832d94c7af227e8b",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 3,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xaf30256ec1c8aecb2c874d3f50cf3f393e99d126d97910ad832d94c7af227e8b",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x808eea15d8fbc4159cce7a5a5539b94633df09e4aa358f2bfebb0b6a1559664d",
+        "request_hash": "0x5586806ffd67383b1e8844065cd0feb612c69983349c9075b26539eb92d308ce",
+        "reservation_block": 5,
+        "response_hash": "0x00217f711b564347456b1f928f432b6bbde86d9e85f1ae8d43f8c0fd7746ed66",
+        "scope": "inventree/stock",
+        "signature": "0xce5cade5a259e75b46ef58faaed1bd978df3981ea86690cc7112d99cca280ff131657baa8a2f945ea4161e6b55cc0988573f1fd196c0e2ddd1240fce1798f43f1b",
+        "timestamp": 1793421610.4623215,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x5586806ffd67383b1e8844065cd0feb612c69983349c9075b26539eb92d308ce",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.738299848511815,
+        "end_to_end_gateway": 549.2110000923276,
+        "fep_backend": 169.97819999232888,
+        "fep_durable_admission": 52.74410010315478,
+        "fep_finality_validation": 2.183399861678481,
+        "fep_receipt_persistence": 171.06870003044605,
+        "fep_receipt_ready_gateway": 510.4278000071645,
+        "finalize": 38.78320008516312,
+        "gateway_to_fep": 506.5321000292897,
+        "policy": 1.3388001825660467,
+        "recognition": 0.16009993851184845,
+        "reservation_finality": 2.3967998567968607,
+        "reservation_submit_and_wait": 0.6585000082850456
+      },
+      "http_status": 201,
+      "http_body_sha256": "0x5b6b2081fd65346cc6438b963c9ec00b6025137be7c3dd9b94b59c8dd28791e2",
+      "durable_response_sha256": "0x00217f711b564347456b1f928f432b6bbde86d9e85f1ae8d43f8c0fd7746ed66"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/transfer/",
+      "body_sha256": "0x0b70b368a96746ad69ab3030ecf00baa8b8ef654609b4912e7140942ae64c6f6",
+      "allowed": true,
+      "candidates": [
+        "ASSET_TRANSFER"
+      ],
+      "executed": true,
+      "fence": 4,
+      "high_risk": true,
+      "operation_key": "0x852705a03bc81481575e3cfa8a8fbea0c66a00b744fa880b8698e3646c342573",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 4,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x852705a03bc81481575e3cfa8a8fbea0c66a00b744fa880b8698e3646c342573",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x94611079f2b055ce0fa4d33d7f1419e9abf308da28bbc067c7418e955ed8affe",
+        "request_hash": "0xf510d44622ba9ba9cbe9dae2ec2100e9ebe18ddd5c98b571479d4682a57af92d",
+        "reservation_block": 7,
+        "response_hash": "0xa8b47121b653ad222de4c7d9703b580b01d91580ed1dea0c692cfd322237ed83",
+        "scope": "inventree/stock",
+        "signature": "0x80013cfd237beea868170459fffff00e6a4d54befd2685808e790bdb8284e58b1782e2c321203424065ad52a9ca6c7d209d3dcf9899f95043e6fa956c0fe2fe91b",
+        "timestamp": 1793421611.5385325,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0xf510d44622ba9ba9cbe9dae2ec2100e9ebe18ddd5c98b571479d4682a57af92d",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.8291000742465258,
+        "end_to_end_gateway": 615.466499933973,
+        "fep_backend": 233.3860001526773,
+        "fep_durable_admission": 73.82599986158311,
+        "fep_finality_validation": 2.626500092446804,
+        "fep_receipt_persistence": 195.5647999420762,
+        "fep_receipt_ready_gateway": 610.0509997922927,
+        "finalize": 5.415500141680241,
+        "gateway_to_fep": 606.0136999003589,
+        "policy": 1.3333000242710114,
+        "recognition": 0.23529981262981892,
+        "reservation_finality": 2.4687000550329685,
+        "reservation_submit_and_wait": 0.6395999807864428
+      },
+      "http_status": 201,
+      "http_body_sha256": "0x48b1edd168675139fb1b9c27df3e49d72bcb122b25b0a37259fc234e06b43a94",
+      "durable_response_sha256": "0xa8b47121b653ad222de4c7d9703b580b01d91580ed1dea0c692cfd322237ed83"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0x143b28a3717e6d1946006bc2358f46a6870389073f813ef67b02b0c33c71d8d7",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 5,
+      "high_risk": true,
+      "operation_key": "0xc5b8b8cdbcfb327186cd90bddcd99aa7ed24300a471befe4e4e67246ed229e55",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 5,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xc5b8b8cdbcfb327186cd90bddcd99aa7ed24300a471befe4e4e67246ed229e55",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0xc7286571dec92dd2bbb15d969bdd67234776129ef03bbb21bd6c06710a95a612",
+        "request_hash": "0xfe9c63507439d90bb98c6e689d77d80430bb484331cd41eb52b567752b15c80e",
+        "reservation_block": 9,
+        "response_hash": "0xf5ac384eb5ea21be4b859ce921d976d8ec1f2ef9dbd241c7dd85f8190f6c8241",
+        "scope": "inventree/stock",
+        "signature": "0x012ed4de10e4f32c7c221ee572952bda8ebbaab64614eab8ececa2381ba952fa5c591f68b1359111ade10f063d961b5d2b4313348c369e69e403ff26be3d5d871c",
+        "timestamp": 1793421612.7593114,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0xfe9c63507439d90bb98c6e689d77d80430bb484331cd41eb52b567752b15c80e",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.351900165900588,
+        "end_to_end_gateway": 622.9936999734491,
+        "fep_backend": 238.2234998513013,
+        "fep_durable_admission": 63.21620009839535,
+        "fep_finality_validation": 1.9791999366134405,
+        "fep_receipt_persistence": 199.76590014994144,
+        "fep_receipt_ready_gateway": 618.6937999445945,
+        "finalize": 4.2999000288546085,
+        "gateway_to_fep": 615.6303999014199,
+        "policy": 1.2158998288214207,
+        "recognition": 0.12010009959340096,
+        "reservation_finality": 1.7274001147598028,
+        "reservation_submit_and_wait": 0.3754999488592148
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xacb80bafabf7bfad3bee9231f90a61bbf5f1d000cb7cc94a34b2d5a07539890b",
+      "durable_response_sha256": "0xf5ac384eb5ea21be4b859ce921d976d8ec1f2ef9dbd241c7dd85f8190f6c8241"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0x58044a594aa72434dbdd01164a1c9ddfd6a74a9af4f60d681bbf194fc5c1c42d",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 6,
+      "high_risk": true,
+      "operation_key": "0x85d4752d3bb74249896dc1ae61f2c6d74b4f69631e08ad8362dadd79865d9f57",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 6,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x85d4752d3bb74249896dc1ae61f2c6d74b4f69631e08ad8362dadd79865d9f57",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x24c995ab9212cfed3c3b55af312b6453a072e56e3cca2d31b4e08de425eb0a52",
+        "request_hash": "0x2c0d8bba5b2ff0e5b07fcd2fb1fdc6e430fb6e0b73102cfe079057ab500a97bc",
+        "reservation_block": 11,
+        "response_hash": "0xcff0b68ccc9a95287708d89f5cfe4a316e6fdf5077865e92faaeb7ddc366fefd",
+        "scope": "inventree/stock",
+        "signature": "0x0ee6fcf0afbf00cab26ccf0a0170d6777ee3364eaf4276626e83f4b3bbaeb503794d7d838314a609249579bb6af77843d7670e4b28e8ee16fcedf23915c080fd1c",
+        "timestamp": 1793421633.1227386,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x2c0d8bba5b2ff0e5b07fcd2fb1fdc6e430fb6e0b73102cfe079057ab500a97bc",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 6.0755000449717045,
+        "end_to_end_gateway": 549.1400000173599,
+        "fep_backend": 192.41300015710294,
+        "fep_durable_admission": 94.65330000966787,
+        "fep_finality_validation": 2.7836998924613,
+        "fep_receipt_persistence": 150.43579996563494,
+        "fep_receipt_ready_gateway": 546.339200111106,
+        "finalize": 2.8007999062538147,
+        "gateway_to_fep": 536.7564000189304,
+        "policy": 2.2007999941706657,
+        "recognition": 0.1580000389367342,
+        "reservation_finality": 7.224000059068203,
+        "reservation_submit_and_wait": 1.1485000140964985
+      },
+      "http_status": 201,
+      "http_body_sha256": "0x9c85e6ce7515356e8986b132251536717d5e527fcba3937860e84e594cb7132f",
+      "durable_response_sha256": "0xcff0b68ccc9a95287708d89f5cfe4a316e6fdf5077865e92faaeb7ddc366fefd"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/remove/",
+      "body_sha256": "0xbac68af45855f1ed2d9f0122bd72d034b9ee7a305870585e72cea802bc77d7c7",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 7,
+      "high_risk": true,
+      "operation_key": "0x2a8d4a33bbced68b836d1b5c2d68ebbef6c5dc942c44573ee9bacdecc70e9316",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 7,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x2a8d4a33bbced68b836d1b5c2d68ebbef6c5dc942c44573ee9bacdecc70e9316",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0xd2773e0d44c80d099176b594d5d958dcbfe85e5e21e71ce77a0fda76b5185d56",
+        "request_hash": "0xe35433252c478e42d8c274213e75a844a4c0bfcc02e477a7db27833fcf5efcdf",
+        "reservation_block": 13,
+        "response_hash": "0x70dc106f1998d7b80c0e151cabd550fc696eeaf8665ef2cc1ae6d6826dd1bb0e",
+        "scope": "inventree/stock",
+        "signature": "0x9859ab94a9c056a15f2cef654ab596a41e07871820257812baba29d04eadba8f355db88a2483def9b0e8941c4650fc4d518c3948b90fa6f3d1c4f1f49dc2c8d31c",
+        "timestamp": 1793421635.0756285,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0xe35433252c478e42d8c274213e75a844a4c0bfcc02e477a7db27833fcf5efcdf",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.6010000836104155,
+        "end_to_end_gateway": 841.628200141713,
+        "fep_backend": 329.435900086537,
+        "fep_durable_admission": 66.36399985291064,
+        "fep_finality_validation": 2.0447999704629183,
+        "fep_receipt_persistence": 330.39080002345145,
+        "fep_receipt_ready_gateway": 837.0819000992924,
+        "finalize": 4.546300042420626,
+        "gateway_to_fep": 833.517299965024,
+        "policy": 1.0726000182330608,
+        "recognition": 0.11090002954006195,
+        "reservation_finality": 2.3811000864952803,
+        "reservation_submit_and_wait": 0.7801000028848648
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xecc4757ed5eec2aa393ec0a35ace8c6dec115c9899b8def8d5fd8606e4c77a75",
+      "durable_response_sha256": "0x70dc106f1998d7b80c0e151cabd550fc696eeaf8665ef2cc1ae6d6826dd1bb0e"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/count/",
+      "body_sha256": "0x43406cfaad90097d6c4044f8e09e53d862222be76ed0e54f591da159992e7f5b",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 8,
+      "high_risk": true,
+      "operation_key": "0xa95aa0c6b2bbd58e16f0d10b78c4ff6192f1d028fc3caaec78667195ab90e12e",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 8,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xa95aa0c6b2bbd58e16f0d10b78c4ff6192f1d028fc3caaec78667195ab90e12e",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x4a636ca91f2760cced9892826541f1d2bb537bb7405ee70ac2fbe32dc7780514",
+        "request_hash": "0x7251d3ae07cd84b3583861608d08e29992c7a8f4001154b28b668f84dc736ba5",
+        "reservation_block": 15,
+        "response_hash": "0xc1b53e760bf2ddd4ee99e4ed97735f90e760c9292224721d1821b844dc3ee0b9",
+        "scope": "inventree/stock",
+        "signature": "0x13f5e646615727b9f6bb2ddf7f55613c09ca2c5a03ec40369beb48510bf992f5078ae6f3a9ac92f9119fc1a96f5d661c1fc7cacb5946ebe45559e9c59466e6a31c",
+        "timestamp": 1793421638.5003562,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x7251d3ae07cd84b3583861608d08e29992c7a8f4001154b28b668f84dc736ba5",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 2.314500045031309,
+        "end_to_end_gateway": 1547.5046001374722,
+        "fep_backend": 512.4617998953909,
+        "fep_durable_admission": 179.30399999022484,
+        "fep_finality_validation": 6.170500069856644,
+        "fep_receipt_persistence": 631.3353001605719,
+        "fep_receipt_ready_gateway": 1506.4898000564426,
+        "finalize": 41.014800081029534,
+        "gateway_to_fep": 1500.9953998960555,
+        "policy": 2.1156000439077616,
+        "recognition": 0.16940012574195862,
+        "reservation_finality": 3.209399990737438,
+        "reservation_submit_and_wait": 0.8948999457061291
+      },
+      "http_status": 201,
+      "http_body_sha256": "0x554051bf870fa431747f5b4240562901ff330ad955bde9bdcf21ab97b8191491",
+      "durable_response_sha256": "0xc1b53e760bf2ddd4ee99e4ed97735f90e760c9292224721d1821b844dc3ee0b9"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/transfer/",
+      "body_sha256": "0xc4369464ba1d842d70e6aac74e4a027c7859d85f9658b679ab008194bd2011ab",
+      "allowed": true,
+      "candidates": [
+        "ASSET_TRANSFER"
+      ],
+      "executed": true,
+      "fence": 9,
+      "high_risk": true,
+      "operation_key": "0xe21a947a903b0ab2ddc0c37ac7af0c2ccbaf869693f9859d9440466b090e6c5f",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 9,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xe21a947a903b0ab2ddc0c37ac7af0c2ccbaf869693f9859d9440466b090e6c5f",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x8436aff6befd68a3fa2399985966e2873576120f8e2f60f8e1049e6fcebd8774",
+        "request_hash": "0x7f127b541953d480cf3d7f886ed31bc0712b2423bd4daa1decad686bb0f0be25",
+        "reservation_block": 17,
+        "response_hash": "0x190370b2e7b43f3a6b79a41505cb7ba6b00bead3a9d9a8c4ab5eda79161d6d00",
+        "scope": "inventree/stock",
+        "signature": "0x02e2043a3d1a4663dcecae0e9c5dec814bc2f2ba763c1fcfeb801243d9b9616c2e5d14b44b72dfe6d0ca512291afb034fd42c1cf4377b0c4a36bb2d97579fab01c",
+        "timestamp": 1793421642.3713737,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x7f127b541953d480cf3d7f886ed31bc0712b2423bd4daa1decad686bb0f0be25",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 2.04060017131269,
+        "end_to_end_gateway": 1186.3779001869261,
+        "fep_backend": 411.08150011859834,
+        "fep_durable_admission": 439.8496998474002,
+        "fep_finality_validation": 7.282700156792998,
+        "fep_receipt_persistence": 205.9446000494063,
+        "fep_receipt_ready_gateway": 1180.3707000799477,
+        "finalize": 6.007200106978416,
+        "gateway_to_fep": 1175.194599898532,
+        "policy": 2.0687999203801155,
+        "recognition": 0.19860011525452137,
+        "reservation_finality": 2.90870014578104,
+        "reservation_submit_and_wait": 0.8680999744683504
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xada4bc1103a646290b813dc053a86bb5e3eadba68a448aa080a859cd72f97c5f",
+      "durable_response_sha256": "0x190370b2e7b43f3a6b79a41505cb7ba6b00bead3a9d9a8c4ab5eda79161d6d00"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc3255c81ddb671368c82547d86f286663073bdc794448e1e061c7122a0a7d774",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 10,
+      "high_risk": true,
+      "operation_key": "0x564e20364f116de4fb96557ba18f38f387735e89ad7bf998d050bff7d81d6a74",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 10,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x564e20364f116de4fb96557ba18f38f387735e89ad7bf998d050bff7d81d6a74",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x79415197883fab334e4d7cebba76e272f615a50964244a6334865be66fa5d7c3",
+        "request_hash": "0x02289e414c7b887607c65804a2888edcacf0459c3ac51a24b01db1348c711c9f",
+        "reservation_block": 19,
+        "response_hash": "0x3d06c258d5f3ca6d32bd7f56278abe06f1729ae4e58e4367613119eb1df34072",
+        "scope": "inventree/stock",
+        "signature": "0x7f49825d9340ffb0e92b3f14f0355b2034833acafc4c1bea860f4a21f815b54f5941fb902ac65365ec057b567ff8e5f238acfa552a6b6d22b07750c624ab89521c",
+        "timestamp": 1793421649.6096447,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x02289e414c7b887607c65804a2888edcacf0459c3ac51a24b01db1348c711c9f",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 3.0370999593287706,
+        "end_to_end_gateway": 983.1211999990046,
+        "fep_backend": 139.35879990458488,
+        "fep_durable_admission": 96.00590006448328,
+        "fep_finality_validation": 5.75889996252954,
+        "fep_receipt_persistence": 389.21900000423193,
+        "fep_receipt_ready_gateway": 960.862800013274,
+        "finalize": 22.258399985730648,
+        "gateway_to_fep": 954.2726001236588,
+        "policy": 1.581499818712473,
+        "recognition": 0.18030009232461452,
+        "reservation_finality": 4.828399978578091,
+        "reservation_submit_and_wait": 1.79130001924932
+      },
+      "http_status": 400,
+      "http_body_sha256": "0xc455e97aff1e6b06400c252acfd212dfc3d9c5e663d359049cd2f27e76a0250f",
+      "durable_response_sha256": "0x3d06c258d5f3ca6d32bd7f56278abe06f1729ae4e58e4367613119eb1df34072"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc9ac21a10db325b05a5fa27c1e8c5a1e2a55bbbf9f4bcdb969468123834b731c",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 11,
+      "high_risk": true,
+      "operation_key": "0xa0dd0871672b086d12a55766eaa2c607dde145164345940799751720302d8ba8",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 11,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0xa0dd0871672b086d12a55766eaa2c607dde145164345940799751720302d8ba8",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x5aa5ff342622ac727ffcf7a6480f2a2c95bbfff1b19d4204bccf44c45653f617",
+        "request_hash": "0xaaa528804633c5f496a86613b843ac82641714a36a270abd8581389fef86b851",
+        "reservation_block": 21,
+        "response_hash": "0x674c86bd413ff66aa06453047a09b13918d6feea839515fb25f83054715888eb",
+        "scope": "inventree/stock",
+        "signature": "0x448abcf61a03a35057e7ada323f7a4c4b6f6f4c25aaeb02bf0f7b3ae01c4cab7355e73d75669d2fb5f1262e5852f9490a62d45994d0e7d7033fd86770fa23f191c",
+        "timestamp": 1793421652.5131636,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0xaaa528804633c5f496a86613b843ac82641714a36a270abd8581389fef86b851",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 1.7552000936120749,
+        "end_to_end_gateway": 516.8705000542104,
+        "fep_backend": 52.788399858400226,
+        "fep_durable_admission": 121.42219999805093,
+        "fep_finality_validation": 2.915500197559595,
+        "fep_receipt_persistence": 214.0012001618743,
+        "fep_receipt_ready_gateway": 506.1389000620693,
+        "finalize": 10.731599992141128,
+        "gateway_to_fep": 502.36500008031726,
+        "policy": 1.240499783307314,
+        "recognition": 0.24170009419322014,
+        "reservation_finality": 2.291700104251504,
+        "reservation_submit_and_wait": 0.5365000106394291
+      },
+      "http_status": 401,
+      "http_body_sha256": "0x1a7ddf1afdc4e74e592161567b7e0f79b8814b86220369665a35104ad4e2722e",
+      "durable_response_sha256": "0x674c86bd413ff66aa06453047a09b13918d6feea839515fb25f83054715888eb"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc9ac21a10db325b05a5fa27c1e8c5a1e2a55bbbf9f4bcdb969468123834b731c",
+      "allowed": false,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": false,
+      "fence": null,
+      "high_risk": true,
+      "operation_key": "0x700db49f91c77601fe5519a2d935e997ccd2aa1b3fd619bccd89bad1b09523c8",
+      "policy_allowed": false,
+      "reason": "service_not_authorized",
+      "receipt": null,
+      "request_hash": "0xfac33af166a16e373a21511afce3d2cc5e03b174824364e6d6c3a96f59f120e9",
+      "reservation_state": null,
+      "timings_ms": {}
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc9ac21a10db325b05a5fa27c1e8c5a1e2a55bbbf9f4bcdb969468123834b731c",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 12,
+      "high_risk": true,
+      "operation_key": "0x4ac735d2b4a57701c0db2043601c55814d7cef82f42a0a6b488b5bc2e8161216",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 12,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x4ac735d2b4a57701c0db2043601c55814d7cef82f42a0a6b488b5bc2e8161216",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0xcd01e8b19bf64c2bfd7438187e9cee845199cc38bdde5d5aa012d440fa20a08c",
+        "request_hash": "0x9e3aab4375b7d2c3f48d3e2ebc7afec193a77ffbedeb30c531f1c389520a9007",
+        "reservation_block": 23,
+        "response_hash": "0xe5d6e5e2082042c257cf41c7439fbdb50240bbdb1186c51ec1c53a54b435b610",
+        "scope": "inventree/stock",
+        "signature": "0x0f268506dfef0afdf5510cb4817531ec173c7bf2549b3f7b7bde7d494797408b723d8b3f00927ee58d1ce3c33b1f3ad05c08c330e7cb3382e9736a53825714c31b",
+        "timestamp": 1793421656.6997933,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x9e3aab4375b7d2c3f48d3e2ebc7afec193a77ffbedeb30c531f1c389520a9007",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 2.5020998436957598,
+        "end_to_end_gateway": 814.2070998437703,
+        "fep_backend": 284.41959992051125,
+        "fep_durable_admission": 90.73629998601973,
+        "fep_finality_validation": 2.437399933114648,
+        "fep_receipt_persistence": 213.22040003724396,
+        "fep_receipt_ready_gateway": 775.2584000118077,
+        "finalize": 38.948699831962585,
+        "gateway_to_fep": 770.5075000412762,
+        "policy": 1.2250000145286322,
+        "recognition": 0.09620003402233124,
+        "reservation_finality": 3.4296999219805,
+        "reservation_submit_and_wait": 0.9276000782847404
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xb2878bbda7edb824cf77938ed0310b167813f88f320960f6b9acea4884f86bf0",
+      "durable_response_sha256": "0xe5d6e5e2082042c257cf41c7439fbdb50240bbdb1186c51ec1c53a54b435b610"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/add/",
+      "body_sha256": "0xc9ac21a10db325b05a5fa27c1e8c5a1e2a55bbbf9f4bcdb969468123834b731c",
+      "allowed": true,
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "executed": true,
+      "fence": 13,
+      "high_risk": true,
+      "operation_key": "0x2ae4843621f2b88f913c1eff236594282080c5d52bc0ec59a004728511d7897a",
+      "policy_allowed": true,
+      "reason": "finalized_success",
+      "receipt": {
+        "admission_status": "RECEIPTED",
+        "backend_status": "SUCCESS",
+        "chain_id": 0,
+        "fence": 13,
+        "fep_address": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+        "operation_key": "0x2ae4843621f2b88f913c1eff236594282080c5d52bc0ec59a004728511d7897a",
+        "policy_root": "0xd50217869647f5f7278eb12ba7e6ee37ca36d9f68cb447aaa23d96dc0e3f0a06",
+        "receipt_hash": "0x61c8c89803c1d0f3053fdfb540b661833205bb07160e1bb833439d7934680089",
+        "request_hash": "0x37cf1d29e7b43857b4569b4ea040fee8bcbc7b51f9b5318a3e97ee5e4d2cefb9",
+        "reservation_block": 25,
+        "response_hash": "0x33435d492f8f42c7d587ec82cc3376706bd535aa33a5af11791c6162a7add6a1",
+        "scope": "inventree/stock",
+        "signature": "0x96d2fc4abe2d924d79c54058701680b0cf685857783e2884c6d0f7ea7e17abf04b50089b212988836d1210d998abee65fb797e8aa583ab571fdb99ac88511d451b",
+        "timestamp": 1793421657.557454,
+        "type": "ExecutionReceiptContent",
+        "verifying_contract": "0x0000000000000000000000000000000000000000"
+      },
+      "request_hash": "0x37cf1d29e7b43857b4569b4ea040fee8bcbc7b51f9b5318a3e97ee5e4d2cefb9",
+      "reservation_state": "FINALIZED_SUCCESS",
+      "timings_ms": {
+        "decision_certificate": 2.2118999622762203,
+        "end_to_end_gateway": 909.7200001124293,
+        "fep_backend": 325.12989989481866,
+        "fep_durable_admission": 105.49700004048645,
+        "fep_finality_validation": 1.601099967956543,
+        "fep_receipt_persistence": 294.7873000521213,
+        "fep_receipt_ready_gateway": 869.6264000609517,
+        "finalize": 40.09360005147755,
+        "gateway_to_fep": 865.195200080052,
+        "policy": 1.3373999390751123,
+        "recognition": 0.1205001026391983,
+        "reservation_finality": 2.973299939185381,
+        "reservation_submit_and_wait": 0.7613999769091606
+      },
+      "http_status": 201,
+      "http_body_sha256": "0xb2878bbda7edb824cf77938ed0310b167813f88f320960f6b9acea4884f86bf0",
+      "durable_response_sha256": "0x33435d492f8f42c7d587ec82cc3376706bd535aa33a5af11791c6162a7add6a1"
+    }
+  ],
+  "runtime": {
+    "chain": "memory",
+    "storage": "PostgreSQL FEP / SQLite gateway",
+    "transport": "mTLS ingress and mTLS FEP on loopback",
+    "backend": "InvenTree 1.6.3 HTTP stock API",
+    "lease_s": 180,
+    "certificate_ttl_s": 120,
+    "postgresql_serialization_retries": 12,
+    "fep_tls_client_cn": "gateway-a",
+    "ingress_tls_client_cn": "device-alpha"
+  }
+}

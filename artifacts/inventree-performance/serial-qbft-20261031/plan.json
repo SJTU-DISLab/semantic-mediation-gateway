@@ -1,0 +1,20 @@
+{
+  "tag": "serial-qbft-20261031",
+  "chain": "qbft",
+  "blocks": 12,
+  "requests": 8,
+  "concurrency": [
+    1
+  ],
+  "host": "Windows-10-10.0.26200-SP0",
+  "seed": 20261031,
+  "workload": "Official Python StockItem.addStockItems; one item and quantity +1 per request",
+  "boundary": "Stock method call through full HTTP response, including ledger finalization",
+  "exclusions": "client construction, deployment, fixture creation, warmup and state readback",
+  "controls": "Fixed RQ1 SDK helper and Django middleware; common policy, HTTP adapter, mTLS, PostgreSQL FEP and SQLite gateway",
+  "workers_per_app": 2,
+  "threads_per_worker": 4,
+  "statistics": "Median paired block-p50 differences; 10000 block-bootstrap resamples, seed 20261031",
+  "load": "Serial closed-loop finite batches; one active integration at a time on one physical host",
+  "scope": "Frozen inventory-wide fencing scope; concurrency 1 measures admitted completion without competing fences"
+}

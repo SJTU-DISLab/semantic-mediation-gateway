@@ -1,0 +1,76 @@
+{
+  "devices": {
+    "device-alpha": {
+      "credential_hash": "",
+      "device_id": "",
+      "level": 3,
+      "network_binding": "",
+      "revocation_epoch": 0,
+      "revoked": false,
+      "services": [
+        "device-admission",
+        "maintenance-command",
+        "plc-command",
+        "plc-read",
+        "security-monitor",
+        "telemetry"
+      ]
+    }
+  },
+  "services": {
+    "device-admission": {
+      "active": true,
+      "allowed_intents": [
+        "DEVICE_ADMISSION"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 1,
+      "service_id": "device-admission"
+    },
+    "maintenance-command": {
+      "active": true,
+      "allowed_intents": [
+        "COMMAND_EXECUTION"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 3,
+      "service_id": "maintenance-command"
+    },
+    "plc-command": {
+      "active": true,
+      "allowed_intents": [
+        "COMMAND_EXECUTION"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 3,
+      "service_id": "plc-command"
+    },
+    "plc-read": {
+      "active": true,
+      "allowed_intents": [
+        "SERVICE_ACCESS"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 2,
+      "service_id": "plc-read"
+    },
+    "security-monitor": {
+      "active": true,
+      "allowed_intents": [
+        "SECURITY_ALERT"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 1,
+      "service_id": "security-monitor"
+    },
+    "telemetry": {
+      "active": true,
+      "allowed_intents": [
+        "DATA_UPLOAD"
+      ],
+      "policy_version": 1,
+      "required_trust_level": 2,
+      "service_id": "telemetry"
+    }
+  }
+}

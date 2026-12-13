@@ -1,0 +1,348 @@
+{
+  "mode": "native",
+  "chain": "none",
+  "server_version": {
+    "server": "InvenTree",
+    "id": null,
+    "version": "1.6.3",
+    "instance": "InvenTree",
+    "apiVersion": 561,
+    "worker_running": false,
+    "worker_count": 1,
+    "worker_pending_tasks": 78,
+    "plugins_enabled": false,
+    "plugins_install_disabled": true,
+    "email_configured": false,
+    "debug_mode": false,
+    "docker_mode": true,
+    "default_locale": "en-us",
+    "customize": {
+      "logo": "/static/img/inventree.png",
+      "splash": "/static/img/inventree_splash.jpg",
+      "login_message": null,
+      "navbar_message": null,
+      "disable_theme_storage": false
+    },
+    "active_plugins": false,
+    "system_health": null,
+    "database": null,
+    "platform": null,
+    "installer": null,
+    "target": null,
+    "django_admin": null,
+    "settings": {
+      "sso_enabled": false,
+      "sso_registration": false,
+      "registration_enabled": false,
+      "password_forgotten_enabled": true
+    },
+    "system_state": {
+      "cors_allow_all": true
+    }
+  },
+  "client": "official-python-and-web",
+  "records": [
+    {
+      "operation": "add",
+      "response": {
+        "items": [
+          {
+            "pk": 30,
+            "quantity": "7.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment add"
+      },
+      "client_ms": 204.76959994994104,
+      "state": [
+        {
+          "pk": 30,
+          "quantity": "17.0",
+          "location": 1
+        },
+        {
+          "pk": 31,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "remove",
+      "response": {
+        "items": [
+          {
+            "pk": 30,
+            "quantity": "3.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment remove"
+      },
+      "client_ms": 193.4716000687331,
+      "state": [
+        {
+          "pk": 30,
+          "quantity": "14.0",
+          "location": 1
+        },
+        {
+          "pk": 31,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "count",
+      "response": {
+        "items": [
+          {
+            "pk": 30,
+            "quantity": "19.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment count",
+        "location": null
+      },
+      "client_ms": 226.8387998919934,
+      "state": [
+        {
+          "pk": 30,
+          "quantity": "19.0",
+          "location": 1
+        },
+        {
+          "pk": 31,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "transfer",
+      "response": {
+        "items": [
+          {
+            "pk": 30,
+            "quantity": "19.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment transfer",
+        "location": 2
+      },
+      "client_ms": 184.4638001639396,
+      "state": [
+        {
+          "pk": 30,
+          "quantity": "19.0",
+          "location": 2
+        },
+        {
+          "pk": 31,
+          "quantity": "5.0",
+          "location": 1
+        }
+      ]
+    },
+    {
+      "operation": "batch_add",
+      "response": {
+        "items": [
+          {
+            "pk": 30,
+            "quantity": "2.00000",
+            "status": null,
+            "merge": false
+          },
+          {
+            "pk": 31,
+            "quantity": "2.00000",
+            "status": null,
+            "merge": false
+          }
+        ],
+        "notes": "intent experiment batch"
+      },
+      "client_ms": 252.37179989926517,
+      "state": [
+        {
+          "pk": 30,
+          "quantity": "21.0",
+          "location": 2
+        },
+        {
+          "pk": 31,
+          "quantity": "7.0",
+          "location": 1
+        }
+      ]
+    }
+  ],
+  "web_records": [
+    {
+      "operation": "add",
+      "http_status": 201,
+      "declared_intent": null,
+      "state": {
+        "pk": 32,
+        "quantity": "17",
+        "location": 1
+      }
+    },
+    {
+      "operation": "remove",
+      "http_status": 201,
+      "declared_intent": null,
+      "state": {
+        "pk": 32,
+        "quantity": "14",
+        "location": 1
+      }
+    },
+    {
+      "operation": "count",
+      "http_status": 201,
+      "declared_intent": null,
+      "state": {
+        "pk": 32,
+        "quantity": "19",
+        "location": 1
+      }
+    },
+    {
+      "operation": "transfer",
+      "http_status": 201,
+      "declared_intent": null,
+      "state": {
+        "pk": 32,
+        "quantity": "19",
+        "location": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "python_workflow",
+      "passed": true,
+      "operations": 5,
+      "rows_in_batch": 2,
+      "before": [
+        {
+          "pk": 30,
+          "quantity": "10.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            104
+          ]
+        },
+        {
+          "pk": 31,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            105
+          ]
+        }
+      ],
+      "after": [
+        {
+          "pk": 30,
+          "quantity": "21.0",
+          "location": 2,
+          "tracking_count": 6,
+          "tracking_ids": [
+            104,
+            106,
+            107,
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "pk": 31,
+          "quantity": "7.0",
+          "location": 1,
+          "tracking_count": 2,
+          "tracking_ids": [
+            105,
+            111
+          ]
+        }
+      ]
+    },
+    {
+      "check": "web_ui_workflow",
+      "passed": true,
+      "operations": 4,
+      "before": [
+        {
+          "pk": 32,
+          "quantity": "10.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            112
+          ]
+        },
+        {
+          "pk": 33,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            113
+          ]
+        }
+      ],
+      "after": [
+        {
+          "pk": 32,
+          "quantity": "19.0",
+          "location": 2,
+          "tracking_count": 5,
+          "tracking_ids": [
+            112,
+            114,
+            115,
+            116,
+            117
+          ]
+        },
+        {
+          "pk": 33,
+          "quantity": "5.0",
+          "location": 1,
+          "tracking_count": 1,
+          "tracking_ids": [
+            113
+          ]
+        }
+      ]
+    },
+    {
+      "check": "business_validation",
+      "passed": true,
+      "http_status": 400,
+      "state_unchanged": true
+    },
+    {
+      "check": "application_authentication",
+      "passed": true,
+      "http_status": 401,
+      "state_unchanged": true
+    }
+  ],
+  "events": [],
+  "runtime": null
+}

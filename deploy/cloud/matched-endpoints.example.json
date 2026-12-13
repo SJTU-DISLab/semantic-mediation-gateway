@@ -1,0 +1,10 @@
+{
+  "principal": "device-alpha",
+  "ca": "/runtime/identities/ca.cert.pem",
+  "cert": "/runtime/identities/device-alpha.cert.pem",
+  "key": "/runtime/identities/device-alpha.key.pem",
+  "endpoints": {
+    "sdk": [{"host": "gateway-a.example", "port": 8443}, {"host": "gateway-b.example", "port": 8443}],
+    "rules": [{"host": "gateway-a.example", "port": 8443}, {"host": "gateway-b.example", "port": 8443}]
+  }
+}

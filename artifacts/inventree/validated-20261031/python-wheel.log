@@ -1,0 +1,16 @@
+Processing <project>\tmp\external\inventree-python
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: inventree
+  Building wheel for inventree (pyproject.toml): started
+  Building wheel for inventree (pyproject.toml): finished with status 'done'
+  Created wheel for inventree: filename=inventree-0.25.0-py3-none-any.whl size=36784 sha256=88e597e77fb9b0337aff1fa508a5d0ff1b5d71789ac47bfe4a499cdfdea1fd0e
+  Stored in directory: <home>/pip-cache
+Successfully built inventree
+
+[notice] A new release of pip available: 22.3.1 -> 26.2.2
+[notice] To update, run: <project>\tmp\inventree\client-env\Scripts\python.exe -m pip install --upgrade pip

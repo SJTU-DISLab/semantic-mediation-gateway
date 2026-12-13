@@ -1,0 +1,366 @@
+[
+  {
+    "run": "artifacts/inventree-performance/serial-memory-20261031",
+    "plan": {
+      "tag": "serial-memory-20261031",
+      "chain": "memory",
+      "blocks": 12,
+      "requests": 8,
+      "concurrency": [
+        1
+      ],
+      "host": "Windows-10-10.0.26200-SP0",
+      "seed": 20261031,
+      "workload": "Official Python StockItem.addStockItems; one item and quantity +1 per request",
+      "boundary": "Stock method call through full HTTP response, including ledger finalization",
+      "exclusions": "client construction, deployment, fixture creation, warmup and state readback",
+      "controls": "Fixed RQ1 SDK helper and Django middleware; common policy, HTTP adapter, mTLS, PostgreSQL FEP and SQLite gateway",
+      "workers_per_app": 2,
+      "threads_per_worker": 4,
+      "statistics": "Median paired block-p50 differences; 10000 block-bootstrap resamples, seed 20261031",
+      "load": "Serial closed-loop finite batches; one active integration at a time on one physical host",
+      "scope": "Frozen inventory-wide fencing scope; concurrency 1 measures admitted completion without competing fences"
+    },
+    "rq1_baselines_verified": true,
+    "rq1_summary_sha256": "7cd527cbbc25858a6a06da12a595b0fa26623e762be16dfa0abe3476cce6aa43",
+    "measured_requests": 288,
+    "verified_receipts": 300,
+    "measurement_blocks": 36,
+    "cells": [
+      {
+        "chain": "memory",
+        "concurrency": 1,
+        "modes": {
+          "sdk": {
+            "requests": 96,
+            "client_p50_ms": 727.8095750370994,
+            "block_medians_ms": [
+              605.489999987185,
+              833.1933501176536,
+              664.6432499401271,
+              886.902799946256,
+              732.0501999929547,
+              1491.771599976346,
+              618.7081999378279,
+              723.5689500812441,
+              656.0910999542102,
+              718.8538000918925,
+              932.7352000400424,
+              1438.520549912937
+            ],
+            "median_batch_throughput_ops_s": 1.307173156515212,
+            "component_median_ms": {
+              "recognition": 0.11840008664876223,
+              "policy": 1.1077000526711345,
+              "reservation_submit_and_wait": 0.6903500761836767,
+              "finalize": 4.026949987746775
+            }
+          },
+          "middleware": {
+            "requests": 96,
+            "client_p50_ms": 741.7393250507303,
+            "block_medians_ms": [
+              756.5325500909239,
+              1025.362249929458,
+              652.3628999711946,
+              936.6680501261726,
+              726.9461000105366,
+              872.3831999814138,
+              656.6202999092638,
+              648.9802999421954,
+              704.2937000514939,
+              928.4367999061942,
+              691.3906499976292,
+              757.1946000680327
+            ],
+            "median_batch_throughput_ops_s": 1.248984771751572,
+            "component_median_ms": {
+              "recognition": 0.11485000140964985,
+              "policy": 1.1055499780923128,
+              "reservation_submit_and_wait": 0.6548499222844839,
+              "finalize": 4.036149941384792
+            }
+          },
+          "transparent": {
+            "requests": 96,
+            "client_p50_ms": 783.6581250303425,
+            "block_medians_ms": [
+              1019.0507500665262,
+              643.3157999999821,
+              819.7157999966294,
+              773.500100011006,
+              732.7513000927866,
+              793.816150049679,
+              1060.7880499446765,
+              797.817450016737,
+              635.8540499350056,
+              669.3512999918312,
+              663.5003500850871,
+              1007.931699976325
+            ],
+            "median_batch_throughput_ops_s": 1.2798336241693333,
+            "component_median_ms": {
+              "recognition": 0.15505007468163967,
+              "policy": 1.149649964645505,
+              "reservation_submit_and_wait": 0.6931999232620001,
+              "finalize": 4.001900088042021
+            }
+          }
+        },
+        "differences": {
+          "transparent_minus_sdk": {
+            "median_ms": -34.86977505963296,
+            "ci95_ms": [
+              -229.55620003631338,
+              114.66052499599755
+            ],
+            "median_percent": -4.9853988354000895,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              413.56075007934123,
+              -189.8775501176715,
+              155.07255005650222,
+              -113.40269993524998,
+              0.7011000998318195,
+              -697.9554499266669,
+              442.0798500068486,
+              74.24849993549287,
+              -20.237050019204617,
+              -49.5025001000613,
+              -269.2348499549553,
+              -430.58884993661195
+            ]
+          },
+          "transparent_minus_middleware": {
+            "median_ms": -11.042549915146083,
+            "ci95_ms": [
+              -120.8675000234507,
+              209.04499996686354
+            ],
+            "median_percent": -1.6176843213832302,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              262.51819997560233,
+              -382.0464499294758,
+              167.3529000254348,
+              -163.1679501151666,
+              5.805200082249939,
+              -78.5670499317348,
+              404.1677500354126,
+              148.83715007454157,
+              -68.43965011648834,
+              -259.085499914363,
+              -27.890299912542105,
+              250.7370999082923
+            ]
+          },
+          "middleware_minus_sdk": {
+            "median_ms": 16.403999994508922,
+            "ci95_ms": [
+              -157.96660009073094,
+              100.40390014182776
+            ],
+            "median_percent": 2.456947133255752,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              151.0425501037389,
+              192.1688998118043,
+              -12.280349968932569,
+              49.76525017991662,
+              -5.10409998241812,
+              -619.3883999949321,
+              37.912099971435964,
+              -74.5886501390487,
+              48.20260009728372,
+              209.58299981430173,
+              -241.34455004241318,
+              -681.3259498449042
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "run": "artifacts/inventree-performance/serial-qbft-20261031",
+    "plan": {
+      "tag": "serial-qbft-20261031",
+      "chain": "qbft",
+      "blocks": 12,
+      "requests": 8,
+      "concurrency": [
+        1
+      ],
+      "host": "Windows-10-10.0.26200-SP0",
+      "seed": 20261031,
+      "workload": "Official Python StockItem.addStockItems; one item and quantity +1 per request",
+      "boundary": "Stock method call through full HTTP response, including ledger finalization",
+      "exclusions": "client construction, deployment, fixture creation, warmup and state readback",
+      "controls": "Fixed RQ1 SDK helper and Django middleware; common policy, HTTP adapter, mTLS, PostgreSQL FEP and SQLite gateway",
+      "workers_per_app": 2,
+      "threads_per_worker": 4,
+      "statistics": "Median paired block-p50 differences; 10000 block-bootstrap resamples, seed 20261031",
+      "load": "Serial closed-loop finite batches; one active integration at a time on one physical host",
+      "scope": "Frozen inventory-wide fencing scope; concurrency 1 measures admitted completion without competing fences"
+    },
+    "rq1_baselines_verified": true,
+    "rq1_summary_sha256": "7cd527cbbc25858a6a06da12a595b0fa26623e762be16dfa0abe3476cce6aa43",
+    "measured_requests": 288,
+    "verified_receipts": 300,
+    "measurement_blocks": 36,
+    "cells": [
+      {
+        "chain": "qbft",
+        "concurrency": 1,
+        "modes": {
+          "sdk": {
+            "requests": 96,
+            "client_p50_ms": 2057.8279750188813,
+            "block_medians_ms": [
+              1998.4017501119524,
+              2032.6701499288902,
+              2839.3143500434235,
+              3014.182649902068,
+              1997.5694499444216,
+              2824.3199000135064,
+              2042.0569999841973,
+              2929.1301501216367,
+              2073.2368499739096,
+              2186.3967499230057,
+              2042.419100063853,
+              1992.590200039558
+            ],
+            "median_batch_throughput_ops_s": 0.430905788987357,
+            "component_median_ms": {
+              "recognition": 0.09839993435889482,
+              "policy": 0.9366499725729227,
+              "reservation_submit_and_wait": 953.2687499886379,
+              "finalize": 451.55239989981055
+            }
+          },
+          "middleware": {
+            "requests": 96,
+            "client_p50_ms": 2062.856499978807,
+            "block_medians_ms": [
+              2079.8137999372557,
+              2032.0928499568254,
+              2937.12705001235,
+              2534.0960999019444,
+              2941.275450051762,
+              2975.406200042926,
+              2033.4653001045808,
+              2764.132449985482,
+              2045.899200020358,
+              2023.6205500550568,
+              2023.6643500393257,
+              1988.6930000502616
+            ],
+            "median_batch_throughput_ops_s": 0.4194175915742233,
+            "component_median_ms": {
+              "recognition": 0.09649991989135742,
+              "policy": 0.9238000493496656,
+              "reservation_submit_and_wait": 944.5112998364493,
+              "finalize": 505.34649996552616
+            }
+          },
+          "transparent": {
+            "requests": 96,
+            "client_p50_ms": 2259.133524959907,
+            "block_medians_ms": [
+              1991.711899987422,
+              2951.9943998893723,
+              2901.4872499974445,
+              2713.554500020109,
+              2916.2432498997077,
+              2985.2013998897746,
+              2441.979099996388,
+              2076.287949923426,
+              2046.1455000331625,
+              2043.6792500549927,
+              2006.1264999676496,
+              2021.4801999973133
+            ],
+            "median_batch_throughput_ops_s": 0.41258316710297716,
+            "component_median_ms": {
+              "recognition": 0.13339996803551912,
+              "policy": 0.981900142505765,
+              "reservation_submit_and_wait": 951.8029999453574,
+              "finalize": 468.21670001372695
+            }
+          }
+        },
+        "differences": {
+          "transparent_minus_sdk": {
+            "median_ms": 11.100074916612357,
+            "ci95_ms": [
+              -89.50504998210818,
+              280.4017999442294
+            ],
+            "median_percent": 0.5575558029705349,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              -6.689850124530494,
+              919.3242499604821,
+              62.17289995402098,
+              -300.62814988195896,
+              918.6737999552861,
+              160.8814998762682,
+              399.92210001219064,
+              -852.8422001982108,
+              -27.091349940747023,
+              -142.71749986801296,
+              -36.29260009620339,
+              28.889999957755208
+            ]
+          },
+          "transparent_minus_middleware": {
+            "median_ms": 5.020749929826707,
+            "ci95_ms": [
+              -30.33600008348003,
+              106.12280003260821
+            ],
+            "median_percent": 0.17062209146149873,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              -88.10189994983375,
+              919.9015499325469,
+              -35.63980001490563,
+              179.45840011816472,
+              -25.03220015205443,
+              9.795199846848845,
+              408.51379989180714,
+              -687.8445000620559,
+              0.2463000128045678,
+              20.058699999935925,
+              -17.537850071676075,
+              32.787199947051704
+            ]
+          },
+          "middleware_minus_sdk": {
+            "median_ms": -6.244449934456497,
+            "ci95_ms": [
+              -95.05692491075024,
+              89.61237489711493
+            ],
+            "median_percent": -0.3081610680349485,
+            "paired_blocks": 12,
+            "block_differences_ms": [
+              81.41204982530326,
+              -0.5772999720647931,
+              97.81269996892661,
+              -480.0865500001237,
+              943.7060001073405,
+              151.08630002941936,
+              -8.591699879616499,
+              -164.9977001361549,
+              -27.33764995355159,
+              -162.7761998679489,
+              -18.75475002452731,
+              -3.897199989296496
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

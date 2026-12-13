@@ -1,0 +1,267 @@
+yarn run v1.22.22
+$ tsc && vite build --emptyOutDir
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 9340 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) <project>/tmp/external/inventree/src/frontend/src/components/errors/NotFound.tsx is dynamically imported by <project>/tmp/external/inventree/src/frontend/src/router.tsx but also statically imported by <project>/tmp/external/inventree/src/frontend/src/components/errors/ClientError.tsx, <project>/tmp/external/inventree/src/frontend/src/components/plugins/PluginRoutes.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+../backend/InvenTree/web/static/web/index.html                                             0.44 kB │ gzip:   0.30 kB
+../backend/InvenTree/web/static/web/.vite/manifest.json                                  138.06 kB │ gzip:  12.01 kB
+../backend/InvenTree/web/static/web/assets/PanelGroup-ClS-a13v.css                         0.07 kB │ gzip:   0.09 kB
+../backend/InvenTree/web/static/web/assets/DesktopAppView-DfJkRRGL.css                     0.19 kB │ gzip:   0.15 kB
+../backend/InvenTree/web/static/web/assets/Home-CG01olLp.css                               0.60 kB │ gzip:   0.28 kB
+../backend/InvenTree/web/static/web/assets/Layout-DeOEdPC1.css                             3.27 kB │ gzip:   0.68 kB
+../backend/InvenTree/web/static/web/assets/index-Bqf5NX6R.css                              4.53 kB │ gzip:   0.93 kB
+../backend/InvenTree/web/static/web/assets/NotesEditor-D2AZi3hT.css                       19.04 kB │ gzip:   3.71 kB
+../backend/InvenTree/web/static/web/assets/index-DxQYqkgJ.css                            331.46 kB │ gzip:  47.50 kB
+../backend/InvenTree/web/static/web/assets/IconChevronLeft-DDmVnTf2.js                     0.21 kB │ gzip:   0.20 kB │ map:     0.90 kB
+../backend/InvenTree/web/static/web/assets/DetailsBadge-DsCh6KqE.js                        0.23 kB │ gzip:   0.21 kB │ map:     0.86 kB
+../backend/InvenTree/web/static/web/assets/IconBookmark-CKWLouKU.js                        0.24 kB │ gzip:   0.21 kB │ map:     0.91 kB
+../backend/InvenTree/web/static/web/assets/PermissionDenied-D5ee3oRj.js                    0.25 kB │ gzip:   0.22 kB │ map:     0.71 kB
+../backend/InvenTree/web/static/web/assets/IconArrowLeft-CsXOsHCv.js                       0.27 kB │ gzip:   0.21 kB │ map:     1.08 kB
+../backend/InvenTree/web/static/web/assets/IconAt-Bw-G73Vs.js                              0.28 kB │ gzip:   0.24 kB │ map:     1.00 kB
+../backend/InvenTree/web/static/web/assets/IconReload-D3uyrpLT.js                          0.29 kB │ gzip:   0.25 kB │ map:     1.02 kB
+../backend/InvenTree/web/static/web/assets/IconAlertCircle-CkDz1GhC.js                     0.30 kB │ gzip:   0.23 kB │ map:     1.12 kB
+../backend/InvenTree/web/static/web/assets/ImporterForms-DhjYzwxK.js                       0.32 kB │ gzip:   0.23 kB │ map:     1.48 kB
+../backend/InvenTree/web/static/web/assets/AppRowActions-k-p1bgFy.js                       0.33 kB │ gzip:   0.27 kB │ map:     1.24 kB
+../backend/InvenTree/web/static/web/assets/Logout-fRWXOqgR.js                              0.35 kB │ gzip:   0.28 kB │ map:     0.84 kB
+../backend/InvenTree/web/static/web/assets/IconChecklist-Zw_oh3y9.js                       0.37 kB │ gzip:   0.25 kB │ map:     1.25 kB
+../backend/InvenTree/web/static/web/assets/IconSquareArrowRight-BXQGbtNg.js                0.37 kB │ gzip:   0.26 kB │ map:     1.21 kB
+../backend/InvenTree/web/static/web/assets/use-document-visibility-CWXp64PX.js             0.37 kB │ gzip:   0.25 kB │ map:     1.33 kB
+../backend/InvenTree/web/static/web/assets/IconDeviceFloppy-DSymfalj.js                    0.37 kB │ gzip:   0.26 kB │ map:     1.20 kB
+../backend/InvenTree/web/static/web/assets/IconLockOpen-BJLbeDJs.js                        0.38 kB │ gzip:   0.26 kB │ map:     1.18 kB
+../backend/InvenTree/web/static/web/assets/IconUsers-8LFgAesN.js                           0.39 kB │ gzip:   0.26 kB │ map:     1.25 kB
+../backend/InvenTree/web/static/web/assets/IconBellCheck-BZDJu8AX.js                       0.39 kB │ gzip:   0.29 kB │ map:     1.20 kB
+../backend/InvenTree/web/static/web/assets/IconDevicesPc-C-ZblhT-.js                       0.40 kB │ gzip:   0.25 kB │ map:     1.39 kB
+../backend/InvenTree/web/static/web/assets/IconWand-DWVp83EP.js                            0.42 kB │ gzip:   0.25 kB │ map:     1.28 kB
+../backend/InvenTree/web/static/web/assets/UsePlugins-60YnwUBI.js                          0.43 kB │ gzip:   0.33 kB │ map:     2.08 kB
+../backend/InvenTree/web/static/web/assets/IconPackageExport-DthMeh0e.js                   0.43 kB │ gzip:   0.26 kB │ map:     1.45 kB
+../backend/InvenTree/web/static/web/assets/UseInstanceName-D0gl50va.js                     0.43 kB │ gzip:   0.34 kB │ map:     1.77 kB
+../backend/InvenTree/web/static/web/assets/IconListCheck-BN1bbJwN.js                       0.43 kB │ gzip:   0.24 kB │ map:     1.43 kB
+../backend/InvenTree/web/static/web/assets/PageTitle-CScR-3Ox.js                           0.44 kB │ gzip:   0.34 kB │ map:     2.01 kB
+../backend/InvenTree/web/static/web/assets/IconAddressBook-DG8LRAlN.js                     0.48 kB │ gzip:   0.28 kB │ map:     1.48 kB
+../backend/InvenTree/web/static/web/assets/use-hover-BjA68cHA.js                           0.49 kB │ gzip:   0.29 kB │ map:     1.99 kB
+../backend/InvenTree/web/static/web/assets/IconBrandGithub-Dto2BKGR.js                     0.49 kB │ gzip:   0.33 kB │ map:     1.17 kB
+../backend/InvenTree/web/static/web/assets/IconPlugConnected-CW70R4F-.js                   0.50 kB │ gzip:   0.28 kB │ map:     1.51 kB
+../backend/InvenTree/web/static/web/assets/ParametersPanel-CPN8sVt_.js                     0.51 kB │ gzip:   0.36 kB │ map:     1.88 kB
+../backend/InvenTree/web/static/web/assets/FactCollection-CGOPLbDW.js                      0.55 kB │ gzip:   0.36 kB │ map:     2.20 kB
+../backend/InvenTree/web/static/web/assets/ErrorPage-DET2X5LB.js                           0.55 kB │ gzip:   0.40 kB │ map:     2.25 kB
+../backend/InvenTree/web/static/web/assets/VerifyEmail-ByvSJ2W4.js                         0.56 kB │ gzip:   0.40 kB │ map:     1.88 kB
+../backend/InvenTree/web/static/web/assets/YesNoButton-Ckxd626l.js                         0.62 kB │ gzip:   0.41 kB │ map:     2.47 kB
+../backend/InvenTree/web/static/web/assets/ParametricCompanyTable-Coq6pfki.js              0.63 kB │ gzip:   0.42 kB │ map:     2.53 kB
+../backend/InvenTree/web/static/web/assets/IconSun-DHqsV3u-.js                             0.63 kB │ gzip:   0.37 kB │ map:     2.10 kB
+../backend/InvenTree/web/static/web/assets/Reset-Ch51l9_w.js                               0.64 kB │ gzip:   0.45 kB │ map:     1.84 kB
+../backend/InvenTree/web/static/web/assets/ProgressBar-DOGeUb5_.js                         0.68 kB │ gzip:   0.45 kB │ map:     2.57 kB
+../backend/InvenTree/web/static/web/assets/Register-B4ziyF87.js                            0.73 kB │ gzip:   0.48 kB │ map:     1.56 kB
+../backend/InvenTree/web/static/web/assets/MobileAppView-Cu-ieF8z.js                       0.74 kB │ gzip:   0.47 kB │ map:     2.83 kB
+../backend/InvenTree/web/static/web/assets/InfoItem-CnE1ffTR.js                            0.75 kB │ gzip:   0.48 kB │ map:     2.67 kB
+../backend/InvenTree/web/static/web/assets/formatters-C6P1zZRy.js                          0.78 kB │ gzip:   0.52 kB │ map:     4.38 kB
+../backend/InvenTree/web/static/web/assets/ParameterDetailsGrid-B7LnTRlf.js                0.79 kB │ gzip:   0.52 kB │ map:     3.21 kB
+../backend/InvenTree/web/static/web/assets/IconUserCircle-vcevKk8g.js                      0.83 kB │ gzip:   0.44 kB │ map:     2.30 kB
+../backend/InvenTree/web/static/web/assets/QrRegistrationForm-CuKREbGS.js                  0.83 kB │ gzip:   0.49 kB │ map:     2.66 kB
+../backend/InvenTree/web/static/web/assets/ResetPassword-egPhJzow.js                       0.84 kB │ gzip:   0.56 kB │ map:     2.82 kB
+../backend/InvenTree/web/static/web/assets/MFASetup-CuuD5G2a.js                            0.87 kB │ gzip:   0.57 kB │ map:     2.18 kB
+../backend/InvenTree/web/static/web/assets/StarredToggleButton-DQlWrqN4.js                 0.88 kB │ gzip:   0.55 kB │ map:     3.71 kB
+../backend/InvenTree/web/static/web/assets/LoggedIn-CwRvk16a.js                            0.88 kB │ gzip:   0.54 kB │ map:     3.23 kB
+../backend/InvenTree/web/static/web/assets/LanguageSelect-C8THeNd_.js                      1.04 kB │ gzip:   0.65 kB │ map:     4.51 kB
+../backend/InvenTree/web/static/web/assets/MFA-BCYy8XoU.js                                 1.07 kB │ gzip:   0.66 kB │ map:     3.78 kB
+../backend/InvenTree/web/static/web/assets/NoteTemplatePanel--D17USju.js                   1.10 kB │ gzip:   0.64 kB │ map:     1.18 kB
+../backend/InvenTree/web/static/web/assets/InstanceDetail-B3bx2Fds.js                      1.11 kB │ gzip:   0.59 kB │ map:     5.37 kB
+../backend/InvenTree/web/static/web/assets/Layout-DfAJz-JR.js                              1.13 kB │ gzip:   0.65 kB │ map:     4.79 kB
+../backend/InvenTree/web/static/web/assets/UseInstanceInfo-CRzPd3o9.js                     1.15 kB │ gzip:   0.71 kB │ map:     6.86 kB
+../backend/InvenTree/web/static/web/assets/LocateItemButton-BYy2dxHa.js                    1.18 kB │ gzip:   0.75 kB │ map:     5.66 kB
+../backend/InvenTree/web/static/web/assets/DetailDrawer-BoAzsyMo.js                        1.20 kB │ gzip:   0.70 kB │ map:     5.23 kB
+../backend/InvenTree/web/static/web/assets/PluginErrorTable-DoRUr8BO.js                    1.22 kB │ gzip:   0.72 kB │ map:     2.78 kB
+../backend/InvenTree/web/static/web/assets/ScheduledTasksTable-DKRlR7RS.js                 1.34 kB │ gzip:   0.76 kB │ map:     3.08 kB
+../backend/InvenTree/web/static/web/assets/StockLocationDetailsPanel-CTePGGzf.js           1.39 kB │ gzip:   0.67 kB │ map:     4.77 kB
+../backend/InvenTree/web/static/web/assets/UseBackgroundTask-B30Nro5H.js                   1.42 kB │ gzip:   0.72 kB │ map:     6.60 kB
+../backend/InvenTree/web/static/web/assets/ChangePassword-cBpec2PK.js                      1.44 kB │ gzip:   0.68 kB │ map:     4.42 kB
+../backend/InvenTree/web/static/web/assets/LineItemOverviewTable-DM1gqWz3.js               1.46 kB │ gzip:   0.87 kB │ map:     6.73 kB
+../backend/InvenTree/web/static/web/assets/IconTags-XnMIR8WU.js                            1.51 kB │ gzip:   0.57 kB │ map:     5.11 kB
+../backend/InvenTree/web/static/web/assets/index-Vcq4gwWv.js                               1.54 kB │ gzip:   0.86 kB │ map:     4.85 kB
+../backend/InvenTree/web/static/web/assets/OrderCalendarToolTip-D6pz6H_r.js                1.57 kB │ gzip:   0.66 kB │ map:     5.16 kB
+../backend/InvenTree/web/static/web/assets/PdfPreview-InwoNt02.js                          1.58 kB │ gzip:   0.92 kB │ map:     7.17 kB
+../backend/InvenTree/web/static/web/assets/CompanyDetailsPanel-BQ7IBWIN.js                 1.58 kB │ gzip:   0.76 kB │ map:     5.76 kB
+../backend/InvenTree/web/static/web/assets/PartCategoryDetailsPanel-Bwx-LRLq.js            1.58 kB │ gzip:   0.71 kB │ map:     5.60 kB
+../backend/InvenTree/web/static/web/assets/ManufacturerPartDetailsPanel-EkyWqgaw.js        1.64 kB │ gzip:   0.76 kB │ map:     5.96 kB
+../backend/InvenTree/web/static/web/assets/PluginUIFeature-C_giTZeV.js                     1.69 kB │ gzip:   0.71 kB │ map:     9.02 kB
+../backend/InvenTree/web/static/web/assets/LabelTemplatePanel-CfrouFkf.js                  1.74 kB │ gzip:   0.89 kB │ map:     1.44 kB
+../backend/InvenTree/web/static/web/assets/ExportSessionTable-DZ22BZJM.js                  1.76 kB │ gzip:   0.96 kB │ map:     4.77 kB
+../backend/InvenTree/web/static/web/assets/CoreIndex-Do5RdDUK.js                           1.84 kB │ gzip:   0.96 kB │ map:     2.85 kB
+../backend/InvenTree/web/static/web/assets/ContactTable-CdwFLjwu.js                        1.85 kB │ gzip:   0.90 kB │ map:     8.52 kB
+../backend/InvenTree/web/static/web/assets/use-local-storage-DqeuagMr.js                   1.88 kB │ gzip:   0.83 kB │ map:     8.36 kB
+../backend/InvenTree/web/static/web/assets/AssetTable-Ch0vUzsX.js                          1.92 kB │ gzip:   1.03 kB │ map:     5.98 kB
+../backend/InvenTree/web/static/web/assets/BarcodeScanDialog-mdFAhhUS.js                   1.93 kB │ gzip:   1.04 kB │ map:     9.97 kB
+../backend/InvenTree/web/static/web/assets/ProjectCodeTable-Kk-L1nCd.js                    1.97 kB │ gzip:   1.05 kB │ map:     6.40 kB
+../backend/InvenTree/web/static/web/assets/GroupDetail-BDFr52nT.js                         1.98 kB │ gzip:   1.07 kB │ map:     5.30 kB
+../backend/InvenTree/web/static/web/assets/UserManagementPanel-DElhErKP.js                 1.99 kB │ gzip:   0.88 kB │ map:     3.36 kB
+../backend/InvenTree/web/static/web/assets/CurrencyManagementPanel-C0Ovc-tO.js             2.00 kB │ gzip:   1.10 kB │ map:     5.87 kB
+../backend/InvenTree/web/static/web/assets/UseDataOutput-_qQm8q50.js                       2.04 kB │ gzip:   0.99 kB │ map:     8.90 kB
+../backend/InvenTree/web/static/web/assets/UseTable-BHQT_A3Q.js                            2.08 kB │ gzip:   0.98 kB │ map:    11.18 kB
+../backend/InvenTree/web/static/web/assets/TransferOrderTable-CPU9b4Hv.js                  2.14 kB │ gzip:   1.07 kB │ map:     9.83 kB
+../backend/InvenTree/web/static/web/assets/LocationTypesTable-BAbsD5B9.js                  2.15 kB │ gzip:   1.05 kB │ map:     6.93 kB
+../backend/InvenTree/web/static/web/assets/ProviderSignup-5gPxZN7f.js                      2.21 kB │ gzip:   1.14 kB │ map:     9.54 kB
+../backend/InvenTree/web/static/web/assets/Alerts-aXDLNBJN.js                              2.24 kB │ gzip:   1.14 kB │ map:     9.45 kB
+../backend/InvenTree/web/static/web/assets/ReturnOrderTable-CrZrhLnz.js                    2.32 kB │ gzip:   1.15 kB │ map:    10.77 kB
+../backend/InvenTree/web/static/web/assets/PurchaseOrderTable-CaQSJAKv.js                  2.34 kB │ gzip:   1.18 kB │ map:    10.87 kB
+../backend/InvenTree/web/static/web/assets/CompanyForms-CMJ7jZI9.js                        2.35 kB │ gzip:   0.98 kB │ map:    10.21 kB
+../backend/InvenTree/web/static/web/assets/QRCode-D4RP0VXs.js                              2.47 kB │ gzip:   1.27 kB │ map:    10.32 kB
+../backend/InvenTree/web/static/web/assets/ReportTemplatePanel-DboSTKH1.js                 2.53 kB │ gzip:   1.31 kB │ map:     3.66 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderTable-B8n20Cx0.js                     2.55 kB │ gzip:   1.25 kB │ map:    11.56 kB
+../backend/InvenTree/web/static/web/assets/ManufacturerPartTable-CraumwSN.js               2.55 kB │ gzip:   1.12 kB │ map:    11.67 kB
+../backend/InvenTree/web/static/web/assets/TransferOrderDetailsPanel-DjHvPCyy.js           2.57 kB │ gzip:   1.03 kB │ map:     8.79 kB
+../backend/InvenTree/web/static/web/assets/CustomerDetail-DCssI-jv.js                      2.57 kB │ gzip:   1.21 kB │ map:     0.77 kB
+../backend/InvenTree/web/static/web/assets/SupplierDetail-00ODNK7V.js                      2.58 kB │ gzip:   1.22 kB │ map:     0.79 kB
+../backend/InvenTree/web/static/web/assets/ManufacturerDetail-DkTen_vs.js                  2.59 kB │ gzip:   1.22 kB │ map:     0.81 kB
+../backend/InvenTree/web/static/web/assets/RoleTable-BNY13iPk.js                           2.60 kB │ gzip:   1.03 kB │ map:    11.44 kB
+../backend/InvenTree/web/static/web/assets/PluginManagementPanel-DsNnSZy_.js               2.63 kB │ gzip:   1.25 kB │ map:     4.52 kB
+../backend/InvenTree/web/static/web/assets/CustomStateTable-D04LfGST.js                    2.72 kB │ gzip:   1.28 kB │ map:    10.86 kB
+../backend/InvenTree/web/static/web/assets/ExtraLineItemTable-D6MRZ6bp.js                  2.76 kB │ gzip:   1.28 kB │ map:    13.04 kB
+../backend/InvenTree/web/static/web/assets/PartCategoryTemplateTable-CnVYvt4r.js           2.77 kB │ gzip:   1.31 kB │ map:     9.60 kB
+../backend/InvenTree/web/static/web/assets/ErrorTable-DeDBFzlO.js                          2.81 kB │ gzip:   1.30 kB │ map:     9.15 kB
+../backend/InvenTree/web/static/web/assets/UseStockAdjustActions-3uareHF5.js               2.81 kB │ gzip:   0.99 kB │ map:    13.01 kB
+../backend/InvenTree/web/static/web/assets/SupplierPartDetailsPanel-B_FCyu6S.js            2.83 kB │ gzip:   1.09 kB │ map:     9.77 kB
+../backend/InvenTree/web/static/web/assets/BuildOrderTable-DdVr_fKa.js                     2.84 kB │ gzip:   1.36 kB │ map:    12.93 kB
+../backend/InvenTree/web/static/web/assets/ReturnOrderForms-C5uF4iR2.js                    2.87 kB │ gzip:   1.36 kB │ map:    12.42 kB
+../backend/InvenTree/web/static/web/assets/PluginSettingsGroup-B1Zngzw9.js                 2.90 kB │ gzip:   1.31 kB │ map:    11.26 kB
+../backend/InvenTree/web/static/web/assets/CompanyTable-ByaL5_rY.js                        2.95 kB │ gzip:   1.29 kB │ map:    12.38 kB
+../backend/InvenTree/web/static/web/assets/UnitManagementPanel-5DxrGAWs.js                 2.99 kB │ gzip:   1.38 kB │ map:    10.25 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderShipmentDetailsPanel-Im4FsGGZ.js      3.02 kB │ gzip:   1.23 kB │ map:    10.39 kB
+../backend/InvenTree/web/static/web/assets/ParameterTable-BKYWs-Ei.js                      3.03 kB │ gzip:   1.37 kB │ map:    13.01 kB
+../backend/InvenTree/web/static/web/assets/DetailNavigation-Ov7YUzns.js                    3.03 kB │ gzip:   1.25 kB │ map:    15.56 kB
+../backend/InvenTree/web/static/web/assets/SupplierPriceBreakTable-DU-BGpGO.js             3.07 kB │ gzip:   1.34 kB │ map:    13.45 kB
+../backend/InvenTree/web/static/web/assets/BuildIndex-C6C1Nagc.js                          3.09 kB │ gzip:   1.54 kB │ map:     9.37 kB
+../backend/InvenTree/web/static/web/assets/Notifications-BkKZIqWP.js                       3.23 kB │ gzip:   1.45 kB │ map:    11.50 kB
+../backend/InvenTree/web/static/web/assets/ImportSessionTable-C8ttbGxZ.js                  3.38 kB │ gzip:   1.61 kB │ map:     9.77 kB
+../backend/InvenTree/web/static/web/assets/TransferOrderAllocationTable-D8Iaw4Me.js        3.43 kB │ gzip:   1.53 kB │ map:    14.74 kB
+../backend/InvenTree/web/static/web/assets/ApiTokenTable-CCPkumUN.js                       3.46 kB │ gzip:   1.56 kB │ map:    14.17 kB
+../backend/InvenTree/web/static/web/assets/TransferOrderForms-DriyqKbw.js                  3.47 kB │ gzip:   1.54 kB │ map:    15.25 kB
+../backend/InvenTree/web/static/web/assets/AttachmentLink-BjlvEBw5.js                      3.51 kB │ gzip:   1.06 kB │ map:    12.96 kB
+../backend/InvenTree/web/static/web/assets/StockTrackingTable-DnwD_lF2.js                  3.52 kB │ gzip:   1.33 kB │ map:    14.74 kB
+../backend/InvenTree/web/static/web/assets/BuildOrderDetailsPanel-BprAgRc4.js              3.52 kB │ gzip:   1.35 kB │ map:    12.14 kB
+../backend/InvenTree/web/static/web/assets/SnippetTable-BShbnXPf.js                        3.66 kB │ gzip:   1.77 kB │ map:    11.28 kB
+../backend/InvenTree/web/static/web/assets/UserDetail-DnP0ubSW.js                          3.71 kB │ gzip:   1.57 kB │ map:    12.04 kB
+../backend/InvenTree/web/static/web/assets/HomePanel-pDkfGTXI.js                           3.92 kB │ gzip:   1.78 kB │ map:    12.39 kB
+../backend/InvenTree/web/static/web/assets/CommonForms-CF_y80Hf.js                         3.92 kB │ gzip:   1.64 kB │ map:    19.66 kB
+../backend/InvenTree/web/static/web/assets/ReturnOrderDetailsPanel-ClPpWDmp.js             4.08 kB │ gzip:   1.52 kB │ map:    13.90 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderDetailsPanel-TSEHNs1A.js              4.08 kB │ gzip:   1.54 kB │ map:    14.01 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderShipmentTable-BaxmyZOa.js             4.14 kB │ gzip:   1.62 kB │ map:    16.92 kB
+../backend/InvenTree/web/static/web/assets/BarcodeScanHistoryTable-Jd24DfM-.js             4.20 kB │ gzip:   1.62 kB │ map:    15.52 kB
+../backend/InvenTree/web/static/web/assets/BuildAllocatedStockTable-Di8LvXYZ.js            4.27 kB │ gzip:   1.81 kB │ map:    17.81 kB
+../backend/InvenTree/web/static/web/assets/PurchaseOrderDetailsPanel-BU9FY_wO.js           4.28 kB │ gzip:   1.59 kB │ map:    14.55 kB
+../backend/InvenTree/web/static/web/assets/EmailManagementPanel-C8Hij2yX.js                4.40 kB │ gzip:   1.87 kB │ map:    14.77 kB
+../backend/InvenTree/web/static/web/assets/SupplierPartTable-CG4w-1hZ.js                   4.55 kB │ gzip:   1.84 kB │ map:    19.33 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderAllocationTable-cvks1Q9x.js           4.83 kB │ gzip:   1.97 kB │ map:    20.43 kB
+../backend/InvenTree/web/static/web/assets/ManufacturerPartDetail-BN6uYB1h.js              4.85 kB │ gzip:   2.12 kB │ map:    13.44 kB
+../backend/InvenTree/web/static/web/assets/SalesIndex-BOJS1na-.js                          5.18 kB │ gzip:   1.87 kB │ map:    16.71 kB
+../backend/InvenTree/web/static/web/assets/SupplierPartDetail-CAXngSA0.js                  5.45 kB │ gzip:   2.34 kB │ map:    15.73 kB
+../backend/InvenTree/web/static/web/assets/NotesPanel-CzC5EQxv.js                          5.47 kB │ gzip:   2.25 kB │ map:    24.64 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderShipmentDetail-BS-0NnAL.js            5.58 kB │ gzip:   2.37 kB │ map:    16.53 kB
+../backend/InvenTree/web/static/web/assets/StockDetailsPanel-DIQd1rR-.js                   5.65 kB │ gzip:   2.11 kB │ map:    20.32 kB
+../backend/InvenTree/web/static/web/assets/TemplateTable-Cn7HMZ8z.js                       5.70 kB │ gzip:   2.47 kB │ map:    21.29 kB
+../backend/InvenTree/web/static/web/assets/TaskManagementPanel-CfIyJR9D.js                 5.83 kB │ gzip:   2.39 kB │ map:    17.05 kB
+../backend/InvenTree/web/static/web/assets/PartDetailsPanel-Bw6lCBnL.js                    5.94 kB │ gzip:   1.99 kB │ map:    19.64 kB
+../backend/InvenTree/web/static/web/assets/NavigationTree-CuzMafzx.js                      6.01 kB │ gzip:   2.78 kB │ map:    28.00 kB
+../backend/InvenTree/web/static/web/assets/PurchasingIndex-DEDZrh99.js                     6.13 kB │ gzip:   2.10 kB │ map:    20.92 kB
+../backend/InvenTree/web/static/web/assets/Scan-BepFgjBB.js                                6.17 kB │ gzip:   2.59 kB │ map:    25.87 kB
+../backend/InvenTree/web/static/web/assets/StockItemTable-BRCRR4_2.js                      6.22 kB │ gzip:   2.42 kB │ map:    24.16 kB
+../backend/InvenTree/web/static/web/assets/PageDetail-D2-jMX9m.js                          6.63 kB │ gzip:   2.80 kB │ map:    32.15 kB
+../backend/InvenTree/web/static/web/assets/SettingList-CpoDlJmZ.js                         6.83 kB │ gzip:   2.69 kB │ map:    32.82 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderForms-YcGOlKbq.js                     6.89 kB │ gzip:   2.67 kB │ map:    30.17 kB
+../backend/InvenTree/web/static/web/assets/ItemDetails-CX_WVv01.js                         6.94 kB │ gzip:   2.66 kB │ map:    28.95 kB
+../backend/InvenTree/web/static/web/assets/PanelGroup-GYMOoQXu.js                          7.22 kB │ gzip:   3.28 kB │ map:    38.49 kB
+../backend/InvenTree/web/static/web/assets/DetailsImage-DTrBmY9W.js                        7.33 kB │ gzip:   3.11 kB │ map:    34.93 kB
+../backend/InvenTree/web/static/web/assets/BarcodeInput-B7kYY8_s.js                        7.83 kB │ gzip:   3.32 kB │ map:    38.18 kB
+../backend/InvenTree/web/static/web/assets/Login-Zf5KEGtZ.js                               7.96 kB │ gzip:   3.10 kB │ map:    32.80 kB
+../backend/InvenTree/web/static/web/assets/ParametricDataTable-BW6q3z3l.js                 8.17 kB │ gzip:   3.30 kB │ map:    40.47 kB
+../backend/InvenTree/web/static/web/assets/SystemSettings-B6Mltmfh.js                      8.28 kB │ gzip:   2.91 kB │ map:    23.68 kB
+../backend/InvenTree/web/static/web/assets/CompanyDetail-D-SOsWTh.js                       8.39 kB │ gzip:   3.18 kB │ map:    27.22 kB
+../backend/InvenTree/web/static/web/assets/AuthenticationForm-BxZX-ntn.js                  8.41 kB │ gzip:   3.26 kB │ map:    32.93 kB
+../backend/InvenTree/web/static/web/assets/PluginListTable-DTRy3H52.js                     8.80 kB │ gzip:   3.22 kB │ map:    36.33 kB
+../backend/InvenTree/web/static/web/assets/PartTable-Qdn9xwDT.js                           8.93 kB │ gzip:   3.21 kB │ map:    36.08 kB
+../backend/InvenTree/web/static/web/assets/CategoryDetail-aK8BEt1t.js                      9.16 kB │ gzip:   3.67 kB │ map:    33.94 kB
+../backend/InvenTree/web/static/web/assets/ColumnRenderers-BnCQY2Zi.js                     9.25 kB │ gzip:   2.96 kB │ map:    36.37 kB
+../backend/InvenTree/web/static/web/assets/UserTable-B9yxYkLM.js                          10.50 kB │ gzip:   3.57 kB │ map:    48.27 kB
+../backend/InvenTree/web/static/web/assets/ReturnOrderDetail-Cq2xcB9D.js                  10.53 kB │ gzip:   3.89 kB │ map:    39.36 kB
+../backend/InvenTree/web/static/web/assets/index-Bac_c3E1.js                              10.66 kB │ gzip:   4.25 kB │ map:    46.62 kB
+../backend/InvenTree/web/static/web/assets/LocationDetail-BAB0dnxI.js                     10.82 kB │ gzip:   4.04 kB │ map:    41.24 kB
+../backend/InvenTree/web/static/web/assets/BuildForms-c3-ynff5.js                         11.51 kB │ gzip:   3.53 kB │ map:    48.94 kB
+../backend/InvenTree/web/static/web/assets/ImportPartWizard-btHy8HgE.js                   12.18 kB │ gzip:   4.48 kB │ map:    54.15 kB
+../backend/InvenTree/web/static/web/assets/PurchaseOrderDetail-CCSIp3eg.js                12.25 kB │ gzip:   4.57 kB │ map:    45.99 kB
+../backend/InvenTree/web/static/web/assets/TransferOrderDetail-XVbBl4Mp.js                12.54 kB │ gzip:   4.61 kB │ map:    49.14 kB
+../backend/InvenTree/web/static/web/assets/ImporterDrawer-Qjn6lnmi.js                     13.41 kB │ gzip:   4.77 kB │ map:    58.81 kB
+../backend/InvenTree/web/static/web/assets/IdentityManagementPanel-CYWkKsjC.js            13.54 kB │ gzip:   4.61 kB │ map:    50.15 kB
+../backend/InvenTree/web/static/web/assets/SalesOrderDetail-BSZ6VHdQ.js                   15.60 kB │ gzip:   5.55 kB │ map:    59.06 kB
+../backend/InvenTree/web/static/web/assets/MachineManagementPanel-C03K8fEc.js             16.85 kB │ gzip:   4.98 kB │ map:    71.59 kB
+../backend/InvenTree/web/static/web/assets/BuildLineTable-CCcabs6w.js                     17.58 kB │ gzip:   5.84 kB │ map:    75.56 kB
+../backend/InvenTree/web/static/web/assets/Index-C6jbHMNK.js                              18.01 kB │ gzip:   5.69 kB │ map:    51.52 kB
+../backend/InvenTree/web/static/web/assets/BuildDetail-ClqaMfxW.js                        18.53 kB │ gzip:   6.60 kB │ map:    75.06 kB
+../backend/InvenTree/web/static/web/assets/StockDetail-3f15Tgu1.js                        19.28 kB │ gzip:   6.97 kB │ map:    78.99 kB
+../backend/InvenTree/web/static/web/assets/use-form-BQ_kTrgq.js                           20.07 kB │ gzip:   6.63 kB │ map:    89.18 kB
+../backend/InvenTree/web/static/web/assets/index-BzdR8ogt.js                              22.09 kB │ gzip:   8.19 kB │ map:    93.28 kB
+../backend/InvenTree/web/static/web/assets/Expand-CN-Fzl9d.js                             22.60 kB │ gzip:   8.56 kB │ map:   316.20 kB
+../backend/InvenTree/web/static/web/assets/OrderPartsWizard-CSryxY3J.js                   23.17 kB │ gzip:   7.08 kB │ map:   102.44 kB
+../backend/InvenTree/web/static/web/assets/UserSettings-CpDSjy2f.js                       24.97 kB │ gzip:   7.98 kB │ map:   104.67 kB
+../backend/InvenTree/web/static/web/assets/browser-C7B9idSL.js                            25.44 kB │ gzip:  10.00 kB │ map:   123.22 kB
+../backend/InvenTree/web/static/web/assets/InvenTreeTable-CHTgIW0O.js                     37.63 kB │ gzip:  12.80 kB │ map:   179.48 kB
+../backend/InvenTree/web/static/web/assets/ThemeContext-CmAAmX5O.js                       39.51 kB │ gzip:  13.90 kB │ map:   149.04 kB
+../backend/InvenTree/web/static/web/assets/index-C7Lt258m.js                              50.26 kB │ gzip:  14.94 kB │ map:   115.59 kB
+../backend/InvenTree/web/static/web/assets/Layout--mWBCszp.js                             50.38 kB │ gzip:  16.32 kB │ map:   199.89 kB
+../backend/InvenTree/web/static/web/assets/messages-DTo-J66z.js                          114.75 kB │ gzip:  50.56 kB │ map:   153.94 kB
+../backend/InvenTree/web/static/web/assets/messages-BaknLX40.js                          115.97 kB │ gzip:  50.79 kB │ map:   155.12 kB
+../backend/InvenTree/web/static/web/assets/messages-C6vvmpWk.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-DIE8NEv9.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-F9KsCCWD.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-Db14YUYC.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-CdoQvoCO.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-CAWtQusv.js                          119.84 kB │ gzip:  46.22 kB │ map:   159.00 kB
+../backend/InvenTree/web/static/web/assets/messages-CnTSrzqM.js                          119.87 kB │ gzip:  46.43 kB │ map:   159.03 kB
+../backend/InvenTree/web/static/web/assets/messages-Bhc9D5HA.js                          120.04 kB │ gzip:  46.54 kB │ map:   159.20 kB
+../backend/InvenTree/web/static/web/assets/messages-C48IERTX.js                          120.07 kB │ gzip:  46.73 kB │ map:   159.22 kB
+../backend/InvenTree/web/static/web/assets/messages-D9X8UHQo.js                          120.19 kB │ gzip:  46.72 kB │ map:   159.34 kB
+../backend/InvenTree/web/static/web/assets/messages-aW72CeqD.js                          120.67 kB │ gzip:  48.08 kB │ map:   159.82 kB
+../backend/InvenTree/web/static/web/assets/messages-CjaU3nG2.js                          121.37 kB │ gzip:  48.06 kB │ map:   160.53 kB
+../backend/InvenTree/web/static/web/assets/messages-Doz8uLHv.js                          121.65 kB │ gzip:  49.69 kB │ map:   160.80 kB
+../backend/InvenTree/web/static/web/assets/messages-lFDszSAP.js                          121.67 kB │ gzip:  48.55 kB │ map:   160.82 kB
+../backend/InvenTree/web/static/web/assets/messages-BxW5H6b6.js                          121.70 kB │ gzip:  49.12 kB │ map:   160.85 kB
+../backend/InvenTree/web/static/web/assets/messages-BjQKEoXe.js                          122.42 kB │ gzip:  49.51 kB │ map:   161.58 kB
+../backend/InvenTree/web/static/web/assets/messages-DnNZwn4K.js                          122.86 kB │ gzip:  48.69 kB │ map:   162.02 kB
+../backend/InvenTree/web/static/web/assets/Home-BpdUBWcy.js                              123.04 kB │ gzip:  39.85 kB │ map:   560.34 kB
+../backend/InvenTree/web/static/web/assets/messages-BQSQjhmc.js                          123.89 kB │ gzip:  50.42 kB │ map:   163.04 kB
+../backend/InvenTree/web/static/web/assets/messages-DtfYTKh8.js                          124.53 kB │ gzip:  49.55 kB │ map:   163.68 kB
+../backend/InvenTree/web/static/web/assets/messages-BMaYviEu.js                          125.12 kB │ gzip:  49.87 kB │ map:   164.30 kB
+../backend/InvenTree/web/static/web/assets/messages-BscsQcbS.js                          125.70 kB │ gzip:  51.03 kB │ map:   164.81 kB
+../backend/InvenTree/web/static/web/assets/messages-CT5ih63L.js                          126.22 kB │ gzip:  50.03 kB │ map:   165.38 kB
+../backend/InvenTree/web/static/web/assets/messages-oZ2lRh6L.js                          127.70 kB │ gzip:  50.49 kB │ map:   166.85 kB
+../backend/InvenTree/web/static/web/assets/messages-k0s_PetM.js                          127.85 kB │ gzip:  50.82 kB │ map:   167.02 kB
+../backend/InvenTree/web/static/web/assets/messages-BdbOrvol.js                          130.32 kB │ gzip:  50.79 kB │ map:   169.47 kB
+../backend/InvenTree/web/static/web/assets/messages-C9rS30XY.js                          130.68 kB │ gzip:  51.89 kB │ map:   169.85 kB
+../backend/InvenTree/web/static/web/assets/messages-BLfCeS96.js                          131.55 kB │ gzip:  51.44 kB │ map:   170.72 kB
+../backend/InvenTree/web/static/web/assets/messages-CCOnCdEr.js                          131.58 kB │ gzip:  51.58 kB │ map:   170.73 kB
+../backend/InvenTree/web/static/web/assets/messages-DGQhoXMh.js                          131.59 kB │ gzip:  50.20 kB │ map:   170.77 kB
+../backend/InvenTree/web/static/web/assets/messages-ChWNTpia.js                          134.46 kB │ gzip:  51.68 kB │ map:   173.63 kB
+../backend/InvenTree/web/static/web/assets/messages-DxfPnBSN.js                          134.81 kB │ gzip:  51.85 kB │ map:   173.95 kB
+../backend/InvenTree/web/static/web/assets/messages-Cr_YqY_b.js                          135.78 kB │ gzip:  51.01 kB │ map:   174.93 kB
+../backend/InvenTree/web/static/web/assets/messages-D62n1hG3.js                          137.31 kB │ gzip:  50.74 kB │ map:   176.46 kB
+../backend/InvenTree/web/static/web/assets/messages-DmU-Lxq_.js                          145.07 kB │ gzip:  54.53 kB │ map:   184.20 kB
+../backend/InvenTree/web/static/web/assets/messages-CONt9EvV.js                          145.73 kB │ gzip:  51.91 kB │ map:   184.89 kB
+../backend/InvenTree/web/static/web/assets/messages-B1cgEvu4.js                          176.68 kB │ gzip:  57.99 kB │ map:   215.84 kB
+../backend/InvenTree/web/static/web/assets/messages-CmL6lljI.js                          179.88 kB │ gzip:  57.97 kB │ map:   219.04 kB
+../backend/InvenTree/web/static/web/assets/messages-BfWLkmv8.js                          186.20 kB │ gzip:  53.05 kB │ map:   225.51 kB
+../backend/InvenTree/web/static/web/assets/OrderCalendar-CJhAd_p0.js                     265.19 kB │ gzip:  81.42 kB │ map: 1,001.34 kB
+../backend/InvenTree/web/static/web/assets/html5-qrcode-scanner-CZ0gf2S-.js              334.60 kB │ gzip:  99.94 kB │ map: 1,736.30 kB
+../backend/InvenTree/web/static/web/assets/DesktopAppView-B2WEUoVe.js                    408.82 kB │ gzip: 129.93 kB │ map: 1,860.26 kB
+../backend/InvenTree/web/static/web/assets/PartDetail-CmFiIy-r.js                        526.45 kB │ gzip: 149.95 kB │ map: 2,653.29 kB
+../backend/InvenTree/web/static/web/assets/CodeEditor-BLB05ey3.js                        604.01 kB │ gzip: 210.81 kB │ map: 2,223.72 kB
+../backend/InvenTree/web/static/web/assets/NotesEditor-7ZxX6LAq.js                       610.05 kB │ gzip: 191.92 kB │ map: 2,902.82 kB
+../backend/InvenTree/web/static/web/assets/index-CB-_BLW0.js                           1,090.30 kB │ gzip: 342.88 kB │ map: 5,534.38 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2m 32s
+Done in 210.43s.

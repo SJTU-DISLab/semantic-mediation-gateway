@@ -1,0 +1,128 @@
+[
+  {
+    "name": "policy_denial",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": false,
+        "backend_response_hex": null,
+        "calibration_version": "deterministic",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0x12ded37d1ae828e82f654aaaae3bd006b8a1a1abbad29d228a1c45a6418da6287eab5d5168881e785977da8cf71985bb118a6e3182ce8e8b5ce128c3d142efeb1b",
+        "executed": false,
+        "high_risk": true,
+        "operation_key": "0xe303ee3743ab1653c152ee22dbf8c9dcad545d5d9d2f185b01052faba58519ae",
+        "policy": {
+          "allowed": false,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "unsafe_candidate_set",
+          "required_level": 2,
+          "service": "plc-read"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "unsafe_candidate_set",
+        "receipt": null,
+        "recognition_version": "rules-v1",
+        "request_hash": "0x75e4673d63c8a4d17a561e6769e642474e28dc8e7589dd39bfd20b1111bd10da"
+      }
+    }
+  },
+  {
+    "name": "unsupported_function",
+    "passed": true,
+    "response_hex": "ff01"
+  },
+  {
+    "name": "same_envelope_recovery",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": true,
+        "backend_response_hex": "001700000006011004070001",
+        "calibration_version": "deterministic",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0x8c9ddd56b4c2a586f955b2e1f5383879676f3fea63a0d26bf97b40b4048e3e0f6685813a213d946cbb924253a2645b712a7a16a8c5c6b73aee2af7428dd004f41b",
+        "executed": true,
+        "high_risk": true,
+        "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+        "policy": {
+          "allowed": true,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "allowed_safe_set",
+          "required_level": 3,
+          "service": "plc-command"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "already_completed",
+        "receipt": {
+          "admission_status": "RECEIPTED",
+          "backend_status": "SUCCESS",
+          "chain_id": 0,
+          "fence": 0,
+          "fep_address": "0x7adde8bdb6a0bd513bccd8375ad14db141baad8b",
+          "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+          "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+          "receipt_hash": "0x9c4df410c548441fca34da4f73f08e85130cd57608164ce0a8379913ec5c1a1f",
+          "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c",
+          "reservation_block": 0,
+          "response_hash": "0xbb8184e2753c4baa55888094a2d09c499141cb5464f0507c8253b32f9f0f6d50",
+          "scope": "openplc/unit:1/holding:1031",
+          "signature": "0xfe64282da1e3a1fae144ee5507acaa48bfc0157775aa4d0b6ac4515409d02ee11cf2f78afc498bb28b18662703de286f1f960320b9a388cdc08823d37f3e3d1d1c",
+          "timestamp": 1794204753.4683282,
+          "type": "ExecutionReceiptContent",
+          "verifying_contract": "0x0000000000000000000000000000000000000000"
+        },
+        "recognition_version": "rules-v1",
+        "request_hash": "0x52f2050b2a8f4e4ed7ccfca3776dacea2fa263b409260ecff628f6502e1a860c"
+      }
+    }
+  },
+  {
+    "name": "same_key_payload_conflict",
+    "passed": true,
+    "response": {
+      "ok": true,
+      "result": {
+        "allowed": true,
+        "backend_response_hex": null,
+        "calibration_version": "deterministic",
+        "candidates": [
+          "COMMAND_EXECUTION"
+        ],
+        "decision_signature": "0x1ee6dff46ce695edd6092c6378a450fcc1947e62f33864f7605244f1fd97f92e6dad89b646445f85b016ce12ffe9f4323e1aa96728797ba9f3a99dd2089e5a2f1b",
+        "executed": false,
+        "high_risk": true,
+        "operation_key": "0x0eda0521985cf77bc9a8407dc9ffb449b4c30f8519f909b885d2b748ce6cceea",
+        "policy": {
+          "allowed": true,
+          "device_level": 3,
+          "policy_version": 1,
+          "reason": "allowed_safe_set",
+          "required_level": 3,
+          "service": "plc-command"
+        },
+        "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+        "reason": "operation_key_conflict",
+        "receipt": null,
+        "recognition_version": "rules-v1",
+        "request_hash": "0xb3c3f71357a9883f22ff3ce7ec519145a206f777a2359eaab86da653f5f7932c"
+      }
+    }
+  },
+  {
+    "name": "identity_conflict",
+    "passed": true,
+    "response": {
+      "error": "payload identity conflicts with the mTLS certificate",
+      "ok": false
+    }
+  }
+]

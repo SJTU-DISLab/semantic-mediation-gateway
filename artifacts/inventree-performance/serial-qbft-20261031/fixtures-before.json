@@ -1,0 +1,116 @@
+{
+  "sdk": [
+    {
+      "pk": 76,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        539
+      ]
+    },
+    {
+      "pk": 77,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        540
+      ]
+    },
+    {
+      "pk": 78,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        541
+      ]
+    },
+    {
+      "pk": 79,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        542
+      ]
+    }
+  ],
+  "middleware": [
+    {
+      "pk": 80,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        543
+      ]
+    },
+    {
+      "pk": 81,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        544
+      ]
+    },
+    {
+      "pk": 82,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        545
+      ]
+    },
+    {
+      "pk": 83,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        546
+      ]
+    }
+  ],
+  "transparent": [
+    {
+      "pk": 84,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        547
+      ]
+    },
+    {
+      "pk": 85,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        548
+      ]
+    },
+    {
+      "pk": 86,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        549
+      ]
+    },
+    {
+      "pk": 87,
+      "quantity": "10.0",
+      "location": 1,
+      "tracking_count": 1,
+      "tracking_ids": [
+        550
+      ]
+    }
+  ]
+}

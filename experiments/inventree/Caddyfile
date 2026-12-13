@@ -1,0 +1,13 @@
+:80 {
+    handle_path /static/* {
+        root * /data/static
+        file_server
+    }
+    handle_path /media/* {
+        root * /data/media
+        file_server
+    }
+    handle {
+        reverse_proxy app:8000
+    }
+}

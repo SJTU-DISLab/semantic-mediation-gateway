@@ -1,0 +1,11 @@
+{
+  "chain": "memory",
+  "storage": "PostgreSQL FEP / SQLite gateway",
+  "transport": "mTLS ingress and mTLS FEP on loopback",
+  "backend": "InvenTree 1.6.3 HTTP stock API",
+  "lease_s": 180,
+  "certificate_ttl_s": 120,
+  "postgresql_serialization_retries": 12,
+  "fep_tls_client_cn": "gateway-a",
+  "ingress_tls_client_cn": "device-alpha"
+}

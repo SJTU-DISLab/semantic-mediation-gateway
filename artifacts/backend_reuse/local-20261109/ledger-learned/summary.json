@@ -1,0 +1,717 @@
+{
+  "arm": "ledger-learned",
+  "backend": "ledger",
+  "backend_requests": 12,
+  "backend_writes": 12,
+  "business_passed": 12,
+  "business_requests": 24,
+  "durable_admissions": 12,
+  "execution_signer": "0x0db652AE3B6379a0f42DE0150377126a85F69D31",
+  "guard_checks": 5,
+  "guard_passed": 5,
+  "ingress_signer": "0x281890B84D09f0445F91e6A13A5A6A06D91838cA",
+  "policy_root": "0x6be4772976082e10810f48b85bcfd3779e3b8f23b2d65ba010a7b521d574c68e",
+  "receipts": 13,
+  "recognition_version": "fuxa-protocol-v1",
+  "recognizer": "learned",
+  "semantic_trace": [
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1028",
+          "29"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1028"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1029",
+          "[71]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1029"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1030",
+          "113"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1030"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1031",
+          "[29]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1031"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1028",
+          "71"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1028"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1029",
+          "[113]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1029"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1030",
+          "29"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1030"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1031",
+          "[71]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1031"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1028",
+          "113"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1028"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1028",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1029",
+          "[29]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1029"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1029",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC06",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "value"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1030",
+          "71"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1030"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1030",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    },
+    {
+      "candidates": [
+        "COMMAND_EXECUTION"
+      ],
+      "observation": {
+        "function": "FC16",
+        "payload_fields": [
+          "address",
+          "unit_id",
+          "values"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1031",
+          "[113]"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": true,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "allowed_safe_set",
+        "required_level": 3,
+        "service": "plc-command"
+      }
+    },
+    {
+      "candidates": [],
+      "observation": {
+        "function": "FC03",
+        "payload_fields": [
+          "address",
+          "quantity",
+          "unit_id"
+        ],
+        "payload_schema": "",
+        "payload_values": [
+          "1",
+          "1",
+          "1031"
+        ],
+        "protocol": "modbus/tcp",
+        "resource": "openplc/unit:1/holding:1031",
+        "topic": ""
+      },
+      "policy": {
+        "allowed": false,
+        "device_level": 3,
+        "policy_version": 1,
+        "reason": "unknown_or_ood_intent",
+        "required_level": 2,
+        "service": "plc-read"
+      }
+    }
+  ],
+  "service_errors": [],
+  "verified_receipts": 13
+}

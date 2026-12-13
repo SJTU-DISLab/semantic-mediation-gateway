@@ -1,0 +1,689 @@
+[
+  {
+    "mode": "learned",
+    "state": "initial",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x7c8a12bab939fd2a1f633dd2d20ab99a30d094e4484c8393ea5b46d09459b216",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4645.334200002253
+  },
+  {
+    "mode": "learned",
+    "state": "initial",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x26f4bc7ae46d00b8a1566e1ce6d3aeff70c2753a18fda8372a61e786054d59d7",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5299.981099786237
+  },
+  {
+    "mode": "learned",
+    "state": "initial",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x00c1aec33637c4709f0de06139490610732c414f5b04e526f9fc2ccea1b993f9",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4968.1088998913765
+  },
+  {
+    "mode": "learned",
+    "state": "register_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x9309ec9138630f4546264f5adacd8f74873beeaed412b0d7df4c991ab315cf9c",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4545.424000127241
+  },
+  {
+    "mode": "learned",
+    "state": "register_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xca1d8889f2a8beeebf346a8d78477f0825c60d530eb1d536cc3dea0fb119690d",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4866.811600048095
+  },
+  {
+    "mode": "learned",
+    "state": "register_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x62fe4c87949fa549bcd18590e532a5ca4e3759058fc3f1b11648a1d66eb639e1",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5031.720999861136
+  },
+  {
+    "mode": "learned",
+    "state": "bulk_write",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xd971d08442bf7c28de5e50574a896d14caad29589f1ea31782f053f8023ba2b7",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5065.451599890366
+  },
+  {
+    "mode": "learned",
+    "state": "bulk_write",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x372d085c851c1110e3a37c52a5cc2048f2525b5452ea48f55da0feabfc6c3f8c",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5034.881999948993
+  },
+  {
+    "mode": "learned",
+    "state": "bulk_write",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xc913e71dc9fa34856db258c5ee49cc8b7d2a36273154862f44d0b95999b3959d",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4862.072200048715
+  },
+  {
+    "mode": "learned",
+    "state": "endpoint_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xcb8558f46fa6bda3a12abdeb9ae4c968aef5a17b2e3bf48fb3a9bf7e3257e147",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4853.047499898821
+  },
+  {
+    "mode": "learned",
+    "state": "endpoint_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x10496b5cd1eec5564a342679ee97e70669e79f5dc43f939ddf89ccfcf7049fc2",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5096.746900118887
+  },
+  {
+    "mode": "learned",
+    "state": "endpoint_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x7ed20a7f1196eb4c962a563671e897662755567a27d515eee23b82c0997e8126",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5012.472899863496
+  },
+  {
+    "mode": "learned",
+    "state": "policy_update",
+    "passed": true,
+    "reason": "insufficient_trust_level",
+    "fresh_readback": true,
+    "denial_completed_at_ms": 1793412840878.2178,
+    "readback": [
+      {
+        "id": "setpoint",
+        "value": 113,
+        "ts": 1793412845702
+      },
+      {
+        "id": "observed",
+        "value": 226,
+        "ts": 1793412845702
+      }
+    ],
+    "readback_operation_key": "0x9561e40ab48141877e283f519b11dd03b9d69aa16149629356d575d60cdf3d58"
+  },
+  {
+    "mode": "native",
+    "state": "initial",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 949.3139998521656
+  },
+  {
+    "mode": "native",
+    "state": "initial",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 877.6537000667304
+  },
+  {
+    "mode": "native",
+    "state": "initial",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1134.6758999861777
+  },
+  {
+    "mode": "native",
+    "state": "register_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1102.6568999513984
+  },
+  {
+    "mode": "native",
+    "state": "register_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 885.0407998543233
+  },
+  {
+    "mode": "native",
+    "state": "register_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1106.1553999315947
+  },
+  {
+    "mode": "native",
+    "state": "bulk_write",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 483.1061000004411
+  },
+  {
+    "mode": "native",
+    "state": "bulk_write",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1156.118200160563
+  },
+  {
+    "mode": "native",
+    "state": "bulk_write",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 897.099600173533
+  },
+  {
+    "mode": "native",
+    "state": "endpoint_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1125.2855998463929
+  },
+  {
+    "mode": "native",
+    "state": "endpoint_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 900.8716000244021
+  },
+  {
+    "mode": "native",
+    "state": "endpoint_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 0,
+    "operation_key": null,
+    "passed": true,
+    "http_write_and_poll_readback_ms": 1099.3284999858588
+  },
+  {
+    "mode": "sdk",
+    "state": "initial",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x8e7229e79a960b693b81158692540d742f72db5be9e7054d8e2ea3521b04608c",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5080.16479993239
+  },
+  {
+    "mode": "sdk",
+    "state": "initial",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xd4c5296fc8a958b7097fe0a2a32465969c8af303955a48511e00c568d51fdc56",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5042.327899951488
+  },
+  {
+    "mode": "sdk",
+    "state": "initial",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x3f2c2c0e56b0ff3ddc2dfb972e4a3f2ca1f850ebf211df175b481fd6be81a68f",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5003.388299839571
+  },
+  {
+    "mode": "sdk",
+    "state": "register_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x176460595fe665ce73524e839288c0e6fc284ff89e48c1edc112438e19c8ca6a",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4766.7352999560535
+  },
+  {
+    "mode": "sdk",
+    "state": "register_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x1199ddb1df70607ca52a8fa4abd611e7bfaba32bc13f82f5b2c832750403b4bb",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4979.439799906686
+  },
+  {
+    "mode": "sdk",
+    "state": "register_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xd2446d4724ea9f52c639e1a58acb83c6a37de37eeab97acd39e895beac4c07b4",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4964.17780010961
+  },
+  {
+    "mode": "sdk",
+    "state": "bulk_write",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x8f8a55be57811eab1b6f7137e57e961c397a7702846787f2eacd28f1592e6419",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5084.163200110197
+  },
+  {
+    "mode": "sdk",
+    "state": "bulk_write",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x3282467785ee585173b0136d589f2088dae88e7b9044b2f2bb60e70c2971b8c9",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4993.998999940231
+  },
+  {
+    "mode": "sdk",
+    "state": "bulk_write",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xe3439fc256c565af0309758b272bc2aa77fe1b4d49e714c03f4dab8f6118acfe",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5047.19079984352
+  },
+  {
+    "mode": "sdk",
+    "state": "endpoint_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xf49ccd0f728eeb6cfdff25953caf2413c19c19fd4e8b66a40d91c873ad69a84f",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4695.606200024486
+  },
+  {
+    "mode": "sdk",
+    "state": "endpoint_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x9eccf2371d28ecc4f207e1223ce7708889d151ac581fec6bbb3c97cb46b46136",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4931.17589992471
+  },
+  {
+    "mode": "sdk",
+    "state": "endpoint_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x9eebf21c564851e65a0136337648d9ef52047ee5a873af18ae441431e8b44b11",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5081.652600085363
+  },
+  {
+    "mode": "sdk",
+    "state": "policy_update",
+    "passed": true,
+    "reason": "insufficient_trust_level",
+    "fresh_readback": true,
+    "denial_completed_at_ms": 1793412997683.0203,
+    "readback": [
+      {
+        "id": "setpoint",
+        "value": 113,
+        "ts": 1793413002452
+      },
+      {
+        "id": "observed",
+        "value": 226,
+        "ts": 1793413002452
+      }
+    ],
+    "readback_operation_key": "0xd5d0e0d9d91ab61dc50b470df6ccab137a44c940c2790046142490e0db6bd60a"
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x371788a4da51360b26a50324b9cf510f3e5559ff3b6c6534eb1fe3cadeabdd29",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5013.910399982706
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x4569210d53d0c4d0178e03b1eca92244ca9c4f0f69908f73aa9d128619a27e5f",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4921.11080000177
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x3fb3becf8b9b31488c15a8e85fb3ecb70701ba8400744dd6aa994e3f1f18d20c",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5043.001699959859
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x16cee92537df6f021b82d11c4ef37e33e197a14abcd392621d85b6585942dcdf",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5010.534800123423
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x9fb3145b3521a04c050ee8d92b860dd6c98a18e02dd09801cfd754d119c56131",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5156.697999918833
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x5a6333cd911b961bce1c2e448e80cbcf32aee651c15dd0e56877b1d0dc072dca",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4910.039300099015
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xf53d6ce5fe8751c7a0c850c129413e8f1c5f40ec6e58489ce56bc9b0068d6536",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4999.155199853703
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xb49dc98e08d5a95a835c544a0b7f8830a547e41c5e63b2a175cef9bd9715a932",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5037.9740002099425
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x32aa1a38815a4f41a8e3c6cab80c4329b2d3d571716cc75a041cb305a4cc0cf1",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5035.948199918494
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xbe03b04f8fec5f8328665b272f97e4318363116ba6767b632b97dd1154288850",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5012.928099837154
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x00861f8a48313eebe6b9a565b0f51cad448e60b3614bc01618b3c9e6df9b3418",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5095.130099914968
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x1d13cb15e5c96a483486db214059c09445168fffd522b942f6f3af0f86fe5341",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5041.038499912247
+  },
+  {
+    "mode": "rules",
+    "state": "policy_update",
+    "passed": true,
+    "reason": "insufficient_trust_level",
+    "fresh_readback": true,
+    "denial_completed_at_ms": 1793413110651.1653,
+    "readback": [
+      {
+        "id": "setpoint",
+        "value": 113,
+        "ts": 1793413115374
+      },
+      {
+        "id": "observed",
+        "value": 226,
+        "ts": 1793413115374
+      }
+    ],
+    "readback_operation_key": "0x83b199d1336ee1e623fce61072a2ab79c176b9da62c1ea8173a2e90ec5c3aa03"
+  }
+]

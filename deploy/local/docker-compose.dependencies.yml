@@ -1,0 +1,69 @@
+name: tii-prototype
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-intent_gateway}
+      POSTGRES_USER: ${POSTGRES_USER:-gateway}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prototype-only-change-me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    shm_size: 64m
+    mem_limit: 512m
+    mem_reservation: 384m
+    cpus: 0.75
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432"
+    networks:
+      control-net:
+        aliases: [reservation-db]
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    mem_limit: 128m
+    mem_reservation: 64m
+    cpus: 0.25
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -t prototype/health -m ping -q 0"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:${MQTT_HOST_PORT:-18883}:1883"
+    networks:
+      service-net:
+        aliases: [mqtt-backend]
+
+volumes:
+  postgres-data:
+    name: tii-postgres-data
+  mosquitto-data:
+    name: tii-mosquitto-data
+
+networks:
+  ingress-net:
+    name: tii-ingress-net
+    driver: bridge
+    internal: true
+  qbft-net:
+    name: tii-qbft-net
+    driver: bridge
+    # QBFT RPC is bound to host loopback; an internal Docker network would
+    # suppress published ports on Docker Desktop.
+  control-net:
+    name: tii-control-net
+    driver: bridge
+  service-net:
+    name: tii-service-net
+    driver: bridge

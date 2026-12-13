@@ -1,0 +1,46 @@
+name: intent-inventree
+services:
+  web:
+    image: caddy:2.10.2-alpine
+    labels: {intent-gateway.experiment: inventree}
+    ports: [127.0.0.1:18086:80]
+    volumes:
+      - data:/data:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  db:
+    image: postgres:16.4-alpine
+    labels: {intent-gateway.experiment: inventree}
+    environment:
+      POSTGRES_USER: inventree
+      POSTGRES_PASSWORD: local-inventree-experiment
+      POSTGRES_DB: inventree
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U inventree]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    image: inventree/inventree:1.6.3
+    labels: {intent-gateway.experiment: inventree}
+    ports: [127.0.0.1:18080:8000]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      INVENTREE_DB_ENGINE: postgresql
+      INVENTREE_DB_HOST: db
+      INVENTREE_DB_NAME: inventree
+      INVENTREE_DB_USER: inventree
+      INVENTREE_DB_PASSWORD: local-inventree-experiment
+      INVENTREE_SITE_URL: http://127.0.0.1:18080
+      INVENTREE_ALLOWED_HOSTS: '*'
+      INVENTREE_CACHE_ENABLED: 'False'
+      INVENTREE_PLUGINS_ENABLED: 'False'
+      INVENTREE_AUTO_UPDATE: 'True'
+      INVENTREE_GUNICORN_WORKERS: '2'
+      INVENTREE_GUNICORN_TIMEOUT: '180'
+      INVENTREE_LOG_LEVEL: WARNING
+    volumes: [data:/home/inventree/data]
+volumes:
+  database:
+  data:

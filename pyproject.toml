@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intent-aware-transparent-gateway"
+version = "1.0.0"
+description = "Reproducible prototype for an intent-aware service-transparent blockchain gateway."
+requires-python = ">=3.11"
+dependencies = [
+    "coincurve>=20,<22",
+    "cryptography>=41",
+    "eth-abi>=4",
+    "eth-account>=0.10",
+    "eth-utils>=2",
+    "numpy>=1.24,<2",
+    "psycopg[binary]>=3.1,<4",
+    "requests>=2.31,<3",
+    "web3>=6.15,<7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+{
+  "arguments": {
+    "chain": "memory",
+    "modes": [
+      "native",
+      "sdk",
+      "middleware",
+      "transparent"
+    ],
+    "tag": "acceptance-memory-web-20261031",
+    "web": true
+  },
+  "started_utc": "2026-10-31T04:39:08Z",
+  "source_base_commit": "625d26e9a2440aedc2760b20b88b023a66636f82"
+}

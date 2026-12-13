@@ -1,0 +1,146 @@
+[
+  {
+    "expected_response_hex": "060404001d",
+    "passed": true,
+    "pdu_hex": "060404001d",
+    "response_hex": "060404001d"
+  },
+  {
+    "expected_response_hex": "0302001d",
+    "passed": true,
+    "pdu_hex": "0304040001",
+    "response_hex": "0302001d"
+  },
+  {
+    "expected_response_hex": "1004050001",
+    "passed": true,
+    "pdu_hex": "1004050001020047",
+    "response_hex": "1004050001"
+  },
+  {
+    "expected_response_hex": "03020047",
+    "passed": true,
+    "pdu_hex": "0304050001",
+    "response_hex": "03020047"
+  },
+  {
+    "expected_response_hex": "0604060071",
+    "passed": true,
+    "pdu_hex": "0604060071",
+    "response_hex": "0604060071"
+  },
+  {
+    "expected_response_hex": "03020071",
+    "passed": true,
+    "pdu_hex": "0304060001",
+    "response_hex": "03020071"
+  },
+  {
+    "expected_response_hex": "1004070001",
+    "passed": true,
+    "pdu_hex": "100407000102001d",
+    "response_hex": "1004070001"
+  },
+  {
+    "expected_response_hex": "0302001d",
+    "passed": true,
+    "pdu_hex": "0304070001",
+    "response_hex": "0302001d"
+  },
+  {
+    "expected_response_hex": "0604040047",
+    "passed": true,
+    "pdu_hex": "0604040047",
+    "response_hex": "0604040047"
+  },
+  {
+    "expected_response_hex": "03020047",
+    "passed": true,
+    "pdu_hex": "0304040001",
+    "response_hex": "03020047"
+  },
+  {
+    "expected_response_hex": "1004050001",
+    "passed": true,
+    "pdu_hex": "1004050001020071",
+    "response_hex": "1004050001"
+  },
+  {
+    "expected_response_hex": "03020071",
+    "passed": true,
+    "pdu_hex": "0304050001",
+    "response_hex": "03020071"
+  },
+  {
+    "expected_response_hex": "060406001d",
+    "passed": true,
+    "pdu_hex": "060406001d",
+    "response_hex": "060406001d"
+  },
+  {
+    "expected_response_hex": "0302001d",
+    "passed": true,
+    "pdu_hex": "0304060001",
+    "response_hex": "0302001d"
+  },
+  {
+    "expected_response_hex": "1004070001",
+    "passed": true,
+    "pdu_hex": "1004070001020047",
+    "response_hex": "1004070001"
+  },
+  {
+    "expected_response_hex": "03020047",
+    "passed": true,
+    "pdu_hex": "0304070001",
+    "response_hex": "03020047"
+  },
+  {
+    "expected_response_hex": "0604040071",
+    "passed": true,
+    "pdu_hex": "0604040071",
+    "response_hex": "0604040071"
+  },
+  {
+    "expected_response_hex": "03020071",
+    "passed": true,
+    "pdu_hex": "0304040001",
+    "response_hex": "03020071"
+  },
+  {
+    "expected_response_hex": "1004050001",
+    "passed": true,
+    "pdu_hex": "100405000102001d",
+    "response_hex": "1004050001"
+  },
+  {
+    "expected_response_hex": "0302001d",
+    "passed": true,
+    "pdu_hex": "0304050001",
+    "response_hex": "0302001d"
+  },
+  {
+    "expected_response_hex": "0604060047",
+    "passed": true,
+    "pdu_hex": "0604060047",
+    "response_hex": "0604060047"
+  },
+  {
+    "expected_response_hex": "03020047",
+    "passed": true,
+    "pdu_hex": "0304060001",
+    "response_hex": "03020047"
+  },
+  {
+    "expected_response_hex": "1004070001",
+    "passed": true,
+    "pdu_hex": "1004070001020071",
+    "response_hex": "1004070001"
+  },
+  {
+    "expected_response_hex": "03020071",
+    "passed": true,
+    "pdu_hex": "0304070001",
+    "response_hex": "03020071"
+  }
+]

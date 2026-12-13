@@ -1,0 +1,3 @@
+protocol,path,success,result,latency_ms,readback_value,server_errors
+Modbus/TCP,Gateway->reservation->FEP->ModbusTCPAdapter->loopback simulator,True,finalized_success,18.012299988185987,1,
+MQTT 3.1.1 QoS 1,Gateway->FEP async path->MQTTAdapter->loopback broker,True,forwarded_with_async_audit,33.286299993051216,,

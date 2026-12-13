@@ -1,0 +1,20 @@
+FROM docker.m.daocloud.io/library/python:3.10-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src
+
+RUN python -m pip install --no-cache-dir \
+      --index-url https://mirrors.aliyun.com/pypi/simple/ \
+      --trusted-host mirrors.aliyun.com \
+      coincurve==21.0.0 cryptography==42.0.5 eth-abi==5.2.0 \
+      eth-account==0.11.3 eth-utils==4.1.1 numpy==1.26.1 \
+      psycopg==3.2.9 psycopg-binary==3.2.9 web3==6.20.4
+
+WORKDIR /app
+COPY src /app/src
+COPY experiments /app/experiments
+COPY scripts /app/scripts
+COPY artifacts/hardhat/contracts/VerifiableReservationGateway.sol/VerifiableReservationGateway.json /app/artifacts/hardhat/contracts/VerifiableReservationGateway.sol/VerifiableReservationGateway.json
+
+ENTRYPOINT ["python", "/app/scripts/run_cloud_role.py"]

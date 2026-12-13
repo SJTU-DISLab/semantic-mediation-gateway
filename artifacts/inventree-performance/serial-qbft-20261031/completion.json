@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "measured_requests": 288,
+  "warmup_requests": 12,
+  "source_unchanged": true,
+  "effect_counts": {
+    "sdk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "middleware": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "transparent": [
+      100,
+      0,
+      0,
+      0
+    ]
+  }
+}

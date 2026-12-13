@@ -1,0 +1,2 @@
+FROM inventree/inventree:1.6.3
+COPY web /home/inventree/src/backend/InvenTree/web/static/web

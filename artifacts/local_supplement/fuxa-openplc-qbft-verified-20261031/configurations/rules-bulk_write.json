@@ -1,0 +1,52 @@
+{
+  "version": "1.00",
+  "devices": {
+    "openplc": {
+      "id": "openplc",
+      "name": "OpenPLC setpoint",
+      "type": "ModbusTCP",
+      "enabled": true,
+      "polling": 5000,
+      "property": {
+        "address": "host.docker.internal:15020",
+        "slaveid": "1",
+        "timeout": 120000,
+        "forceFC16": true,
+        "connectionOption": "TcpPort"
+      },
+      "tags": {
+        "setpoint": {
+          "id": "setpoint",
+          "name": "setpoint",
+          "type": "UInt16",
+          "address": "1029",
+          "memaddress": "400000",
+          "value": 0
+        },
+        "observed": {
+          "id": "observed",
+          "name": "observed",
+          "type": "UInt16",
+          "address": "1030",
+          "memaddress": "400000",
+          "value": 0
+        }
+      }
+    }
+  },
+  "server": {
+    "id": "0",
+    "name": "FUXA Server",
+    "type": "FuxaServer",
+    "property": {},
+    "polling": 1000
+  },
+  "hmi": {
+    "views": []
+  },
+  "recipes": [],
+  "ar": {
+    "enabled": false,
+    "markers": []
+  }
+}

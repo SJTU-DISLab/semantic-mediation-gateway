@@ -1,0 +1,5 @@
+yarn run v1.22.22
+$ lingui compile --typescript
+Compiling message catalogs…
+Done in 12s
+Done in 18.13s.

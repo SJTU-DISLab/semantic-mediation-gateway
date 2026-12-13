@@ -1,0 +1,110 @@
+[
+  {
+    "concurrency": 1,
+    "block": 2,
+    "order": [
+      "sdk",
+      "middleware",
+      "transparent"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 7,
+    "order": [
+      "middleware",
+      "sdk",
+      "transparent"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 5,
+    "order": [
+      "middleware",
+      "sdk",
+      "transparent"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 3,
+    "order": [
+      "middleware",
+      "transparent",
+      "sdk"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 6,
+    "order": [
+      "transparent",
+      "sdk",
+      "middleware"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 8,
+    "order": [
+      "sdk",
+      "middleware",
+      "transparent"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 11,
+    "order": [
+      "sdk",
+      "transparent",
+      "middleware"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 4,
+    "order": [
+      "sdk",
+      "transparent",
+      "middleware"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 0,
+    "order": [
+      "transparent",
+      "sdk",
+      "middleware"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 10,
+    "order": [
+      "transparent",
+      "middleware",
+      "sdk"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 9,
+    "order": [
+      "middleware",
+      "transparent",
+      "sdk"
+    ]
+  },
+  {
+    "concurrency": 1,
+    "block": 1,
+    "order": [
+      "transparent",
+      "middleware",
+      "sdk"
+    ]
+  }
+]

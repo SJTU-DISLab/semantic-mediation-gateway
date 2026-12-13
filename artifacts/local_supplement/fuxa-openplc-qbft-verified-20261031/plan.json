@@ -1,0 +1,69 @@
+{
+  "modes": [
+    "rules"
+  ],
+  "states": [
+    "initial",
+    "register_change",
+    "bulk_write",
+    "endpoint_change"
+  ],
+  "writes_per_state": 3,
+  "values": [
+    29,
+    71,
+    113
+  ],
+  "phase": "independent confirmation",
+  "diagnostic_reference": "artifacts/local_supplement/development/fuxa-openplc-20261031",
+  "source": "FUXA 1.3.5 + OpenPLC v4.3.1",
+  "comparison": "typed SDK against the same gateway/FEP control service; not direct in-process Web3 contract integration",
+  "acceptance": "HTTP driver invocation, PLC doubled readback, one FEP write for each integrated call, expected type and finalization",
+  "counts": "application call-site line additions+removals; SDK/helper/agent implementation separate; JSON leaf changes versus native task",
+  "training": {
+    "training": 384,
+    "calibration": 192,
+    "test_unit": 1,
+    "separation": "training units 10..17, calibration 30..33; OpenPLC exposes unit 1 only. Confirmation registers 1028..1031 and values 29/71/113 are disjoint from diagnostic registers 1024..1027/values 13/47/101; confirmation values excluded from generated training/calibration writes",
+    "scope": "generated protocol training; independent real FUXA driver evaluation, not industrial-trace learning"
+  },
+  "pipeline": {
+    "chain": "qbft",
+    "storage": "PostgreSQL FEP / SQLite gateway",
+    "transport": "mTLS ingress and mTLS FEP on loopback",
+    "backend": "OpenPLC Modbus/TCP",
+    "lease_s": 180,
+    "certificate_ttl_s": 120,
+    "postgresql_serialization_retries": 12,
+    "fep_tls_client_cn": "gateway-a",
+    "ingress_tls_client_cn": "device-alpha",
+    "contract": "0xa82fF9aFd8f496c3d6ac40E2a0F282E47488CFc9",
+    "setup_transactions": [
+      {
+        "transaction_hash": "0xdb7bf5a68d07237255b3fdf7e9a37d0317ee5bf2b5782ed96edf37694bc8ee31",
+        "block_number": 227106,
+        "gas_used": 1389360,
+        "status": 1
+      },
+      {
+        "transaction_hash": "0x5fb646f98fe5f07a8d56d89c3e5da4ceabf9dfbf230d57c31b09fe5544e98a31",
+        "block_number": 227108,
+        "gas_used": 47629,
+        "status": 1
+      },
+      {
+        "transaction_hash": "0xff9aa41e6caf0693642f1c65a49cb27d210ef0ca1976614aae9364d4be589cd3",
+        "block_number": 227109,
+        "gas_used": 47912,
+        "status": 1
+      },
+      {
+        "transaction_hash": "0xa77869c3259514d14f839ac26903887524549908357a2e58774a9f4abcee7278",
+        "block_number": 227110,
+        "gas_used": 55933,
+        "status": 1
+      }
+    ],
+    "validators": 4
+  }
+}

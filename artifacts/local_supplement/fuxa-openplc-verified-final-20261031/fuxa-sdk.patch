@@ -1,0 +1,36 @@
+--- upstream/server/runtime/devices/modbus/index.js
++++ sdk/server/runtime/devices/modbus/index.js
+@@ -4,6 +4,7 @@
+ 
+ 'use strict';
+ var ModbusRTU;
++const integrationSdk = require('./fuxa-sdk');
+ const datatypes = require('./datatypes');
+ const utils = require('../../utils');
+ const deviceUtils = require('../device-utils');
+@@ -599,7 +600,7 @@
+                     reject(reason);
+                 });
+             } else if (memoryAddress === ModbusMemoryAddress.HoldingRegisters) {          // Holding Registers (Read/Write  400001-465535)
+-                client.readHoldingRegisters(start, size).then(res => {
++                integrationSdk.invoke(data.property.integrationEndpoint, 'SERVICE_ACCESS', 3, data.property.slaveid, start, size).then(res => {
+                     if (res.data) {
+                         vars.map(v => {
+                             let byteoffset = (v.offset - start) * 2;
+@@ -642,14 +643,14 @@
+             } else if (memoryAddress === ModbusMemoryAddress.HoldingRegisters) {
+                 // Utiliser forceFC16 depuis la config du device
+                 if (value.length > 2 || data.property.forceFC16) {
+-                    client.writeRegisters(start, value).then(res => {
++                    integrationSdk.invoke(data.property.integrationEndpoint, 'COMMAND_EXECUTION', 16, data.property.slaveid, start, value).then(res => {
+                         resolve();
+                     }, reason => {
+                         console.error(reason);
+                         reject(reason);
+                     });
+                 } else {
+-                    client.writeRegister(start, value).then(res => {
++                    integrationSdk.invoke(data.property.integrationEndpoint, 'COMMAND_EXECUTION', 6, data.property.slaveid, start, value).then(res => {
+                         resolve();
+                     }, reason => {
+                         console.error(reason);

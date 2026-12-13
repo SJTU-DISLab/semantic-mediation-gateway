@@ -1,0 +1,12 @@
+name: tii-formal-check
+
+services:
+  tlc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["-workers", "1", "-metadir", "/tmp/tlc-states", "-config", "ReservationFencing.cfg", "ReservationFencing.tla"]
+    volumes:
+      - ./:/work:ro
+    mem_limit: 768m
+    cpus: 1.0

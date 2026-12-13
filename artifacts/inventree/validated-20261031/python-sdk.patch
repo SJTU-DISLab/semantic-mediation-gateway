@@ -1,0 +1,15 @@
+diff --git a/inventree/stock.py b/inventree/stock.py
+index ef2f90f..53f980d 100644
+--- a/inventree/stock.py
++++ b/inventree/stock.py
+@@ -110,7 +110,9 @@ class StockItem(
+         data = kwargs
+         data['items'] = items
+ 
+-        return api.post(url, data=data)
++        from .intent_gateway_sdk import stock_post
++        intent = 'ASSET_TRANSFER' if method == 'transfer' else 'COMMAND_EXECUTION'
++        return stock_post(api, url, data, intent=intent)
+ 
+     @classmethod
+     def countStockItems(cls, api: inventree.api.InvenTreeAPI, items: list, **kwargs):

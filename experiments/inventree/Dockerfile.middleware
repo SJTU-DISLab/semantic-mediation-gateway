@@ -1,0 +1,4 @@
+FROM inventree/inventree:1.6.3
+COPY intent_middleware.py /home/inventree/src/backend/InvenTree/intent_middleware.py
+COPY middleware-config.json /home/inventree/intent-config.yaml
+ENV INVENTREE_CONFIG_FILE=/home/inventree/intent-config.yaml

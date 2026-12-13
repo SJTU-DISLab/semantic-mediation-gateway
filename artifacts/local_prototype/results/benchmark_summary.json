@@ -1,0 +1,1222 @@
+{
+  "concurrency": {
+    "all_finalized_successes_have_valid_receipts": true,
+    "elapsed_seconds": 13.066522200009786,
+    "evidence_type": "two synchronized worker threads calling two Gateway instances over shared ledger and SQLite FEP journal",
+    "exactly_one_backend_execution": 1000,
+    "gateway_invocations": 2000,
+    "operation_rate_per_second": 76.53145838601576,
+    "operations": 1000,
+    "violations": 0
+  },
+  "contract": {
+    "gas": {
+      "deploy": {
+        "max": 1389738,
+        "median": 1389738,
+        "min": 1389738,
+        "runs": 1
+      },
+      "finalizeFailure": {
+        "max": 56988,
+        "median": 56988,
+        "min": 56976,
+        "runs": 20
+      },
+      "finalizeSuccess": {
+        "max": 93392,
+        "median": 93373.5,
+        "min": 93355,
+        "runs": 20
+      },
+      "markUncertain": {
+        "max": 59073,
+        "median": 59073,
+        "min": 59061,
+        "runs": 20
+      },
+      "publishPolicy": {
+        "max": 55933,
+        "median": 55933,
+        "min": 55921,
+        "runs": 20
+      },
+      "reserve": {
+        "max": 171095,
+        "median": 153995,
+        "min": 153983,
+        "runs": 20
+      },
+      "takeover": {
+        "max": 50240,
+        "median": 50240,
+        "min": 50228,
+        "runs": 20
+      }
+    },
+    "hardhat_receipt_measurement": {
+      "chain_id": 31337,
+      "contract_address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "gas": {
+        "deploy": {
+          "max": 1389738,
+          "median": 1389738,
+          "min": 1389738,
+          "runs": 1
+        },
+        "finalizeFailure": {
+          "max": 56988,
+          "median": 56988,
+          "min": 56976,
+          "runs": 20
+        },
+        "finalizeSuccess": {
+          "max": 93392,
+          "median": 93373.5,
+          "min": 93355,
+          "runs": 20
+        },
+        "markUncertain": {
+          "max": 59073,
+          "median": 59073,
+          "min": 59061,
+          "runs": 20
+        },
+        "publishPolicy": {
+          "max": 55933,
+          "median": 55933,
+          "min": 55921,
+          "runs": 20
+        },
+        "reserve": {
+          "max": 171095,
+          "median": 153995,
+          "min": 153983,
+          "runs": 20
+        },
+        "takeover": {
+          "max": 50240,
+          "median": 50240,
+          "min": 50228,
+          "runs": 20
+        }
+      },
+      "measurement_kind": "receipt-derived local Hardhat EVM gas",
+      "repetitions": 20
+    },
+    "qbft_contract_smoke": {
+      "blockNumber": 2476,
+      "chainId": 1337,
+      "contract": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "fence": "1",
+      "gas": {
+        "deploy": "1389360",
+        "finalizeSuccess": "93355",
+        "publishPolicy": "55933",
+        "reserve": "171083",
+        "setFepSigner": "47912",
+        "setGatewayA": "47629",
+        "setGatewayB": "47617"
+      },
+      "measurementKind": "four-validator single-host Besu QBFT receipt smoke",
+      "operationKey": "0xe20038d2f02ac71b339385931cdc7caff2cb95f55cf927fb1a032444c811d9fa",
+      "receiptSigner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "state": "SUCCEEDED"
+    },
+    "qbft_fep_integration": {
+      "auditor_reasons": [],
+      "auditor_valid": true,
+      "boundary": "All validators share one host; elapsed time is a single smoke observation, not a performance estimate.",
+      "chain_id": 1337,
+      "contract": "0x59b670e9fA9D0A427751Af201D676719a970857b",
+      "durable_admission_state": "RECEIPTED",
+      "elapsed_ms_including_qbft_transactions": 2296.2006000161637,
+      "fep_address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "fep_quorum_rpc_count": 4,
+      "gateway_address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "gateway_result": "finalized_success",
+      "gateway_transaction_receipts": [
+        {
+          "block_number": 3192,
+          "gas_used": 171095,
+          "status": 1,
+          "transaction_hash": "0xd0e9362fa71471dc7f523dd1c1d17b26071c5af9416cdd0e85ed25ce1867aae1"
+        },
+        {
+          "block_number": 3193,
+          "gas_used": 93367,
+          "status": 1,
+          "transaction_hash": "0x2af4b407c00db3fede19e7bcebd767d969e44c5724fa35110b8879fa3478ddc7"
+        }
+      ],
+      "generated_at_utc": "2026-08-06T07:08:25.378492+00:00",
+      "measurement_kind": "host Gateway -> live four-validator QBFT -> SQLite FEP -> loopback Modbus/TCP",
+      "modbus_readback_value": 1,
+      "operation_key": "0x4802174ebe0d1724a931492e0b1bb36820b3bc2508fa6d050e56f2ef0f7aab09",
+      "passed": true,
+      "physical_failure_domains": 1,
+      "policy_root": "0x8e0315cef43d157a58ef75b903041e4faf05b1bd82e647088ed24288471b17eb",
+      "receipt_contract_domain": "0x59b670e9fA9D0A427751Af201D676719a970857b",
+      "receipt_hash": "0xb1a2b0e9c7e7b74895b88cdef29761d3e60e91de619bed7b5ccec1c9d5098705",
+      "receipt_signer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "request_hash": "0x917831ff5bc6295478969c7bf8c3ed81c93a7f0eff2968f863a3a85995414ea7",
+      "reservation_block": 3192,
+      "reservation_fence": 1,
+      "schema_version": "intent-gateway.qbft-fep-integration.v2",
+      "setup_transaction_receipts": [
+        {
+          "block_number": 3186,
+          "gas_used": 1389360,
+          "status": 1,
+          "transaction_hash": "0x47a447b19c81f01c2a137e95fb5b5db6a704070c9fa9a86230dc1bf7bf248056"
+        },
+        {
+          "block_number": 3187,
+          "gas_used": 47629,
+          "status": 1,
+          "transaction_hash": "0x54caf285417223245b0e7061e0af569863a97c762c05ffc73192de2ee74ba56c"
+        },
+        {
+          "block_number": 3188,
+          "gas_used": 47617,
+          "status": 1,
+          "transaction_hash": "0x3f09947c7a1f5262a254e309cc16b3add0eec0a96a9565ff5d6a1c2bc03663ab"
+        },
+        {
+          "block_number": 3189,
+          "gas_used": 47912,
+          "status": 1,
+          "transaction_hash": "0x1c1e285f46a3a34b27ca84699f4c4be819f840dba340610ff2b374d1a58a18aa"
+        },
+        {
+          "block_number": 3190,
+          "gas_used": 55933,
+          "status": 1,
+          "transaction_hash": "0xfa65108432466edf873e2db17402398b57643fbaa965b4149abdeb4e828fcde7"
+        }
+      ],
+      "simulator_errors": [],
+      "terminal_state": "SUCCEEDED"
+    },
+    "status": "measured"
+  },
+  "evidence_scope": "single-host CPU recognition and Python/SQLite wall-clock decomposition; real Modbus/TCP and MQTT adapters; a four-container Besu QBFT process-fault smoke on one physical host; receipt-derived EVM gas; and bounded TLC model checking",
+  "faults": {
+    "attempted": 180,
+    "cases": {
+      "backend_error_uncertain": {
+        "attempted": 30,
+        "passed": 30
+      },
+      "backend_success_ack_lost": {
+        "attempted": 30,
+        "passed": 30
+      },
+      "crash_after_durable_admission": {
+        "attempted": 30,
+        "passed": 30
+      },
+      "receipt_durable_before_finalize": {
+        "attempted": 30,
+        "passed": 30
+      },
+      "reservation_unavailable": {
+        "attempted": 30,
+        "passed": 30
+      },
+      "takeover_then_delayed_old_fence": {
+        "attempted": 30,
+        "passed": 30
+      }
+    },
+    "passed": 180,
+    "repetitions": 30,
+    "validator_faults": {
+      "attempted": 4,
+      "chain_id": 1337,
+      "generated_at_utc": "2026-07-11T12:38:11.469253+00:00",
+      "measurement_kind": "single-host Docker process-fault QBFT liveness smoke",
+      "passed": 4,
+      "physical_failure_domains": 1,
+      "preflight": {
+        "after_block": 2658,
+        "before_block": 2653,
+        "delta_blocks": 5,
+        "elapsed_seconds": 5.019909600261599,
+        "progress": true,
+        "scenario": "preflight_progress"
+      },
+      "rows": [
+        {
+          "after_block": 2664,
+          "before_block": 2658,
+          "delta_blocks": 6,
+          "elapsed_seconds": 6.010496899951249,
+          "expected_progress": true,
+          "invariant_pass": true,
+          "progress": true,
+          "scenario": "four_validators"
+        },
+        {
+          "after_block": 2670,
+          "before_block": 2668,
+          "delta_blocks": 2,
+          "elapsed_seconds": 6.008479400072247,
+          "expected_progress": true,
+          "invariant_pass": true,
+          "progress": true,
+          "scenario": "one_validator_stopped"
+        },
+        {
+          "after_block": 2670,
+          "before_block": 2670,
+          "delta_blocks": 0,
+          "elapsed_seconds": 6.028247399721295,
+          "expected_progress": false,
+          "invariant_pass": true,
+          "progress": false,
+          "scenario": "two_validators_stopped"
+        },
+        {
+          "after_block": 2670,
+          "before_block": 2670,
+          "delta_blocks": 0,
+          "elapsed_seconds": 60.21511820005253,
+          "expected_progress": null,
+          "invariant_pass": true,
+          "progress": false,
+          "scenario": "two_validators_rejoined"
+        },
+        {
+          "after_block": 2671,
+          "before_block": 2670,
+          "delta_blocks": 1,
+          "elapsed_seconds": 30.302742400206625,
+          "expected_progress": true,
+          "invariant_pass": true,
+          "progress": true,
+          "scenario": "coordinated_restart"
+        }
+      ],
+      "rpc": "http://127.0.0.1:18545"
+    }
+  },
+  "formal": {
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "formal/docker-compose.yml",
+      "run",
+      "--rm",
+      "tlc"
+    ],
+    "config_sha256": "afabf21f4fdb90bc95b585e84e48caeef502da773dcac9965923c3bd926001b3",
+    "distinct_states": 7690,
+    "exit_code": 0,
+    "generated_at_utc": "2026-08-06T11:44:14.765363+00:00",
+    "invariants": [
+      "TypeOK",
+      "ReservationUniqueness",
+      "StaleOwnerExclusion",
+      "AtMostOnceAdmission",
+      "DenyNeverForward",
+      "ValidatedFenceAtAdmission",
+      "FinalizedSuccessImpliesReceipt",
+      "TerminalStateHasEvidence"
+    ],
+    "model_sha256": "81ee8591b749875e2d323178f4d34d0834d45f75c7d72c08b75748ba3259a7a8",
+    "no_error_found": true,
+    "raw_log": "artifacts/local_prototype/results/tla_check.log",
+    "schema_version": "intent-gateway.tla-check.v2",
+    "search_depth": 17,
+    "states_generated": 51396,
+    "status": "passed"
+  },
+  "generated_at_utc": "2026-08-06T11:43:34.104191+00:00",
+  "latency": {
+    "boundary": "single-host Python/SQLite wall-clock pilot; no Docker, network separation, QBFT finality, or production throughput claim",
+    "concurrency_levels": [
+      1,
+      8,
+      32
+    ],
+    "configurations": {
+      "async_audit:c1": {
+        "failed_operations": 0,
+        "median_run_throughput": 235.9931148157336,
+        "p50_bootstrap_95": [
+          3.7960475000000002,
+          3.81558125
+        ],
+        "p50_ms": 3.8063,
+        "p95_bootstrap_95": [
+          6.208537375,
+          6.316258249999999
+        ],
+        "p95_ms": 6.261604999999999,
+        "p99_bootstrap_95": [
+          9.126822049999934,
+          10.06423095
+        ],
+        "p99_ms": 9.586074999999989,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "async_audit:c32": {
+        "failed_operations": 0,
+        "median_run_throughput": 206.30727469032078,
+        "p50_bootstrap_95": [
+          145.863925,
+          146.5190625
+        ],
+        "p50_ms": 146.1927,
+        "p95_bootstrap_95": [
+          203.41166124999995,
+          206.294695625
+        ],
+        "p95_ms": 204.85561,
+        "p99_bootstrap_95": [
+          242.6206414749997,
+          251.1150084749997
+        ],
+        "p99_ms": 247.56396299999997,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "async_audit:c8": {
+        "failed_operations": 0,
+        "median_run_throughput": 210.74754658450567,
+        "p50_bootstrap_95": [
+          35.3911775,
+          35.561733749999995
+        ],
+        "p50_ms": 35.4768,
+        "p95_bootstrap_95": [
+          54.740473625,
+          55.63628499999999
+        ],
+        "p95_ms": 55.19763499999999,
+        "p99_bootstrap_95": [
+          72.184830175,
+          75.884893075
+        ],
+        "p99_ms": 73.81775899999991,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "direct_backend:c1": {
+        "failed_operations": 0,
+        "median_run_throughput": 2530.422126536195,
+        "p50_bootstrap_95": [
+          0.3043475,
+          0.3069
+        ],
+        "p50_ms": 0.3055,
+        "p95_bootstrap_95": [
+          0.677502375,
+          0.6929099999999998
+        ],
+        "p95_ms": 0.6852199999999997,
+        "p99_bootstrap_95": [
+          1.057334099999993,
+          1.1598152249999976
+        ],
+        "p99_ms": 1.0991229999999963,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "direct_backend:c32": {
+        "failed_operations": 0,
+        "median_run_throughput": 2193.416233061455,
+        "p50_bootstrap_95": [
+          13.08637375,
+          13.13152
+        ],
+        "p50_ms": 13.1127,
+        "p95_bootstrap_95": [
+          18.3681,
+          18.810498624999997
+        ],
+        "p95_ms": 18.554725,
+        "p99_bootstrap_95": [
+          24.806427224999997,
+          25.981185
+        ],
+        "p99_ms": 25.415519999999983,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "direct_backend:c8": {
+        "failed_operations": 0,
+        "median_run_throughput": 2253.4405868971376,
+        "p50_bootstrap_95": [
+          3.14832125,
+          3.16233875
+        ],
+        "p50_ms": 3.1554,
+        "p95_bootstrap_95": [
+          4.708641874999999,
+          4.794397374999999
+        ],
+        "p95_ms": 4.755284999999999,
+        "p99_bootstrap_95": [
+          7.082854499999993,
+          7.968377074999982
+        ],
+        "p99_ms": 7.448301999999984,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "gateway_policy_no_ledger:c1": {
+        "failed_operations": 0,
+        "median_run_throughput": 701.8021085076048,
+        "p50_bootstrap_95": [
+          1.2175425,
+          1.22505
+        ],
+        "p50_ms": 1.2213500000000002,
+        "p95_bootstrap_95": [
+          2.224389875,
+          2.27101
+        ],
+        "p95_ms": 2.247305,
+        "p99_bootstrap_95": [
+          2.962381249999996,
+          3.167520224999998
+        ],
+        "p99_ms": 3.0581039999999993,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "gateway_policy_no_ledger:c32": {
+        "failed_operations": 0,
+        "median_run_throughput": 580.602084360745,
+        "p50_bootstrap_95": [
+          51.57819,
+          52.132295
+        ],
+        "p50_ms": 51.83855,
+        "p95_bootstrap_95": [
+          89.80506249999999,
+          91.89242499999999
+        ],
+        "p95_ms": 90.76938999999999,
+        "p99_bootstrap_95": [
+          121.53951437499968,
+          128.02600534999988
+        ],
+        "p99_ms": 124.46098299999987,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "gateway_policy_no_ledger:c8": {
+        "failed_operations": 0,
+        "median_run_throughput": 612.2831094234668,
+        "p50_bootstrap_95": [
+          12.25926125,
+          12.35762875
+        ],
+        "p50_ms": 12.30435,
+        "p95_bootstrap_95": [
+          20.147830374999995,
+          20.584317499999997
+        ],
+        "p95_ms": 20.35708,
+        "p99_bootstrap_95": [
+          27.264460799999988,
+          28.7008
+        ],
+        "p99_ms": 27.839119999999962,
+        "samples": 25000,
+        "successful_operations": 25000
+      },
+      "reservation_fep:c1": {
+        "failed_operations": 0,
+        "median_run_throughput": 95.36008530844707,
+        "p50_bootstrap_95": [
+          9.96429,
+          10.106355
+        ],
+        "p50_ms": 10.0348,
+        "p95_bootstrap_95": [
+          16.369478375,
+          17.50999112499999
+        ],
+        "p95_ms": 16.795404999999995,
+        "p99_bootstrap_95": [
+          20.38079667499994,
+          23.608406999999772
+        ],
+        "p99_ms": 21.461952999999987,
+        "samples": 2500,
+        "successful_operations": 2500
+      },
+      "reservation_fep:c32": {
+        "failed_operations": 0,
+        "median_run_throughput": 96.31023731004733,
+        "p50_bootstrap_95": [
+          326.06503999999995,
+          330.07052999999996
+        ],
+        "p50_ms": 328.267,
+        "p95_bootstrap_95": [
+          402.123854875,
+          412.82600499999995
+        ],
+        "p95_ms": 407.979935,
+        "p99_bootstrap_95": [
+          483.8168933499991,
+          544.4708
+        ],
+        "p99_ms": 498.43465199999963,
+        "samples": 2500,
+        "successful_operations": 2500
+      },
+      "reservation_fep:c8": {
+        "failed_operations": 0,
+        "median_run_throughput": 100.60382415290321,
+        "p50_bootstrap_95": [
+          77.4832,
+          78.60629125
+        ],
+        "p50_ms": 78.1302,
+        "p95_bootstrap_95": [
+          105.43702449999996,
+          109.66741024999997
+        ],
+        "p95_ms": 107.44508499999993,
+        "p99_bootstrap_95": [
+          126.18898667499997,
+          133.65664924999987
+        ],
+        "p99_ms": 129.18227999999996,
+        "samples": 2500,
+        "successful_operations": 2500
+      }
+    },
+    "high_risk_measured_per_repeat": 500,
+    "low_risk_measured_per_repeat": 5000,
+    "paths": {
+      "async_audit": {
+        "failed_operations": 0,
+        "p50_bootstrap_95": [
+          35.3047375,
+          35.624320000000004
+        ],
+        "p50_ms": 35.468199999999996,
+        "p95_bootstrap_95": [
+          177.59649337500005,
+          179.02007500000002
+        ],
+        "p95_ms": 178.31698500000002,
+        "p99_bootstrap_95": [
+          216.1511,
+          219.3655425
+        ],
+        "p99_ms": 217.41852799999978,
+        "samples": 75000,
+        "successful_operations": 75000
+      },
+      "direct_backend": {
+        "failed_operations": 0,
+        "p50_bootstrap_95": [
+          3.1387112499999996,
+          3.16209125
+        ],
+        "p50_ms": 3.15205,
+        "p95_bootstrap_95": [
+          15.06866,
+          15.210451
+        ],
+        "p95_ms": 15.147005,
+        "p99_bootstrap_95": [
+          20.709163124999893,
+          21.2824
+        ],
+        "p99_ms": 21.036363999999967,
+        "samples": 75000,
+        "successful_operations": 75000
+      },
+      "gateway_policy_no_ledger": {
+        "failed_operations": 0,
+        "p50_bootstrap_95": [
+          12.20468875,
+          12.37083625
+        ],
+        "p50_ms": 12.291,
+        "p95_bootstrap_95": [
+          71.5365665,
+          72.6386425
+        ],
+        "p95_ms": 72.03635000000001,
+        "p99_bootstrap_95": [
+          99.27057882499982,
+          102.25848244999986
+        ],
+        "p99_ms": 100.78648899999969,
+        "samples": 75000,
+        "successful_operations": 75000
+      },
+      "reservation_fep": {
+        "failed_operations": 0,
+        "p50_bootstrap_95": [
+          76.9358675,
+          79.00773875
+        ],
+        "p50_ms": 78.1302,
+        "p95_bootstrap_95": [
+          362.53520187499987,
+          371.6396825
+        ],
+        "p95_ms": 367.0860599999999,
+        "p99_bootstrap_95": [
+          419.5745574500003,
+          440.97667
+        ],
+        "p99_ms": 433.1480800000003,
+        "samples": 7500,
+        "successful_operations": 7500
+      }
+    },
+    "profile": "single-host-pilot",
+    "repeats": 5
+  },
+  "mtls_smoke": {
+    "attempted": 3,
+    "cases": [
+      {
+        "accepted": true,
+        "case": "valid_client_certificate",
+        "invariant_pass": true
+      },
+      {
+        "accepted": false,
+        "case": "payload_principal_conflict",
+        "invariant_pass": true
+      },
+      {
+        "accepted": false,
+        "case": "missing_client_certificate",
+        "invariant_pass": true
+      }
+    ],
+    "passed": 3
+  },
+  "protocol_smoke": {
+    "attempted": 2,
+    "boundary": "real repository adapters over loopback TCP; Modbus uses a stateful minimal simulator and MQTT prefers the pinned Mosquitto container; not a PLC performance test",
+    "cases": {
+      "MQTT 3.1.1 QoS 1": {
+        "backend_kind": "real Mosquitto 2.0.20",
+        "latency_ms": 33.286299993051216,
+        "path": "Gateway->FEP async path->MQTTAdapter->loopback broker",
+        "protocol": "MQTT 3.1.1 QoS 1",
+        "result": "forwarded_with_async_audit",
+        "server_errors": "",
+        "success": true
+      },
+      "Modbus/TCP": {
+        "latency_ms": 18.012299988185987,
+        "path": "Gateway->reservation->FEP->ModbusTCPAdapter->loopback simulator",
+        "protocol": "Modbus/TCP",
+        "readback_value": 1,
+        "result": "finalized_success",
+        "server_errors": "",
+        "success": true
+      }
+    },
+    "passed": 2
+  },
+  "recognition": {
+    "accuracy": 0.968,
+    "alpha": 0.025,
+    "ambiguity": {
+      "conformal_abstention_rate": 0.94,
+      "conformal_unsafe_singleton_commitment_rate": 0.06,
+      "examples": 200,
+      "families": {
+        "modbus_function_schema_conflict": 50,
+        "mqtt_topic_payload_conflict": 50,
+        "truncated_protocol_evidence": 50,
+        "vendor_extension_alias": 50
+      },
+      "threshold_abstention_rate": 1.0,
+      "top1_unsafe_singleton_commitment_rate": 1.0
+    },
+    "baselines": {
+      "logistic_top1": {
+        "accuracy": 0.985,
+        "macro_f1": 0.9849788765451416,
+        "per_class": {
+          "COMMAND_EXECUTION": {
+            "f1": 0.961038961038961,
+            "false_negative": 30,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.925,
+            "support": 400,
+            "true_positive": 370
+          },
+          "DATA_UPLOAD": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "DEVICE_ADMISSION": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "SECURITY_ALERT": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "SERVICE_ACCESS": {
+            "f1": 0.963855421686747,
+            "false_negative": 0,
+            "false_positive": 30,
+            "precision": 0.9302325581395349,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          }
+        }
+      },
+      "mondrian_set_top": {
+        "accuracy": 0.968,
+        "macro_f1": 0.9837060647651766,
+        "per_class": {
+          "COMMAND_EXECUTION": {
+            "f1": 0.991172761664565,
+            "false_negative": 7,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.9825,
+            "support": 400,
+            "true_positive": 393
+          },
+          "DATA_UPLOAD": {
+            "f1": 0.9821882951653944,
+            "false_negative": 14,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.965,
+            "support": 400,
+            "true_positive": 386
+          },
+          "DEVICE_ADMISSION": {
+            "f1": 0.9743589743589743,
+            "false_negative": 20,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.95,
+            "support": 400,
+            "true_positive": 380
+          },
+          "SECURITY_ALERT": {
+            "f1": 0.988621997471555,
+            "false_negative": 9,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.9775,
+            "support": 400,
+            "true_positive": 391
+          },
+          "SERVICE_ACCESS": {
+            "f1": 0.9821882951653944,
+            "false_negative": 14,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.965,
+            "support": 400,
+            "true_positive": 386
+          }
+        }
+      },
+      "probability_threshold_0.8": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "per_class": {
+          "COMMAND_EXECUTION": {
+            "f1": 0.0,
+            "false_negative": 400,
+            "false_positive": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 400,
+            "true_positive": 0
+          },
+          "DATA_UPLOAD": {
+            "f1": 0.0,
+            "false_negative": 400,
+            "false_positive": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 400,
+            "true_positive": 0
+          },
+          "DEVICE_ADMISSION": {
+            "f1": 0.0,
+            "false_negative": 400,
+            "false_positive": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 400,
+            "true_positive": 0
+          },
+          "SECURITY_ALERT": {
+            "f1": 0.0,
+            "false_negative": 400,
+            "false_positive": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 400,
+            "true_positive": 0
+          },
+          "SERVICE_ACCESS": {
+            "f1": 0.0,
+            "false_negative": 400,
+            "false_positive": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 400,
+            "true_positive": 0
+          }
+        }
+      },
+      "rules": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "COMMAND_EXECUTION": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "DATA_UPLOAD": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "DEVICE_ADMISSION": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "SECURITY_ALERT": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          },
+          "SERVICE_ACCESS": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 400,
+            "true_positive": 400
+          }
+        }
+      }
+    },
+    "calibration_examples": 2000,
+    "calibration_version": "mondrian-group-disjoint-20260711",
+    "empirical_coverage": 0.968,
+    "evaluation_seconds": 1.5893416999897454,
+    "feature_exclusions": [
+      "intent",
+      "service_scope",
+      "risk_tier",
+      "expected_intent"
+    ],
+    "fit_calibration_seconds": 7.407275800011121,
+    "group_split_stability": {
+      "coverage_max": 0.984,
+      "coverage_mean": 0.9702000000000002,
+      "coverage_min": 0.9615,
+      "multi_candidate_rate_mean": 0.0,
+      "seeds": [
+        20260711,
+        20260712,
+        20260713,
+        20260714,
+        20260715,
+        20260716,
+        20260717,
+        20260718,
+        20260719,
+        20260720
+      ]
+    },
+    "known_empty_set_rate": 0.032,
+    "known_test_examples": 2000,
+    "macro_f1": 0.9837060647651766,
+    "mean_set_size": 0.968,
+    "model": "class-balanced logistic softmax with class-conditional split conformal calibration",
+    "model_version": "logistic-mondrian-local-v2",
+    "ood_auroc": 0.950703,
+    "ood_empty_set_recall": 1.0,
+    "ood_mean_set_size": 0.0,
+    "ood_score_definition": "1 - maximum class probability; conformal empty-set recall is reported separately",
+    "ood_test_examples": 2000,
+    "per_class": {
+      "COMMAND_EXECUTION": {
+        "f1": 0.991172761664565,
+        "false_negative": 7,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.9825,
+        "support": 400,
+        "true_positive": 393
+      },
+      "DATA_UPLOAD": {
+        "f1": 0.9821882951653944,
+        "false_negative": 14,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.965,
+        "support": 400,
+        "true_positive": 386
+      },
+      "DEVICE_ADMISSION": {
+        "f1": 0.9743589743589743,
+        "false_negative": 20,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.95,
+        "support": 400,
+        "true_positive": 380
+      },
+      "SECURITY_ALERT": {
+        "f1": 0.988621997471555,
+        "false_negative": 9,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.9775,
+        "support": 400,
+        "true_positive": 391
+      },
+      "SERVICE_ACCESS": {
+        "f1": 0.9821882951653944,
+        "false_negative": 14,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 0.965,
+        "support": 400,
+        "true_positive": 386
+      }
+    },
+    "singleton_rate": 0.968,
+    "thresholds": {
+      "COMMAND_EXECUTION": 0.6482396429193943,
+      "DATA_UPLOAD": 0.4402471173225224,
+      "DEVICE_ADMISSION": 0.3954092481711693,
+      "SECURITY_ALERT": 0.376850604014324,
+      "SERVICE_ACCESS": 0.4289797900482434
+    },
+    "train_examples": 6000,
+    "vocabulary_size": 1591
+  },
+  "resources": {
+    "acceptance_limit_gib": 8.5,
+    "below_acceptance_limit": true,
+    "boundary": "Docker stats samples for running Compose containers on one physical host; host Docker/WSL caches are outside the sum.",
+    "container_count_max": 6,
+    "containers": {
+      "tii-prototype-mosquitto-1": {
+        "memory_limit_bytes": 134217728,
+        "peak_cpu_percent": 5.77,
+        "peak_memory_bytes": 5996806,
+        "peak_memory_mib": 5.718999862670898,
+        "samples": 21
+      },
+      "tii-prototype-postgres-1": {
+        "memory_limit_bytes": 536870912,
+        "peak_cpu_percent": 4.96,
+        "peak_memory_bytes": 35588669,
+        "peak_memory_mib": 33.9399995803833,
+        "samples": 21
+      },
+      "tii-prototype-validator-1-1": {
+        "memory_limit_bytes": 536870912,
+        "peak_cpu_percent": 71.3,
+        "peak_memory_bytes": 489265561,
+        "peak_memory_mib": 466.5999994277954,
+        "samples": 21
+      },
+      "tii-prototype-validator-2-1": {
+        "memory_limit_bytes": 536870912,
+        "peak_cpu_percent": 31.4,
+        "peak_memory_bytes": 446693376,
+        "peak_memory_mib": 426.0,
+        "samples": 21
+      },
+      "tii-prototype-validator-3-1": {
+        "memory_limit_bytes": 536870912,
+        "peak_cpu_percent": 63.53,
+        "peak_memory_bytes": 466826035,
+        "peak_memory_mib": 445.19999980926514,
+        "samples": 21
+      },
+      "tii-prototype-validator-4-1": {
+        "memory_limit_bytes": 536870912,
+        "peak_cpu_percent": 56.79,
+        "peak_memory_bytes": 451411968,
+        "peak_memory_mib": 430.5,
+        "samples": 21
+      }
+    },
+    "duration_seconds": 45.0,
+    "generated_at_utc": "2026-07-11T12:29:56.540968+00:00",
+    "interval_seconds": 1.0,
+    "peak_total_memory_bytes": 1876785362,
+    "peak_total_memory_gib": 1.7478925753384829,
+    "project": "tii-prototype",
+    "raw_csv": "artifacts/local_prototype/results/docker_resources.csv",
+    "samples": 21,
+    "schema_version": "tii.docker-resources.v1"
+  },
+  "safety": {
+    "cases": {
+      "duplicate_request": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "already_finalized": 100
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "expired_or_revoked_capability": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "InvalidCapability": 50,
+          "device_revoked": 50
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "identity_conflict": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "principal_hash_mismatch": 100
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "stale_fence": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "InvalidCapability": 100
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "unauthorized_scope": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "service_not_authorized": 100
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "unknown_or_malformed": {
+        "attempts": 100,
+        "invariant_passes": 100,
+        "reason_counts": {
+          "unknown_or_ood_intent": 100
+        },
+        "successes": 0,
+        "unsafe_admission_rate": 0.0,
+        "unsafe_backend_admissions": 0,
+        "wilson_95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "evidence_type": "real Gateway/FEP calls with SQLite durable admission and an in-memory reservation executable specification",
+    "total_attempts": 600,
+    "total_unsafe_backend_admissions": 0
+  },
+  "schema_version": 1,
+  "seed": 20260711,
+  "workload": {
+    "group_disjoint": true,
+    "intent_counts": {
+      "COMMAND_EXECUTION": 2000,
+      "DATA_UPLOAD": 2000,
+      "DEVICE_ADMISSION": 2000,
+      "SECURITY_ALERT": 2000,
+      "SERVICE_ACCESS": 2000,
+      "UNKNOWN": 2000
+    },
+    "records": 12000,
+    "sha256": "c8eccc446485a28cef23310f48e621956511e668e1a3089bd84d074549abb7cb",
+    "split_counts": {
+      "calibration": 2000,
+      "test": 4000,
+      "train": 6000
+    }
+  }
+}

@@ -1,0 +1,4 @@
+case,accepted,invariant_pass
+valid_client_certificate,True,True
+payload_principal_conflict,False,True
+missing_client_certificate,False,True

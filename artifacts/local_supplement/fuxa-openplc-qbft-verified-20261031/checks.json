@@ -1,0 +1,179 @@
+[
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x14c8fe0014154b60937cc1fa96b469d644ea02611358192fd765cbe2b122579b",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5055.196000030264
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xb87555adbbe995406d6d13a0efcddbda4303712c4ca2119cb04cc50afe439561",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4762.973100179806
+  },
+  {
+    "mode": "rules",
+    "state": "initial",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xbb1d423496e5b9045f977d46c1998fbe60fcad632fdbf897f8d449bf41975599",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5010.901600122452
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xd3824e7bacc00d9fb8a24bb542f61ec30f66d0e31ccac21eb713b4f443e781cd",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4910.026099998504
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x9857edf902e54029c5e02484c607898bcb8e37b2f224d87d112c8974607b292c",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4927.572699962184
+  },
+  {
+    "mode": "rules",
+    "state": "register_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xd1f4609202e9b4782be1f5ceb11ebe24cfaeb248abc75112985610c6ceb3ca95",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5012.596900109202
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x99da98a75523333166f4b254dcd900a2f2913b7ebbca72a5d20047a27b999897",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4914.789400063455
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xb39749a679991263aef538cd5f1c1fac69c9002797cd261635e0890fb409a564",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4891.580899944529
+  },
+  {
+    "mode": "rules",
+    "state": "bulk_write",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xec4047ef6826c958c7f255ba2a89313642961d665b4eafde26ed30232ad27d80",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5178.182699950412
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 29,
+    "observed": {
+      "setpoint": 29,
+      "observed": 58
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xc8219379f1ee796a0cb861aeb14ef8a36a4f77e2048c587c4954bf763e976e91",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 4672.563500003889
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 71,
+    "observed": {
+      "setpoint": 71,
+      "observed": 142
+    },
+    "gateway_writes": 1,
+    "operation_key": "0xfe75ac88257df1d1ec04d620638a30a6c3a16aab643725d9d1c36e72c1a9580a",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 10058.51579993032
+  },
+  {
+    "mode": "rules",
+    "state": "endpoint_change",
+    "value": 113,
+    "observed": {
+      "setpoint": 113,
+      "observed": 226
+    },
+    "gateway_writes": 1,
+    "operation_key": "0x946e574f778b3b5d6d075041a3421f818b3cd8390e2656c9f101e459f2bff565",
+    "passed": true,
+    "http_write_and_poll_readback_ms": 5017.577199963853
+  },
+  {
+    "mode": "rules",
+    "state": "policy_update",
+    "passed": true,
+    "reason": "insufficient_trust_level",
+    "fresh_readback": true,
+    "denial_completed_at_ms": 1793413255089.6287,
+    "readback": [
+      {
+        "id": "setpoint",
+        "value": 113,
+        "ts": 1793413259860
+      },
+      {
+        "id": "observed",
+        "value": 226,
+        "ts": 1793413259860
+      }
+    ],
+    "readback_operation_key": "0xa55d294850fa19bb50706b68f41162e28680be1f30241969fc3f37e992654d62"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "chain": "qbft",
+  "storage": "PostgreSQL FEP / SQLite gateway",
+  "transport": "mTLS ingress and mTLS FEP on loopback",
+  "backend": "InvenTree 1.6.3 HTTP stock API",
+  "lease_s": 180,
+  "certificate_ttl_s": 120,
+  "postgresql_serialization_retries": 12,
+  "fep_tls_client_cn": "gateway-a",
+  "ingress_tls_client_cn": "device-alpha",
+  "contract": "0x1291Be112d480055DaFd8a610b7d1e203891C274",
+  "setup_transactions": [
+    {
+      "transaction_hash": "0x3f93c5945aaf9f9e8fbe10247bdf19fe922be85f62988d20e9cba856d3fff907",
+      "block_number": 235533,
+      "gas_used": 1389360,
+      "status": 1
+    },
+    {
+      "transaction_hash": "0x0e1a5aae02903504818309456a5ede3c0b7dd61b218bde1278c18583828facab",
+      "block_number": 235534,
+      "gas_used": 47629,
+      "status": 1
+    },
+    {
+      "transaction_hash": "0x205b60d90aeaa15a80507e3c540fe5c85a810c8e99d631353c207f0876749ede",
+      "block_number": 235535,
+      "gas_used": 47912,
+      "status": 1
+    },
+    {
+      "transaction_hash": "0x013ccc2bb87f65ee6cbbc037a5e0d520b0c8b2a5972bb2bf540d4894efb68a05",
+      "block_number": 235537,
+      "gas_used": 55933,
+      "status": 1
+    }
+  ],
+  "validators": 4
+}

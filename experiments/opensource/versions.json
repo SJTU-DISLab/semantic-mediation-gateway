@@ -1,0 +1,20 @@
+{
+  "fuxa": {
+    "repository": "https://github.com/frangoteam/FUXA.git",
+    "tag": "v1.3.5",
+    "commit": "cf0a44c750c0ab89ef0e86ade9fb97fd0613ffca",
+    "image": "frangoteam/fuxa@sha256:931781ce0557304d5b3b51e3d2ddb180dd2252b5e4b9936be7fd935bf5c62a2a",
+    "modbus_plugin": "modbus-serial@8.0.19"
+  },
+  "openplc": {
+    "repository": "https://github.com/Autonomy-Logic/openplc-runtime.git",
+    "tag": "v4.3.1",
+    "commit": "8d69d935a7915bef9b67bbea46cf87c68d112246",
+    "image": "ghcr.io/autonomy-logic/openplc-runtime@sha256:2ca9fc611f25c3ad0471b996a4bf27507ac112612292426ca6d5ca4bf06e97e6"
+  },
+  "strucpp": {
+    "repository": "https://github.com/Autonomy-Logic/STruCpp.git",
+    "tag": "v0.6.3",
+    "commit": "80481d1c4c14c58da3a08f2fa00e7990f20a35ce"
+  }
+}
