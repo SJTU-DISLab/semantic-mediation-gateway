@@ -1,3 +1,3 @@
-# 官方客户端固定提交在单独环境运行，避免改变网关的现有依赖。
+# Use a separate environment for the pinned upstream client to keep gateway dependencies unchanged.
 requests==2.31.0
 urllib3==2.8.0

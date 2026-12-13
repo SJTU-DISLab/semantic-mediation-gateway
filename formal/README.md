@@ -1,29 +1,42 @@
-# Reservation/Fencing TLA+ 模型
+# Reservation and fencing in TLA+
 
-`ReservationFencing.tla` 使用与 Solidity/Python 协议对应的五个链上抽象状态：`NONE`、`RESERVED`、`UNCERTAIN`、`SUCCEEDED`、`FAILED`，并单独记录 FEP 的 `NONE`、`ADMITTED`、`FORWARDED`、`RECEIPTED`、`UNCERTAIN` 状态。模型包含策略发布/撤销、租约到期、双 Gateway takeover 和三种终态；同时把 3/4 finality validation、durable admission、backend forwarding、receipt persistence 与链上 finalize 拆成独立动作。因此，TLC 会枚举验证后到 admission 前的崩溃，以及 takeover 与各持久化边界之间的交错。
+[ReservationFencing.tla](ReservationFencing.tla) models the states and transitions used by the Solidity and Python implementations. The ledger and the fencing execution proxy (FEP) track separate states.
 
-TLC 检查以下不变量：
+| Component | States |
+| --- | --- |
+| Ledger | `NONE`, `RESERVED`, `UNCERTAIN`, `SUCCEEDED`, `FAILED` |
+| FEP | `NONE`, `ADMITTED`, `FORWARDED`, `RECEIPTED`, `UNCERTAIN` |
 
-- reservation uniqueness；
-- stale-owner exclusion；
-- at-most-once service admission；
-- deny-never-forward；
-- validated-fence-at-admission；
-- finalized-success-implies-receipt；
-- 终态必须有证据哈希；
-- 类型与状态域安全。
+The model covers policy publication and revocation, lease expiry, takeover between two gateways, and three terminal outcomes. It represents finality validation by three of four validators, durable admission, backend forwarding, receipt persistence, and ledger finalization as separate actions. TLC can therefore explore a crash between validation and admission, as well as takeovers before and after each durable state change.
 
-无需本机安装 Java，推荐在仓库根目录运行证据脚本：
+## Check the model
+
+Run the wrapper from the repository root with Docker Compose. The container provides Java.
 
 ```powershell
 python scripts/run_tla_check.py --output tmp/tlc/tla_check.json
 ```
 
-脚本保存结构化结果、原始日志以及模型/配置 SHA-256。底层等价命令为：
+The wrapper saves a JSON report, the raw log, and SHA-256 digests of the model and [configuration](ReservationFencing.cfg). To run the underlying checker directly, use these commands.
 
 ```powershell
 docker compose -f formal/docker-compose.yml build
 docker compose -f formal/docker-compose.yml run --rm tlc
 ```
 
-配置固定为两个 Gateway、最多四个 scope fence 和三次 FEP 尝试。该有界模型用于发现协议状态机错误，只验证上述抽象和边界内的不变量，不建立 Python/SQL/Solidity 到模型的精化关系，也不覆盖任意物理设备执行。修改合约合法转换、租约或回执绑定规则时，必须同步修改模型并重新运行 TLC。
+## Interpret the result
+
+The [archived run](../artifacts/local_prototype/results/tla_check.log) explored 7,690 distinct states to depth 17 and found no violations of the eight configured invariants.
+
+| Invariant | Property |
+| --- | --- |
+| `TypeOK` | Variables stay within their declared domains. |
+| `ReservationUniqueness` | A reservation has at most one owner at a time. |
+| `StaleOwnerExclusion` | An obsolete owner cannot gain admission. |
+| `AtMostOnceAdmission` | The service admits an operation at most once. |
+| `DenyNeverForward` | A denied request never reaches the backend. |
+| `ValidatedFenceAtAdmission` | Admission requires a validated fence. |
+| `FinalizedSuccessImpliesReceipt` | A finalized success has a receipt. |
+| `TerminalStateHasEvidence` | Every terminal state carries an evidence hash. |
+
+The search bounds are two gateways, four fence values per scope, and three FEP attempts. The result applies to the modeled transitions within those bounds. Establishing refinement from Python, SQL, or Solidity to the model and checking physical device effects require separate work. When changing contract transitions, leases, or receipt binding, update the model and rerun TLC.

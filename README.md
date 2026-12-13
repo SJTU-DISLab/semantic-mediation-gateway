@@ -1,23 +1,22 @@
-# 在役工业服务可信管理的语义中介
+# Semantic Mediation for Trustworthy Management of Legacy Industrial Services
 
-**Semantic Mediation for Trustworthy Management of Legacy Industrial Services**
+**Shaowei Liu · Xiangyu Zhou · Wei Ni · Jing Wu · Chengnian Long**
 
-Shaowei Liu · Xiangyu Zhou · Wei Ni · Jing Wu · Chengnian Long
+Two deliveries of the same part can produce identical inventory requests. Both should update stock. If a gateway fails while handling one delivery, recovering that submission should never add the part twice.
 
-一次库存更新因网关中断而恢复时，系统应当识别已经完成的提交。两笔独立入库即使报文相同，也应各自执行。这里的透明网关用操作类别检查权限，用稳定的操作键区分提交和恢复。原型支持 HTTP、Modbus/TCP 和 MQTT，包含集中式管理后端以及四验证者 QBFT 实现。
+This repository contains the transparent gateway and experiments for the paper. The gateway uses an **operation category** to check permissions and a **stable operation key** to track a submission across failures. It supports HTTP, Modbus/TCP, and MQTT. The experiments cover a centralized manager and a blockchain implementation with four QBFT validators.
 
-本仓库包含研究实现、实验脚本、生成的请求、处理后的实验记录和 TLA+ 模型。论文对应版本为 [v1.0.0](https://github.com/SJTU-DISLab/semantic-mediation-gateway/tree/v1.0.0)。可先离线核验所有研究问题，再按需要运行本机、容器或多机实验。
+[Paper version v1.0.0](https://github.com/SJTU-DISLab/semantic-mediation-gateway/tree/v1.0.0) · [Experiment manifest](ARTIFACT_MANIFEST.json) · [Citation](CITATION.cff) · [MIT license](LICENSE)
 
-## 快速核验
+## Verify the published results
 
-推荐 Python 3.11。以下命令在仓库根目录执行。仅核验文件完整性时，使用第一条命令即可，无需安装依赖。
+Run the commands from the repository root with Python 3.11. You can check the integrity of the downloaded files using the Python standard library alone.
 
 ```bash
 python scripts/verify_artifact.py --checksums-only
-python -m venv .venv
 ```
 
-在 PowerShell 中运行 `.venv\Scripts\Activate.ps1`，在 Linux 或 macOS 中运行 `source .venv/bin/activate`。随后执行以下命令。
+To verify the results for all four research questions, create a virtual environment with `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on Linux and macOS. Then run the following commands.
 
 ```bash
 python -m pip install -r requirements.txt -c constraints-py311.txt
@@ -25,31 +24,37 @@ python scripts/verify_artifact.py
 python -m pytest -q
 ```
 
-验证程序从已保存的记录重新核对签名、业务结果、工作负载分组、准入计数与故障结果，并用 10,000 次配对块自助抽样重算表 9。验证过程只读，不启动容器或云资源。检查通过时最后一行显示 `All requested checks passed.`。请保留 Python 默认的断言检查。
+The verifier checks signatures, application outcomes, workload splits, admission counts, and fault trials. It also recomputes the estimates in Table 9 using 10,000 paired block bootstrap samples. Keep Python assertions enabled. A successful run ends with `All requested checks passed.`
 
-## 论文和实验记录
+Verification reads the archived files locally. After installing the dependencies, you can run it offline without Docker or a cloud account.
 
-| 位置 | 复核内容 | 代码和数据 |
+## Find the evidence for each result
+
+| Paper | What to check | Code and records |
 | --- | --- | --- |
-| 第 5 节 | 两个网关，8 项不变量，7,690 个不同状态，搜索深度 17 | [TLA+ 模型](formal/README.md) · [TLC 日志](artifacts/local_prototype/results/tla_check.log) |
-| RQ1 · 表 5–6 | SDK、中间件与透明网关分别定制 2、1、0 个应用发布产物。36 次本地业务请求，15 次真实链业务请求 | [InvenTree 集成](docs/inventree-integration.md) · [汇总与补丁](artifacts/inventree/validated-20261031/) |
-| RQ1 · 第 7.1 节 | FUXA 实际驱动与 OpenPLC 程序写入、读回及拒绝验证 | [FUXA 与 OpenPLC](docs/local-supplement.md) · [两种配置](artifacts/local_supplement/) |
-| RQ1 · 表 7 | 同一原生 Modbus 客户端分别连接集中式管理后端和本地预留规范，保留模型弃权结果 | [复现说明](docs/backend-reuse.md) · [逐请求记录](artifacts/backend_reuse/) |
-| RQ2 · 图 4 | 2,000 条已知测试、2,000 条分布外测试、200 个歧义模板和 10 组划分 | [生成器](experiments/generate_protocol_workload.py) · [预测和评测](artifacts/local_prototype/results/) |
-| RQ3 · 表 8 | 600 次本地拒绝检查，八主机上 1,000 组同键竞争及 8 类各 30 次故障注入 | [本地拒绝](artifacts/local_prototype/results/safety_attempts.csv) · [竞争与故障](artifacts/cloud_experiment/jnsm-20260806-a/faults/) |
-| RQ4 · 表 9、图 5 | 三种集成路径、两种预留配置，共 576 次串行测量、72 个测量块 | [实验设计](docs/inventree-performance.md) · [数据及配对结果](artifacts/inventree-performance/) |
+| Section 5.5 | TLC checked eight invariants for two gateways and explored 7,690 distinct states to depth 17. | [TLA+ model](formal/README.md) · [TLC log](artifacts/local_prototype/results/tla_check.log) |
+| RQ1 · Tables 5–6 | The SDK, middleware, and gateway required 2, 1, and 0 custom application builds. The tests covered 36 local requests and 15 requests with QBFT. | [InvenTree integration](docs/inventree-integration.md) · [Summary and patches](artifacts/inventree/validated-20261031/) |
+| RQ1 · Section 7.1 | The FUXA Modbus driver submitted writes to OpenPLC. The tests checked readbacks and policy denials. | [FUXA and OpenPLC](docs/local-supplement.md) · [Both runs](artifacts/local_supplement/) |
+| RQ1 · Table 7 | The same native Modbus client used a centralized manager and a local reservation specification. The results include model abstentions. | [Backend comparison](docs/backend-reuse.md) · [Per-request records](artifacts/backend_reuse/) |
+| RQ2 · Figure 4 | The evaluation covered 2,000 known requests, 2,000 out-of-distribution requests, 200 ambiguous templates, and ten group splits. | [Workload generator](experiments/generate_protocol_workload.py) · [Predictions and metrics](artifacts/local_prototype/results/) |
+| RQ3 · Table 8 | The tests covered 600 local rejections, 1,000 races between gateways on eight hosts, and 30 trials for each of eight faults. | [Local rejections](artifacts/local_prototype/results/safety_attempts.csv) · [Races and faults](artifacts/cloud_experiment/jnsm-20260806-a/faults/) |
+| RQ4 · Table 9 and Figure 5 | Three integration paths and two reservation settings yielded 576 serial writes in 72 measurement blocks. | [Latency study](docs/inventree-performance.md) · [Measurements and paired estimates](artifacts/inventree-performance/) |
 
-## 重新运行
+## Reproduce the experiments
 
-**本地回放**使用独立的临时目录。脚本按固定种子重新生成 12,000 条协议请求，训练和校准分类器，核对 10 组划分，运行 600 次拒绝检查，再运行表 7 的两种读请求。它使用本机回环网络与 SQLite，无需 Docker。训练耗时取决于 CPU 和数值库。
+### Replay the local workloads
 
 ```bash
 python scripts/replay_local.py
 ```
 
-单寄存器配置下，两个后端的学习模型都完成 12 次写入并对 12 次读取弃权。原始运行器因此会返回非零状态。回放脚本单独核对每个试验组的完成数、弃权数、回执和边界检查。双寄存器配置下四组各完成 24 次请求。
+The script creates a new directory under `tmp/`, regenerates 12,000 protocol requests with a fixed seed, trains and calibrates the classifier, checks ten group splits, and runs 600 rejection checks. It also replays both Modbus read sizes in Table 7 using loopback connections and SQLite. Training time depends on the CPU and numerical libraries.
 
-**重绘图 4 和图 5**时，先创建本地输出目录。原始记录保持不变。
+For single-register reads, the frozen model completes 12 writes and abstains on all 12 reads on each backend. The standalone experiment runner returns a nonzero exit code for this case. The replay script checks the expected completions, abstentions, receipts, and policy checks for each configuration. With two-register reads, all four configurations complete 24 requests each.
+
+### Regenerate Figures 4 and 5
+
+These commands write the figures to `paper/figures/` and the latency summary to `tmp/rq4/`. They leave the archived measurements intact.
 
 ```bash
 python -c "from pathlib import Path; Path('paper/figures').mkdir(parents=True, exist_ok=True)"
@@ -57,26 +62,34 @@ python experiments/plot_local_prototype.py --results-only --figures-dir paper/fi
 python scripts/report_inventree_performance.py artifacts/inventree-performance/serial-memory-20261031 artifacts/inventree-performance/serial-qbft-20261031 --output tmp/rq4 --write-paper
 ```
 
-**合约测试**需要 Node.js 和 npm。首次编译可能下载 Solidity 0.8.24。最后一组预留性质测试包含 10,000 次状态转换，可能需要数分钟。
+### Run the contract tests
+
+Install Node.js and npm. Hardhat may download Solidity 0.8.24 on the first build. The final reservation test exercises 10,000 state transitions and can take several minutes.
 
 ```bash
 npm ci
 npm test
 ```
 
-**应用及多机实验**需要额外环境。请使用隔离的测试实例与新运行目录。先阅读[本地四节点部署](deploy/local/README.md)，再选择上表中对应的应用实验。若要实际重新部署八主机环境，请阅读[云端手册](docs/cloud.md)。该流程会产生云资源费用。核验已发布的结果无需云账号。
+### Run the application and multi-host experiments
 
-## 证据范围
+Start with the [local four-validator setup](deploy/local/README.md), then follow the application guide in the table above. Use isolated test instances and a new output directory for each run. The [optional eight-host deployment](docs/cloud.md) provisions billable cloud resources.
 
-- [发布清单](ARTIFACT_MANIFEST.json)记录实验标识、证据目录和处理方式。[SHA256SUMS](SHA256SUMS)覆盖除校验文件自身外的发布文件。下载时请保留原始换行符。
-- 操作键适用于同一次提交的接管和恢复。重新收到的原生请求会分配新键。至多一次准入以可信的服务端代理、不可绕过的路径和持久化事务为条件。设备实际状态仍需单独核实。
-- 识别工作负载由协议模板生成。200 个歧义样本中的 12 个单例表示遗漏了可能的解释，实际准入结果由另外的拒绝试验记录。
-- 八主机试验发布处理后的竞争与故障记录。另一侧调用的 `transport_error` 为缺少结果原因时的客户端默认值。准入和写入次数由服务端计数核对。回执回复丢失的注入点位于代理保存回执之后。
-- 时延按串行库存写入统计。比较使用同一预留配置内的配对块差，四个区间均包含零，数据仍允许正向或负向差异。
-- 公开材料不含真实运行凭据、云主机清单、大规模原始网络运行日志或论文编辑文件。随本地示例提供的 Hardhat 开发账户与数据库测试配置仅供隔离环境使用，切勿转入资产或在生产环境复用。
+## Interpret the results
 
-## 许可与引用
+- **Operation identity.** A takeover or recovery reuses the original operation key. A fresh native submission receives a new key, even if its contents match a previous submission. At-most-once admission depends on a trusted service-side proxy, a path that enforces its use, and durable transactions. Physical device state requires separate verification.
+- **Recognition.** The workload comes from protocol templates. On 12 of 200 ambiguous templates, the classifier returned a single category and missed another plausible interpretation. The rejection tests record actual admission decisions separately.
+- **Faults.** The eight-host records contain processed race and fault results. A client may record `transport_error` when it lacks a reason for the other gateway's response. Server counters establish admission and write totals. The lost-reply fault occurs after the proxy stores the receipt.
+- **Latency.** The comparison uses paired block differences for serial inventory writes within each reservation setting. All four confidence intervals include zero and allow both increases and decreases in latency.
 
-项目原创代码采用 [MIT 许可证](LICENSE)。InvenTree 及其 Python 客户端的源码片段和补丁保留各自的 [应用许可](artifacts/inventree/validated-20261031/LICENSE.InvenTree)和[客户端许可](artifacts/inventree/validated-20261031/LICENSE.inventree-python)。FUXA 驱动补丁保留[上游许可](licenses/FUXA.txt)。外部项目及依赖遵循其各自的许可证。
+## Files and provenance
 
-软件引用信息见 [CITATION.cff](CITATION.cff)。
+[ARTIFACT_MANIFEST.json](ARTIFACT_MANIFEST.json) lists experiment identifiers, evidence directories, and processing steps. [SHA256SUMS](SHA256SUMS) covers every tracked file except itself. Preserve line endings when downloading the repository. The [paper tag](https://github.com/SJTU-DISLab/semantic-mediation-gateway/tree/v1.0.0) preserves the original release. The English guides on `main` describe the same measurements.
+
+The repository excludes deployment credentials, cloud inventories, bulk network logs, and manuscript sources. The Hardhat accounts and database settings are public test fixtures for isolated local use. Never fund these accounts or reuse their credentials in production.
+
+## License and citation
+
+The original code uses the [MIT license](LICENSE). InvenTree source excerpts and patches retain the [application license](artifacts/inventree/validated-20261031/LICENSE.InvenTree) and [Python client license](artifacts/inventree/validated-20261031/LICENSE.inventree-python). The FUXA driver patch retains its [upstream license](licenses/FUXA.txt). Other dependencies retain their respective licenses.
+
+Use [CITATION.cff](CITATION.cff) to cite the software and experiment records.

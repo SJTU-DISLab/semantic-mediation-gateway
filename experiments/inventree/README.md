@@ -1,29 +1,43 @@
-# InvenTree 本地透明集成实验
+# InvenTree integration experiments
 
-正式结果、工作量表与完整复现步骤见 [InvenTree 集成说明](../../docs/inventree-integration.md)。四组本地 Web/Python 配置完成 36 次业务请求，三组真实 QBFT 配置完成 15 次；70 份执行回执通过核验。论文 RQ1 以本案例为主，FUXA/OpenPLC 保留为补充。
+This directory contains the client, middleware, and deployment files for two experiments.
 
-RQ4 使用同一固定实现检验透明接入是否引入额外完成时延，设计、边界及复现见[增量时延实验](../../docs/inventree-performance.md)。`performance_client.py` 直接调用真实官方库存方法；计时覆盖 HTTP 入口与完整确认。结合 RQ1，在相同策略、执行保障和账本确认语义下，透明网关保留原版客户端与服务器，且相对 SDK 与应用侧中间件，在被测串行负载中未检出额外完成时延。
+| Question | Guide | Archived evidence |
+| --- | --- | --- |
+| RQ1. What must an application team change and release? | [Application changes and reproduction steps](../../docs/inventree-integration.md) | [Acceptance results, patches, and build records](../../artifacts/inventree/validated-20261031/) |
+| RQ4. How much does transparent integration change completion latency? | [Paired latency experiment](../../docs/inventree-performance.md) | [Serial measurements and estimates](../../artifacts/inventree-performance/) |
 
-固定上游版本：InvenTree 1.6.3，提交 `221af32fdb4382f29c351d9dd9b39992bfaf8d12`；官方 Python 客户端提交 `8fd8047a65496849dbda3cbcb043413f7ecdb35d`。原项目 MIT 许可证与来源保留在上游检出目录中，项目只归档补丁与实验实现。
+The RQ1 tests covered 36 Web and Python requests across four local configurations, 15 Python requests across three QBFT configurations, and 70 verified execution receipts. The [FUXA and OpenPLC study](../../docs/local-supplement.md) covers the Modbus case separately.
 
-## 比较方案（运行前定义）
+RQ4 uses the same implementation. [performance_client.py](performance_client.py) calls the official stock method and times the entire request through HTTP response and ledger confirmation. Under the tested serial workload, the transparent gateway kept the original clients and server and showed no detectable increase in completion latency relative to the SDK or middleware. The four confidence intervals allow differences in either direction.
 
-- 显式 SDK：在 Web 表单的公共提交点与官方 Python 库的公共库存调整点声明操作意图，构建定制 Web 分发包和 Python wheel。
-- 应用侧中间件：服务器端集中拦截库存 API，在应用进程中调用相同执行管线；客户端保持原生接口，Django 模块通过配置扩展点装入定制服务器镜像。
-- 透明网关：外部 HTTP 代理从方法与路径识别操作；客户端业务逻辑与服务器安装包保持原样。应用专用路由配置和共享网关实现分别计费。
+## Integration paths
 
-三种受保护方案使用相同策略、mTLS 网关/FEP、持久化准入和库存后端。先以内存预约账本检查应用集成，再以四节点 QBFT 复验真实链路径。原生直接调用用于确认业务语义，不作为拥有相同保障的性能基线。
+- **Explicit SDK.** The shared Web form and the Python stock method declare the operation category. This requires a custom Web distribution and a Python wheel.
+- **Application middleware.** A Django module intercepts the stock API inside InvenTree. The supported `CONFIG.middleware` extension loads it in a custom server image. Clients use their native interfaces.
+- **Transparent gateway.** An external HTTP proxy identifies the operation from its method and path. The original application and clients remain unchanged. The study counts application-specific routes and shared gateway code separately.
 
-## 工作负载与测量边界
+All three managed paths use the same policy, mutual TLS (mTLS) connections, fencing execution proxy (FEP), durable admission, and stock backend. The tests first exercise application integration with in-memory reservations and then run against four QBFT validators. Direct native requests establish expected inventory behavior without the management guarantees of the three instrumented paths.
 
-使用独立测试数据库和虚构零件，验证库存增加、减少、盘点、转移、批量请求、拒绝后不变、业务校验错误、权限失败。业务正确性读取真实 StockItem 数量、库位与 StockTracking 记录。每个新 HTTP 请求为新业务操作；相同原生 POST 重发不被猜测为重复，恢复实验显式复用同一个已持久化信封。
+## Workload and measurements
 
-工作量按实际补丁和构建统计：上游修改文件与增删行、新增应用模块、定制发布产物、客户端适配语言及新增原版消费者接入。共享 HTTP 模块、路由和部署配置另列。机器可验证的补丁和构建结果构成证据，不把代码行数换算成人工小时；未执行的升级不计为实测成功。
+The tests use a dedicated database and fictitious parts. They cover stock additions, removals, counts, transfers, batch requests, policy denials, validation errors, and authentication failures. Checks read the actual `StockItem` quantity and location and inspect `StockTracking` records.
 
-这些场景强调透明接入对既有应用、多客户端和独立部署的价值；中间件若同样不需要修改客户端或新增操作代码，如实报告相同结果。
+A fresh HTTP submission receives a fresh operation key, even for an identical POST. A recovery reuses a persisted envelope. A batch remains a single operation in the shared `inventree/stock` execution scope.
 
-HTTP 原型限制：本地可信接入端，单个请求/响应体最多 256 KiB，不支持 WebSocket、流式或 chunked 请求。应用认证头和 Cookie 原样传递，网关身份是受信接入代理的 mTLS 身份，并不声称已实现多用户身份联邦。上游端口只对本机实验开放；生产部署需将受保护后端置于 FEP 独占的访问边界内。
+The application comparison counts edited files, additions and deletions, new modules, custom builds, implementation languages, and changes needed to onboard another unmodified client. The study reports the shared HTTP adapter, routes, and deployment configuration separately. These counts come from patches and build records. Estimating labor costs or compatibility with untested upgrades would require additional measurements.
 
-受保护库存操作共享 `inventree/stock` 执行域，方法与路径作为独立观测字段保留。批量操作不拆成多个链上操作。静态资源、原生读取及认证/用户配置接口在实验路由边界之外；对这些请求的传递不计作区块链保护。HTTP 适配器的 `SUCCESS` 表示收到完整 HTTP 响应，业务是否成功由回执绑定的 HTTP 状态码和库存状态共同判断。
+## HTTP boundary
 
-中间件安装在应用进程内，通过 InvenTree 支持的 `CONFIG.middleware` 扩展点启用。FEP 使用短时效且绑定方法、完整目标、请求体、认证头和 Cookie 的 HMAC 回到同一应用执行，普通调用者不能通过自填标记绕过中间件。实验不为 SDK 或中间件追加针对工作量指标的优化。
+The protected requests use the four stock routes in [routes.json](routes.json). Static assets, reads, authentication, and user preferences fall outside this scope. The proxy preserves the application credentials and cookies. The mTLS identity belongs to the trusted ingress agent. InvenTree authenticates individual users.
+
+The middleware uses a short-lived HMAC to authenticate calls from the FEP back into the application. The HMAC covers the method, full target, body, authorization headers, and cookies. An arbitrary marker header cannot authorize a caller to bypass the middleware.
+
+The prototype limits each protected request or response body to 256 KiB. It excludes WebSocket, streaming, and chunked requests. The adapter records `SUCCESS` when a complete HTTP response arrives. The receipt-bound status code and resulting inventory state determine application success. Use isolated local test ports and restrict access to the protected backend to the FEP in a deployment.
+
+## Upstream versions
+
+- InvenTree 1.6.3 at `221af32fdb4382f29c351d9dd9b39992bfaf8d12`
+- Official Python client 0.25.0 at `8fd8047a65496849dbda3cbcb043413f7ecdb35d`
+
+The archive includes experiment code, patches, and the upstream MIT licenses for [InvenTree](../../artifacts/inventree/validated-20261031/LICENSE.InvenTree) and its [Python client](../../artifacts/inventree/validated-20261031/LICENSE.inventree-python). The reproduction guide checks out the upstream sources separately.

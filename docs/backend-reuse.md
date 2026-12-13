@@ -1,47 +1,31 @@
-# 非区块链管理后端的本地复用验证
+# Reusing Modbus operation semantics across management backends
 
-## 研究问题与结论
+Table 7 compares a centralized manager with a local, executable specification of ledger reservations. Both paths use the same native client, protocol observations, recognizer, and policy over candidate categories. This experiment asks whether changing the management backend changes recognition or authorization.
 
-本实验检验在保持原生客户端、协议观测、识别器和候选集策略不变时，操作语义中介能否接入集中式执行管理。新增 `CentralizedManager` 使用认证上下文、共享识别接口、完整候选集授权、持久化准入和签名响应回执，不构造预留客户端，也不调用账本。
+**All 48 paired decisions matched for each read size.** The frozen model abstained on every single-register read on both backends. It completed every two-register read. The rules completed both workloads.
 
-对照为已有 Gateway/FEP 的本地可执行预留规范。两条路径都在本机运行；规则和冻结的 FUXA 两类模型分别配置。该对照验证代码与协议配置复用，不代表执行了新的 QBFT 共识实验。既有真实 QBFT 和八主机故障结果保持原样。
+## Results by read size
 
-双寄存器读取工作负载的四组配置各完成 24/24 请求、5/5 边界检查。每种读形状有 48/48 对跨后端候选集和策略决定相同。单寄存器工作负载中，冻结模型在两个后端均对 12 次读取弃权，12 次写入完成；规则配置全部完成。这说明后端替换保持语义决定，而模型覆盖需要按实际请求形状验证。
+Each cell gives completed application requests out of 24. Each configuration also passed five checks covering policy denial, an unsupported function code, recovery of the same envelope, a different payload under the same key, and an identity conflict.
 
-## 实验条件
-
-- 一台 Windows 主机；Python 3.11、NumPy，以及现有项目依赖，无新增第三方库。
-- 原生 Modbus/TCP 客户端 → `NativeModbusAgent` → mTLS 入口 → 集中式管理或 Gateway/FEP 预留规范 → 独立 TCP 寄存器测试服务。
-- 每组使用独立文件型 SQLite（WAL、FULL 同步），私钥和证书为临时测试材料，不进入发布证据。
-- 协议服务实现 FC03、FC06、FC16，并独立记录实际接收的 PDU 和寄存器变化。它是测试服务，不是 OpenPLC 实例或生产设备。
-- 模型直接读取 `artifacts/local_supplement/fuxa-openplc-verified-final-20261031/model.json`，不重新训练、校准、修改阈值或按请求选择识别器。
-- 同一客户端文件用于所有组，不携带 intent 标签。资源绑定、策略定义、协议适配器和识别源文件按 SHA-256 保存。
-- 每组 12 个写入/读回周期，写入交替使用 FC06 和 FC16，寄存器为 1028–1031，值为 29/71/113。五项附加检查为策略拒绝、未知功能码、同信封恢复、同键不同载荷、身份冲突。
-
-## 两个工作负载分开报告
-
-| 原生读取形状 | 集中式＋规则 | 集中式＋模型 | 预留规范＋规则 | 预留规范＋模型 |
+| Registers per read | Centralized, rules | Centralized, model | Reservation specification, rules | Reservation specification, model |
 | --- | ---: | ---: | ---: | ---: |
-| 每次读取 1 个寄存器 | 24/24 | 12/24 | 24/24 | 12/24 |
-| 每次读取 2 个寄存器 | 24/24 | 24/24 | 24/24 | 24/24 |
+| 1 | 24/24 | 12/24 | 24/24 | 12/24 |
+| 2 | 24/24 | 24/24 | 24/24 | 24/24 |
 
-首组保存在 `artifacts/backend_reuse/local-20261109/`。其模型读取输出为空集，产生原生异常响应，后端没有收到这些读取；这些请求计为未完成，不计为业务成功。全部 48 对语义决定仍相同，20 项边界检查通过。原始 `summary.json` 的 `passed=false` 按业务全部完成的门槛保留，未被成功结果覆盖。
+### Single-register reads
 
-看到首组弃权后，固定 `experiments/reuse/two-register-plan.json`，使用冻结模型校准数据中已有的双寄存器读形状，结果保存在 `artifacts/backend_reuse/two-register-20261109/`。全部 96 次业务请求及 20 项边界检查通过，48 对语义决定相同。该组是由观察结果触发的后续配置验证，不是预注册的零样本泛化证据；既有模型和首组结果均保持不变。
+In the [first run](../artifacts/backend_reuse/local-20261109/), the model completed 12 writes on each backend. For each of the 12 reads it returned an empty candidate set, and the client received a native exception response. These reads never reached the register service and count as incomplete. All 48 pairs of decisions agreed, and all 20 additional checks passed. The archived `summary.json` retains `passed=false` because the original criterion required every application request to complete.
 
-首组与次组分别完成 76、100 次回执核验，均包含各组的 4 次同信封恢复核验，不能把这些数量写成独立业务请求数。代码快照、逐请求 PDU/响应、语义轨迹、服务端记录、准入日志和回执签名均由报告器重新核对。
+### Two-register reads
 
-## 实现与适用范围
+After observing the abstentions, we fixed a [follow-up plan](../experiments/reuse/two-register-plan.json) using a read size represented in the model's calibration data. The [second run](../artifacts/backend_reuse/two-register-20261109/) completed all 96 requests and passed all 20 additional checks. All 48 pairs of decisions agreed. This follow-up tests reuse within the calibrated request domain. Its design reflects the first run's results, so it cannot establish generalization to an unseen domain.
 
-`src/intent_gateway/centralized.py` 是新增外部管理适配实现；共用 `ProtocolObservation`、`IntentRecognizer`、`SafeSetPolicyEngine`、协议风险约束、`SQLiteDurableStore` 和 `ModbusTCPAdapter`。集中式路径为本地权威服务，不分配分布式所有权 fence，也不具有 QBFT 接管或共识保证。回执沿用现有签名结构，chain id、reservation block 和 fence 为零。
+The two runs verified 76 and 100 receipts, respectively. Both totals include four recovery checks, one per configuration. Count application requests separately from receipt checks.
 
-已完成请求通过持久化响应恢复；未知的准入结果禁止自动重发。独立回归覆盖同键并发、进程对象重建后的恢复、准入后异常、后端 ACK 丢失、语义弃权、身份冲突和持久化响应篡改。
+## Reproduce the comparison
 
-这项实验没有新增客户端改造工时测量、性能比较、生产迁移或跨工厂泛化主张。来源清单分别列出新增集中式模块和共享组件的非空行数；不将共享库开发投入计为零。应用工作量主证据仍为 InvenTree，FUXA/OpenPLC 为工业协议补充。
-
-## 复现与核验
-
-输出目录必须不存在。首组预期保留模型弃权，并因“全部业务完成”的门槛以非零状态退出；完整证据仍会生成。
+Use the [Python environment](../README.md#verify-the-published-results) and run the commands from the repository root. Each output directory must be new. The **first command exits with a nonzero status** because of the expected abstentions. It still writes the complete record. Continue with the remaining commands after confirming that result.
 
 ```powershell
 python -m experiments.run_backend_reuse --output tmp/reuse-one-register
@@ -50,4 +34,26 @@ python scripts/report_backend_reuse.py tmp/reuse-one-register tmp/reuse-two-regi
 python -m pytest -q tests/test_centralized.py tests/test_backend_reuse_report.py
 ```
 
-报告器校验完整文件集合和哈希，重新计算业务完成、弃权、跨后端匹配以及回执有效性。重复运行的签名、证书、计数器和时间戳可以不同；比较语义结果及实际业务效果，不要求新运行逐字节相同。
+The [reporter](../scripts/report_backend_reuse.py) checks the file list, hashes, source snapshots, request and response bytes, decision traces, service records, admissions, and receipt signatures. It recomputes completions, abstentions, and agreement between backends. Compare these outcomes and observed effects across runs. Certificates, signatures, counters, and timestamps can vary.
+
+For an automated replay that checks the expected exit condition as well as the other local workloads, run `python scripts/replay_local.py`.
+
+## Experimental setup
+
+- **Host.** The original runs used one Windows machine, Python 3.11, NumPy, and the repository dependencies.
+- **Request path.** A native Modbus/TCP client connects through `NativeModbusAgent` and a mutual TLS (mTLS) endpoint to either management backend. Each backend calls an independent TCP register service.
+- **Storage.** Each configuration has its own file-backed SQLite database in WAL mode with `synchronous=FULL`. The archive excludes temporary test keys and certificates.
+- **Service.** The register service implements FC03, FC06, and FC16. It records the protocol data units (PDUs) it receives and the register changes it makes. It runs independently of OpenPLC and physical devices.
+- **Model.** Both backends load the [frozen FUXA model](../artifacts/local_supplement/fuxa-openplc-verified-final-20261031/model.json) directly. The runs keep the model, calibration, thresholds, and recognizer choice fixed.
+- **Client.** All configurations use the same client file, which sends no intent labels. The records include SHA-256 digests for resource bindings, policies, protocol adapters, and recognition code.
+- **Workload.** Each configuration runs 12 write/readback cycles. Writes alternate between FC06 and FC16, cover registers 1028–1031, and use the values 29, 71, and 113.
+
+## Implementation and scope
+
+[CentralizedManager](../src/intent_gateway/centralized.py) authenticates the request context, checks the full candidate set, persists admission, and signs a response receipt. It shares `ProtocolObservation`, `IntentRecognizer`, `SafeSetPolicyEngine`, protocol risk checks, `SQLiteDurableStore`, and `ModbusTCPAdapter` with the gateway path.
+
+The centralized manager acts as the local authority. It makes no ledger calls and assigns no distributed ownership fence. Its receipts use zero for the chain ID, reservation block, and fence. The local reservation specification also runs on one host. The [eight-host trials](cloud.md) address consensus and takeover separately.
+
+Recovery returns the stored response for a completed request. An uncertain admission prevents automatic retransmission. Regression tests cover competing submissions under one key, recovery after rebuilding process state, exceptions after admission, a missing backend acknowledgment, abstention, identity conflicts, and modified stored responses.
+
+The source inventories count nonblank lines in the centralized manager and shared components separately. This comparison measures reuse and application outcomes. For application changes see [InvenTree](inventree-integration.md), and for an industrial protocol example see [FUXA and OpenPLC](local-supplement.md). The experiment does not measure developer hours, comparative backend performance, or migration across production sites.

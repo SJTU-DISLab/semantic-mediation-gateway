@@ -1,20 +1,28 @@
-# FUXA 与 OpenPLC 的本地验证
+# Local FUXA and OpenPLC integration
 
-RQ1 的主要应用案例现为 [InvenTree 多客户端库存集成](inventree-integration.md)，比较显式 SDK、应用侧中间件和透明网关。本文档保留 FUXA/OpenPLC 的补充协议案例。FUXA 比较原生运行、显式类型 SDK、规则透明接入和模型透明接入，使用相同的 Gateway、策略、FEP、持久化回执及预留流程。
+This RQ1 experiment checks whether FUXA can use its Modbus driver to send commands to OpenPLC and read back the expected result. It compares native operation, an SDK with explicit operation types, and transparent integration using either rules or a learned model. The three managed paths share the gateway, policy, fencing execution proxy (FEP), durable receipts, and reservation workflow.
 
-新增[非区块链复用验证](backend-reuse.md)单独保存，以冻结 FUXA 模型在两类管理绑定中检验原生协议决策，包含两种读形状及完整弃权记录；不改写本文件的历史 FUXA/OpenPLC 数值。
+The [InvenTree study](inventree-integration.md) measures application changes across clients. A separate [backend comparison](backend-reuse.md) reuses the frozen FUXA model and records abstentions for two read sizes.
 
-## 复现环境
+## Environment
 
-- Windows / Python 3.11，Intel i5-10210U，4 个物理核、8 个逻辑核。
-- Docker Desktop：8 个逻辑 CPU，约 9.71 GiB 可用内存；四个 Besu 24.12.2 验证者、PostgreSQL 16.4。
-- FUXA 1.3.5、原生 Modbus 插件 8.0.19；OpenPLC Runtime v4.3.1；STruC++ v0.6.3。
-- 仓库提交、镜像摘要见 `experiments/opensource/versions.json`。外部源码、编译器、TLS 私钥和本地 OpenPLC 账号保存在忽略目录 `tmp/`。
+| Component | Configuration |
+| --- | --- |
+| Host | Windows, Python 3.11, Intel Core i5-10210U, four physical cores and eight logical CPUs |
+| Docker Desktop | Eight logical CPUs and about 9.71 GiB of available memory |
+| Infrastructure | Four Besu 24.12.2 validators and PostgreSQL 16.4 |
+| Applications | FUXA 1.3.5 with `modbus-serial` 8.0.19, OpenPLC Runtime v4.3.1, and STruC++ v0.6.3 |
 
-OpenPLC 程序以 500 ms 配置扫描周期执行“设定值 × 2”的逻辑。20 ms 开发配置曾被 Windows/Docker 的非实时调度触发扫描看门狗停止；最终按管理任务使用较长周期，并在全部接入方式中保持一致。该周期是程序配置，不是经过验证的实时保证。实验检查 FUXA 经 HTTP 命令接口调用其真实驱动后，原生读回是否得到正确 PLC 运算结果。它是开源应用部署案例，不是生产工厂或真实工业流量采集。
+[versions.json](../experiments/opensource/versions.json) pins the upstream commits and image digests. The setup keeps external sources, the compiler, TLS private keys, and the local OpenPLC account under the ignored `tmp/` directory.
+
+The [OpenPLC program](../experiments/opensource/setpoint.st) doubles the setpoint. It uses the same 500 ms scan period in all configurations. A 20 ms development setting had triggered the scan watchdog under Windows and Docker scheduling. The configured period provides no real-time guarantee. The test sends commands through the FUXA HTTP interface and checks the PLC result through native readback. It uses deployed open-source applications with a controlled workload.
+
+## Run all four configurations
+
+Start Docker Desktop and use a fresh output directory. Run these commands from the repository root in the [Python environment](../README.md#verify-the-published-results). You also need Git, Node.js, and npm.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints-py311.txt
 npm ci
 npm run compile
 python scripts/prepare_local_supplement.py
@@ -22,15 +30,21 @@ python scripts/run_opensource_integration.py --output artifacts/local_supplement
 python scripts/report_opensource_integration.py artifacts/local_supplement/fuxa-openplc-new-run
 ```
 
-准备脚本只操作带本实验标签的 `intent-local-fuxa`、`intent-local-openplc` 容器，以及仓库已有本地 Compose。不会购买云主机。Docker Desktop 需预先运行。原生入口仅用于隔离的本地测试：FUXA 容器经宿主机端口接入可信代理；生产部署须把代理入口限制在可信应用范围，并保留 FEP 网络隔离。
+The preparation script manages the experiment containers `intent-local-fuxa` and `intent-local-openplc` and starts the [local Compose services](../deploy/local/README.md). It checks the experiment labels and image versions before reusing existing containers. All services run locally.
 
-## 仅规则的四节点验证
+Use an isolated test environment. FUXA reaches the trusted agent through a host port. A deployment must restrict that entry point to trusted clients and maintain the network boundary around the FEP.
 
-先完成前述准备工作。需要四个验证节点同步，使用新目录保存本次运行。
+## Run the rules configuration with QBFT
+
+Complete the setup above, wait for all four validators to synchronize, and use a separate output directory.
 
 ```powershell
 python scripts/run_opensource_integration.py --chain qbft --modes rules --output artifacts/local_supplement/fuxa-openplc-new-qbft
 python scripts/report_opensource_integration.py artifacts/local_supplement/fuxa-openplc-new-qbft --qbft-supplement
 ```
 
-完整四组包含 48 次写入与读回、3 次策略拒绝。单独的 QBFT 组包含 12 次业务检查、1 次拒绝。两组均由报告器重新验证签名、响应、寄存器内容和策略拒绝后的新读回。
+## Check the archived runs
+
+The [four-configuration run](../artifacts/local_supplement/fuxa-openplc-verified-final-20261031/) contains 48 write/readback checks and three policy denials. The [QBFT run](../artifacts/local_supplement/fuxa-openplc-qbft-verified-20261031/) contains 12 application checks and one denial. The reporter verifies signed receipts, responses, register contents, and a fresh readback after each denial.
+
+The [source snapshots](../artifacts/local_supplement/source-overrides/) retain the exact files recorded in the original manifests where they differ from the current source tree. The offline verifier reads these files automatically. To recover the recorded sources manually, overlay the snapshot directory on a separate copy of the repository, preserving the relative paths.

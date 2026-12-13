@@ -1,88 +1,72 @@
-# 可选的八主机 QBFT 部署
+# Optional eight-host QBFT deployment
 
-离线核验表 8 只需在仓库根目录运行 `python scripts/verify_artifact.py`。以下为自备独立云账号重新部署的高级流程，创建实例、磁盘及流量会产生实际费用。不要在共享生产环境运行。先检查账号、权限、预算、资源标签和清理流程。文中地域、机型、时限与价格上限是实验脚本的配置值，不能用作实际费用保证。
+**You can verify Table 8 offline.** Run `python scripts/verify_artifact.py` from the repository root using the [Python environment](../README.md#verify-the-published-results). The public archive contains the processed [race and fault records](../artifacts/cloud_experiment/jnsm-20260806-a/faults/).
 
-## 1. 实验配置
+The following procedure provisions **billable resources** in a separate Alibaba Cloud account. Instances, disks, and traffic incur charges. Use an isolated experiment environment, check permissions and budget, and review the cleanup procedure before provisioning. The region, instance types, lifetime, and budget below describe the experiment controller's settings. Actual charges depend on the deployment.
 
-- 地域固定为 `cn-hangzhou`，每条生命周期命令都显式传入 `--region` 和 `--run-id`。
-- 同一可用区部署 8 台独立 ECS：4 台 validator、2 台 Gateway、1 台 service、1 台 load。
-- 所有节点统一使用 `ecs.c7a.xlarge`；无库存时只允许整个 RunId 统一切换为 `ecs.c7.xlarge`。正式 RunId 不混用实例系列。
-- 系统盘均为 ESSD PL0：普通节点 60 GiB，load 节点 120 GiB。
-- 仅 load 节点有公网管理入口；SSH 来源限定为执行时检测到的操作者 `/32`。其他节点只经 load 节点跳转，实验流量只走 VPC 私网。
-- Modbus/TCP、MQTT 和 FEP 端口只接受对应安全组来源；临时性能基线端口只接受 load 安全组，并在实验后撤销。
-- 资源必须具有 `Project`、`RunId`、`Owner` 和 `ExpiresAt` 标签。自动释放时间初始按 60 小时设置。及时核对运行状态和费用，收集结果后按运行标识清理。
-- 凭证只使用本机阿里云 CLI 配置；SSH、TLS、Ethereum 私钥和 PostgreSQL 密钥只存在于 Git 忽略的 `tmp/cloud/<run-id>/` 及远端运行时目录。
+## 1. Topology and resource limits
 
-若账号不允许独立 EIP，控制器可以使用 ECS 随实例公网地址和官方 Session Manager 隧道；这不改变“仅 load 节点可从公网管理”的边界。正式 artifact 不记录公网或私网 IP。
+Use `cn-hangzhou` and pass `--region` and `--run-id` to every lifecycle command. Place all eight ECS instances in one availability zone.
 
-## 2. 前置检查
+| Role | Hosts | Services | Traffic |
+| --- | ---: | --- | --- |
+| Validator | 4 | Besu 24.12.2 with QBFT | RLPx between validators and private RPC from gateways, the FEP, and the load host |
+| Gateway | 2 | Mutual TLS ingress, operation recognition, policy, reservations, and outbox | Load host to gateway on 8443, gateway to FEP on 9443, gateway to validator on 8545 |
+| Service | 1 | Fencing execution proxy (FEP), PostgreSQL 16, Modbus/TCP, and Mosquitto MQTT | Only gateways call the FEP. Local backends accept FEP traffic and temporary load-host traffic during baseline measurements. |
+| Load | 1 | Administration, workload generation, fault injection, and collection | Sole public management entry point. Experiment traffic stays inside the VPC. |
 
-本机需要 Python 3.11+、阿里云 CLI、OpenSSH、Docker 构建条件和当前仓库依赖：
+- Use `ecs.c7a.xlarge` for every host. If capacity is unavailable, switch the entire run to `ecs.c7.xlarge`. Keep the instance family consistent within a run.
+- Use ESSD PL0 system disks of 60 GiB per host and 120 GiB for the load host.
+- Restrict SSH ingress to the operator's current IPv4 `/32`. Reach the remaining hosts through the load host. When the account cannot allocate a separate elastic IP, the controller can use an ECS public address and a Session Manager tunnel.
+- Restrict Modbus/TCP, MQTT, and FEP ports to their designated security groups. Allow temporary baseline ports only from the load security group and revoke them after the experiment.
+- Tag resources with `Project`, `RunId`, `Owner`, and `ExpiresAt`. The initial automatic release horizon is 60 hours. Monitor the run and charges, then clean up promptly after collecting the results.
+
+Use the local Alibaba Cloud CLI profile for account credentials. Keep SSH, TLS, Ethereum, and database secrets in the ignored `tmp/cloud/<run-id>/` directory or the appropriate remote runtime directory. Only the FEP host receives the FEP Ethereum key. Keep the CA private key on the local machine. The staging step checks private key files against an allowlist for each role. Exclude public and private host addresses from files intended for publication.
+
+## 2. Prerequisites
+
+The controller requires Python 3.11 or later, the Alibaba Cloud CLI, OpenSSH, Docker build support, Node.js, npm, and the repository dependencies. The commands below use PowerShell and the tested Python 3.11 environment.
 
 ```powershell
 aliyun version
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints-py311.txt
 npm ci
+npm run compile
 python -m pytest -q
 ```
 
-运行前确认：
+Confirm that the CLI identity can issue read-only queries in `cn-hangzhou` and that your public egress address is a single IPv4 address. Check that the build uses the current contract sources, `tmp/cloud/` remains outside Git, and the project has no other active run.
 
-1. 阿里云 CLI 身份能在 `cn-hangzhou` 执行只读查询；
-2. 操作者当前公网出口可表示为单个 IPv4 `/32`；
-3. 工作树中的合约 artifact 已由当前源码编译生成；
-4. `tmp/cloud/<run-id>/` 未被纳入 Git；
-5. 同一项目没有另一个未结束的活动 RunId。
+## 3. Plan and provision
 
-## 3. 固定生命周期
-
-```text
-audit → plan → provision → diagnose → stage → smoke
-      → run-performance → collect-performance
-      → run-faults → collect-faults
-      → analyze → cleanup → RunId audit → Project audit
-```
-
-命令模板如下。`<run-id>`、`<plan-sha>` 和 `<operator-ip>/32` 均不得省略或隐式复用：
+Choose a unique run ID of 6–48 lowercase letters, digits, or hyphens, starting with a letter or digit. The commands below are templates. Review the output of each step before proceeding.
 
 ```powershell
-$run = "jnsm-YYYYMMDD-x"
+$run = "jnsm-yyyymmdd-x"
 $region = "cn-hangzhou"
 
 python scripts/run_cloud_experiment.py audit --region $region --run-id $run
 python scripts/run_cloud_experiment.py plan --region $region --run-id $run
-python scripts/run_cloud_experiment.py provision --region $region --run-id $run --plan-sha <plan-sha> --admin-cidr <operator-ip>/32
+```
+
+The planner queries `DescribePrice`, availability, quotas, and the current Ubuntu 22.04 image. It estimates costs over 60 hours and adds a 15% contingency. It records a SHA-256 digest of the canonical plan in `plan.json`. The controller rejects a forecast above CNY 1,300 or a digest mismatch at provisioning.
+
+**Provisioning starts billable resources.** Replace both placeholders below with the reviewed plan digest and the operator's IPv4 address. Use a fresh plan for each run.
+
+```powershell
+$planSha = "<plan-sha>"
+$adminCidr = "<operator-ip>/32"
+python scripts/run_cloud_experiment.py provision --region $region --run-id $run --plan-sha $planSha --admin-cidr $adminCidr
 python scripts/run_cloud_experiment.py diagnose --region $region --run-id $run
 python scripts/run_cloud_experiment.py stage --region $region --run-id $run
 python scripts/run_cloud_experiment.py smoke --region $region --run-id $run
-python scripts/run_cloud_experiment.py run-performance --region $region --run-id $run
-python scripts/run_cloud_experiment.py collect-performance --region $region --run-id $run
-python scripts/run_cloud_experiment.py run-faults --region $region --run-id $run
-python scripts/run_cloud_experiment.py collect-faults --region $region --run-id $run
-python scripts/run_cloud_experiment.py analyze --region $region --run-id $run
-python scripts/run_cloud_experiment.py cleanup --region $region --run-id $run
-python scripts/run_cloud_experiment.py audit --region $region --run-id $run
-python scripts/run_cloud_experiment.py audit --region $region --run-id $run --project-wide
 ```
 
-`plan` 使用官方 `DescribePrice`、库存、配额和当前 Ubuntu 22.04 镜像信息，默认按 60 小时上限计算并加入 15% 预备金。`plan.json` 的规范化内容带 SHA-256；预测超过 ¥1,300 或 provision 时提供的摘要不一致，控制器必须拒绝创建资源。
+## 4. Runtime distribution and remote jobs
 
-## 4. 角色与流量
+The controller prepares a Linux/amd64 source bundle. The load host builds the OCI images and static Docker runtime once, then distributes them over the private network with SHA-256 checks. The private hosts can run without public registries, PyPI, NAT, or OSS.
 
-| 角色 | 数量 | 服务 | 允许的主要流量 |
-|---|---:|---|---|
-| validator | 4 | Besu 24.12.2 QBFT | validator 间 RLPx；Gateway、FEP、load 私网 RPC |
-| Gateway | 2 | mTLS ingress、意图集合、策略、预约与 outbox | load→Gateway 8443；Gateway→FEP 9443；Gateway→validator 8545 |
-| service | 1 | FEP、PostgreSQL 16、Modbus/TCP、Mosquitto MQTT | FEP 仅 Gateway；后端仅本机 FEP，基线阶段临时允许 load 安全组 |
-| load | 1 | 管理、负载、网络故障、证据收集 | 唯一公网管理入口；其余全部私网 |
-
-FEP 节点独占 FEP Ethereum 私钥。Gateway、load、validator 的配置、镜像层和运行目录均不得出现该私钥；同理，CA 私钥只保留在本机忽略目录，不分发到任一云节点。`stage` 会按角色清点私钥文件并以精确白名单作为门禁。
-
-## 5. 离线 runtime 与幂等远程任务
-
-控制器生成 Linux/amd64 source bundle，在 load 节点一次构建全部 OCI 镜像和静态 Docker runtime，再按 SHA-256 经私网中转。私网节点不依赖公网镜像仓库、PyPI、NAT 或 OSS。
-
-每个远程任务使用独立 attempt 目录，并至少包含：
+Each remote job uses a separate attempt directory with the following files.
 
 ```text
 launch.txt
@@ -94,64 +78,103 @@ exit.status
 done
 ```
 
-`setsid`/`nohup` supervisor 与 SSH 会话解耦。相同 attempt 和 launch digest 的重连只允许三种结果：继续轮询活动 PID、读取已完成状态、或把缺少 done marker 的孤儿 attempt 标为失败。SSH 返回 255 或本地 `communicate` 超时统一归类为未知的传输结果，只触发管理隧道重连，绝不重新启动实验。退役异常隧道前必须解析本地监听端口的真实进程，并同时核验 `ali-instance-cli` 可执行文件、当前 load 实例和本地端口；PID 文件仅作记录，不能作为终止任意进程的充分依据。
+A `setsid` or `nohup` supervisor keeps the job independent of the SSH session. When reconnecting to the same attempt and launch digest, poll the active PID, read the completed status, or mark an orphaned attempt that lacks a `done` marker as failed.
 
-## 6. Smoke 门禁
+An SSH exit code of 255 or a local `communicate` timeout leaves the remote outcome unknown. Reconnect the management tunnel without relaunching the experiment. Before retiring a failed tunnel, identify the process listening on the local port and verify the `ali-instance-cli` executable, current load instance, and local port. A PID file alone cannot identify the process safely.
 
-正式矩阵之前必须同时满足：
+## 5. Smoke checks
 
-- 四台独立主机上的 QBFT validator 持续出块；
-- finality reader 在共同区块高度取得至少 3/4 相同区块哈希与 reservation 状态；
-- load→两台 Gateway 及 Gateway→FEP 的 mTLS 均成立；
-- FEP 能分别调用 Modbus/TCP 和 MQTT；
-- PostgreSQL admission 和 FEP 回执在进程边界外持久存在；
-- 回执的 EIP-191 签名、chain id、contract、policy root、reservation block 与链上快照一致；
-- 两类操作均完成 reserve→FEP→backend→receipt→finalize 闭环。
+Proceed to the workload and fault trials only when all of these checks pass.
 
-任何一项失败都不得启动正式性能或故障矩阵。修复代码后需要产生新 bundle digest、重新 stage 并重新 smoke；不得覆盖原 attempt。
+- All four QBFT validators run on separate hosts and continue producing blocks.
+- At a common height, at least three of four validators agree on both block hash and reservation state.
+- Mutual TLS succeeds from the load host to both gateways and from the gateways to the FEP.
+- The FEP communicates with both Modbus/TCP and MQTT.
+- PostgreSQL admissions and FEP receipts survive process restarts.
+- The receipt's EIP-191 signature, chain ID, contract, policy root, and reservation block agree with the ledger snapshot.
+- Both operation types complete reservation, FEP admission, backend execution, receipt persistence, and finalization.
 
-## 7. 正式性能矩阵
+If a check fails, preserve the attempt. After a code fix, generate a new bundle digest, stage the new bundle, and repeat the smoke checks.
 
-配置固定为：直接后端、Envoy+OPA、PostgreSQL ordering+同一 FEP/回执、QBFT ordering。每种配置组合三个并发度 `1/8/32` 与三个网络条件：
+## 6. Performance runs
 
-- `native`；
-- 每端 10 ms egress delay，约 20 ms 附加 RTT；
-- 每端 25 ms delay 加 0.05% loss，约 50 ms 附加 RTT。
+```powershell
+python scripts/run_cloud_experiment.py run-performance --region $region --run-id $run
+python scripts/run_cloud_experiment.py collect-performance --region $region --run-id $run
+```
 
-共 36 个 cell。每个 cell 执行 10 个独立 block，每个 block 预热 60 秒并正式测量 300 秒。负载按 `counter mod 10` 的确定性序列生成 70% Modbus 写和 30% MQTT command；时间截止在十请求周期中间时，单 block 的有限样本比例可落在相邻离散值。原始行记录端到端和可用的识别、预约/finality、FEP admission、后端、回执、finalize 分段时延。分析器逐行验证 protocol 与 counter 的确定性映射，并要求 block 内 counter 唯一且连续，比浮点比例容差更严格。
+The full cloud workload compares direct backend access, Envoy with OPA, PostgreSQL ordering with the same FEP and receipts, and QBFT ordering. Each configuration runs at concurrency 1, 8, and 32 under three network conditions.
 
-性能 master 启动后必须同时启动独立的资源采样 attempt。采样器每 60 秒按角色记录八台主机的系统负载、可用内存、可用磁盘和运行容器数；只记录角色名，不写入公网或私网地址。收集时资源采样不少于 1,000 行，RunId、连续序号、八角色集合和 summary 行数必须一致；每个角色至少 95% 的采样行必须可用。
+| Condition | Per-endpoint setting | Approximate added round-trip time |
+| --- | --- | ---: |
+| Native | No injected delay or loss | 0 ms |
+| Delay | 10 ms egress delay | 20 ms |
+| Delay and loss | 25 ms egress delay and 0.05% loss | 50 ms |
 
-统计推断单位是 block，而不是请求行。分析器跨 block 汇总 median/p95；仅当 cell 的有效请求数不少于 10,000 时报告 p99。置信区间使用固定种子的 cluster/paired bootstrap，本机与云端结果分层报告。
+This yields 36 combinations with ten independent blocks each. Each block has a 60-second warm-up and a 300-second measurement window. A deterministic `counter mod 10` schedule assigns seven Modbus writes and three MQTT commands per cycle. A block can end partway through a cycle. The analyzer checks every protocol assignment and requires unique, consecutive counters within each block.
 
-## 8. 正式安全与故障矩阵
+Raw records contain end-to-end latency and the applicable stage timings for recognition, reservation and finality, FEP admission, backend execution, receipt handling, and finalization. Use blocks as the unit of inference. The analyzer summarizes medians and p95 across blocks and reports p99 only when a combination has at least 10,000 valid requests. Confidence intervals use fixed-seed cluster or paired bootstrap sampling. Report local and cloud results separately.
 
-- 1,000 个不同 operation key 分别由两台 Gateway 同时竞争。验收依据是每个 key 只有一个 PostgreSQL admission 和一个真实 Modbus 副作用；两台 Gateway 都返回同一持久化回执不构成重复执行。
-- 8 类故障各重复 30 次：reserve 后 Gateway 崩溃并 takeover、旧 fence 恢复、FEP admission 前崩溃、admission 后转发前崩溃、后端成功但 ACK 丢失、回执持久化后 finalize 前 Gateway 崩溃、Gateway-chain 分区、停止一个/两个 validator。
-- 停止一个 validator 时高风险请求应继续完成；停止两个时必须实际提交高风险请求，并验证 FEP admission 与后端副作用增量均为零。
+Start an independent resource sampler with the performance controller. Every 60 seconds it records system load, available memory, free disk space, and running container counts for each of the eight hosts. Identify hosts by role only. Collection requires at least 1,000 rows, the correct run ID, consecutive sample numbers, all eight host roles, matching summary counts, and at least 95% availability for each role.
 
-故障通过独立 control file 对精确 operation key 进行一次性注入。control file 原子改名为 `.fired` 后进程以 137 退出，防止重启时重复触发。每完成一个 trial，master 都原子更新精简进度和包含完整 trial 的部分证据；任一 acceptance gate 失败立即停止 attempt。远端只对 operation-key 幂等 helper 做有限退避重试。两-validator 场景结束后协调重启四个 validator，并要求 4/4 在共同高度至少推进三个新区块后才进入下一轮；takeover 的未知传输结果可按协议用同一 operation key 恢复一次，但 admission 和后端副作用仍必须各为 1。
+The public archive includes the processed fault and race evidence for Table 8. The [serial InvenTree comparison](inventree-performance.md) supplies the latency results in Table 9.
 
-## 9. 收集、分析与证据门禁
+## 7. Admission races and fault injection
 
-正式 artifact 位于 `artifacts/cloud_experiment/<run-id>/`，至少包括计划、环境、按 bundle digest 归档且不可被后续阶段覆盖的 stage/smoke 报告、原始 gzip、性能/阶段/故障摘要、资源采样、validator report、manifest 和 checksums。运行时凭证、IP、失败调试目录以及 SSH/TLS 私钥不得进入该目录。分析器分别验证性能 bundle 与故障 bundle 在运行前均已通过同 digest smoke。
+```powershell
+python scripts/run_cloud_experiment.py run-faults --region $region --run-id $run
+python scripts/run_cloud_experiment.py collect-faults --region $region --run-id $run
+```
 
-分析器拒绝以下任一情况：
+Both gateways compete for each of 1,000 distinct operation keys. The acceptance criterion is one PostgreSQL admission and one actual Modbus effect per key. Two responses carrying the same durable receipt can refer to one execution. Use service counters to establish effects.
 
-- 不是精确的 36 cell × 10 block；
-- gzip 缺失、SHA-256 或行数不匹配；
-- 性能或故障 bundle 缺少同 digest 的通过版 stage/smoke 报告；
-- 任一行 RunId/cell/block 元数据不一致；
-- 任一配置缺少其规定的阶段时延字段，或额外写入未声明的阶段字段；
-- raw 成功数与 block summary 不一致，protocol 与确定性 counter 序列不匹配，或 counter 重复/不连续；
-- 测量时钟超出门限或出现失败请求；
-- 资源采样少于 1,000 行、八角色不完整、采样序号不连续或任一角色可用率低于 95%；
-- 不是精确的 8 类 × 30 次通过故障 trial；
-- 竞争实验的 admission 或副作用不是 1,000；
-- 两次独立分析生成的 JSON、CSV、TeX 宏或 SVG 不是字节一致。
+Run 30 trials for each of the eight cases.
 
-## 10. 失败处理与清理
+| Case | Injection point or condition |
+| --- | --- |
+| `gateway-reserve-takeover` | The active gateway crashes after reservation and another gateway takes over. |
+| `stale-fence` | A previous owner returns with an obsolete fence. |
+| `fep-before-admission` | The FEP crashes before durable admission. |
+| `fep-after-admission` | The FEP crashes after admission and before forwarding. |
+| `backend-success-ack-loss` | The FEP loses the reply after storing a receipt for the completed backend operation. The injection point is `after_receipt`. |
+| `gateway-receipt-before-finalize` | The gateway crashes after storing the receipt and before finalization. |
+| `gateway-chain-partition` | The gateway loses connectivity to the ledger. |
+| `validator-quorum` | Stop one validator, then two, and submit high-risk requests under each condition. |
 
-应用错误优先原地诊断并复用同一 RunId：保存 attempt 日志，修复后生成新 digest 和新 attempt。只有 VPC、vSwitch、安全组或实例状态不可恢复时，才精确清理当前 RunId 并重新 plan。不得使用全局 `pkill`、模糊资源名或跨 RunId 删除。
+With one validator down, high-risk requests should still complete. With two down, verify that a submitted request adds zero admissions and zero backend effects. After the two-validator phase, restart all four validators and wait for all four to advance at least three new blocks at a common height.
 
-清理前先确认结果已经收集、校验和已验证。`cleanup` 只删除当前 RunId 的 ECS、磁盘、EIP（若有）、安全组、vSwitch、VPC 和临时密钥。删除实例后，清理器先幂等撤销正式拓扑与性能临时路径创建的全部跨安全组 ingress 授权，再删除安全组；规则已经不存在的两类阿里云返回码均视为幂等成功。随后分别按 RunId 和 Project 标签执行审计；两级资源总数都必须为零。自动释放可以在预算门禁内因完成需要而延长，但必须始终早于预算上界；¥1,300 总授权上限在任何失败情况下仍然有效。
+For crash injection, a control file identifies the operation key and stage. The process atomically renames the file with a `.fired` suffix and exits with status 137. A restart cannot trigger that file again. After each trial, the controller atomically saves progress and partial evidence containing the full trial. A failed acceptance check stops the attempt.
+
+Limit remote retries to idempotent helpers keyed by operation ID. After an unknown transport outcome during takeover, the protocol permits one recovery using the same operation key. The expected totals remain one admission and one backend effect.
+
+## 8. Collect and analyze the run
+
+```powershell
+python scripts/run_cloud_experiment.py analyze --region $region --run-id $run
+```
+
+A new full deployment writes its local records under `artifacts/cloud_experiment/<run-id>/`. Retain the plan, environment, stage and smoke reports indexed by bundle digest, compressed raw data, performance and stage summaries, fault reports, resource samples, validation report, manifest, and checksums. Preserve earlier reports when staging another bundle. Exclude credentials, addresses, debug directories, and SSH and TLS private keys from shared results.
+
+The analyzer checks the following conditions.
+
+- The performance matrix contains exactly 36 combinations of ten blocks. Every gzip file has the expected SHA-256 digest and row count.
+- The performance and fault bundles each have passing stage and smoke reports for the same digest, recorded before execution.
+- Run, configuration, and block identifiers match every row. Stage latency fields agree with the configuration.
+- Success counts agree with the block summaries. Protocol assignments and counters follow the schedule. Measurement clocks stay within tolerance and no measured request failed.
+- Resource samples meet the count, sequence, role, and availability requirements above.
+- All eight fault cases have 30 passing trials each. The races produce 1,000 admissions and 1,000 backend effects.
+- Two independent analysis passes produce byte-identical JSON, CSV, TeX macros, and SVG output.
+
+## 9. Recovery and cleanup
+
+For an application error, keep the attempt logs and diagnose the existing run. Use a new digest and attempt after fixing the issue. If the VPC, vSwitch, security groups, or instances cannot recover, clean up only the affected run and create a new plan. Avoid global process termination, partial resource-name matches, and deletion across run IDs.
+
+Check that collection and checksum verification have finished before cleanup. The cleanup command removes the selected run's instances, disks, elastic IPs where present, security groups, vSwitch, VPC, and temporary keys. After instance removal it revokes cross-group ingress rules for both the main topology and temporary baselines before deleting the groups. It treats already absent rules as a successful cleanup.
+
+```powershell
+python scripts/run_cloud_experiment.py cleanup --region $region --run-id $run
+python scripts/run_cloud_experiment.py audit --region $region --run-id $run
+python scripts/run_cloud_experiment.py audit --region $region --run-id $run --project-wide
+```
+
+Verify that both audits report zero remaining resources. Check charges even after a failed attempt. Any extension of the release time must remain within the configured CNY 1,300 budget.
