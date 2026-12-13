@@ -1,4 +1,4 @@
-"""严格核对开源 RQ1 原始结果并生成论文数值，禁止把不完整试跑当作结论。"""
+"""Validate complete FUXA and OpenPLC runs for RQ1 before exporting results."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -22,65 +22,65 @@ def validate(directory, *, qbft_supplement=False):
     check_count=business_count+len(integrated)
     plan=json.loads((directory/'plan.json').read_text(encoding='utf8'))
     if set(plan['modes'])!=set(modes) or (qbft_supplement and plan['pipeline']['chain']!='qbft'):
-        raise ValueError('计划不符合完整对照或 QBFT 补充验收模式')
+        raise ValueError('The run plan does not match the requested full comparison or QBFT supplement')
     for name in ('plc-status-start.json','plc-status-end.json'):
         if json.loads((directory/name).read_text(encoding='utf8'))['status']!='STATUS:RUNNING':
-            raise ValueError('OpenPLC 未保持运行状态')
+            raise ValueError('OpenPLC was not running at a status check')
     rows=json.loads((directory/'checks.json').read_text(encoding='utf8'))
     expected={(mode,state,value) for mode in modes
               for state in ('initial','register_change','bulk_write','endpoint_change') for value in (29,71,113)}
     business=[r for r in rows if r['state']!='policy_update']
     if len(business)!=business_count or {(r['mode'],r['state'],r['value']) for r in business}!=expected:
-        raise ValueError('需要完整且无重复的开源业务检查')
+        raise ValueError('Application checks are missing or duplicated')
     policy=[r for r in rows if r['state']=='policy_update']
     if len(policy)!=len(integrated) or {r['mode'] for r in policy}!=integrated:
-        raise ValueError('缺少集成方案的权限收紧检查')
+        raise ValueError('Missing a policy restriction check for a managed configuration')
     for row in policy:
         if not row.get('fresh_readback') or any(item['ts']<=row['denial_completed_at_ms'] for item in row['readback']):
-            raise ValueError('策略拒绝之后缺少新完成的 PLC 轮询读回')
+            raise ValueError('Missing a fresh PLC readback after policy denial')
         if {item['id']:item['value'] for item in row['readback']}!={'setpoint':113,'observed':226}:
-            raise ValueError('策略拒绝后的实际读回发生变化')
+            raise ValueError('PLC values changed after policy denial')
     if not all(r['passed'] for r in rows) or summary['passed']!=check_count or summary['checks']!=check_count:
-        raise ValueError('开源验收未全部通过，不能生成成功结论')
+        raise ValueError('The run failed an acceptance check or has an unexpected check count')
     for row in business:
         if row['observed']!={'setpoint':row['value'],'observed':row['value']*2}:
-            raise ValueError('PLC 运算读回不一致')
+            raise ValueError('The PLC readback differs from the expected computation')
         if row['mode']!='native' and row['gateway_writes']!=1:
-            raise ValueError('业务调用没有对应唯一网关写请求')
+            raise ValueError('The application call must correspond to exactly one gateway write')
     events=[json.loads(line) for line in (directory/'gateway-events.jsonl').read_text(encoding='utf8').splitlines()]
     for row in policy:
         matching=[event for event in events if event['operation_key']==row['readback_operation_key']]
         if len(matching)!=1 or not matching[0]['executed'] or matching[0]['envelope']['function']!='FC03' or bytes.fromhex(matching[0]['backend_response_hex'])[9:]!=struct.pack('>HH',113,226):
-            raise ValueError('策略拒绝后的读回缺少真实协议响应')
+            raise ValueError('Missing protocol response for the readback after policy denial')
     writes=[e for e in events if e['envelope']['function'] in {'FC06','FC16'}]
     if sum(e['executed'] for e in writes)!=success_count or sum(not e['executed'] for e in writes)!=len(integrated):
-        raise ValueError('原始网关事件与成功写入/拒绝计数不一致')
+        raise ValueError('Raw gateway events disagree with the write and denial counts')
     if len({e['operation_key'] for e in writes})!=success_count+len(integrated):
-        raise ValueError('原生请求的操作键被重复使用')
+        raise ValueError('A native request reused an operation key')
     successful={event['operation_key']:event for event in writes if event['executed']}
     for row in business:
         if row['mode']=='native':
             continue
         event=successful.get(row.get('operation_key'))
         if event is None or event['mode']!=row['mode']:
-            raise ValueError('业务检查与对应方案的真实操作键不匹配')
+            raise ValueError('The operation key does not match the application check for this configuration')
         payload=event['envelope']['payload']
         value=payload.get('value',payload.get('values'))
         if value not in (row['value'],[row['value']]) or payload['address']!=(1030 if row['state']=='register_change' else 1028):
-            raise ValueError('实际写入的寄存器或设定值与任务不一致')
+            raise ValueError('The written register or setpoint differs from the requested value')
     for event in writes:
         envelope=OperationEnvelope.from_dict(event['envelope'])
         if event['operation_key']!=envelope.operation_key() or event['request_hash']!=envelope.request_hash():
-            raise ValueError('操作键或请求哈希不一致')
+            raise ValueError('Operation key or request hash mismatch')
         if not event['executed']:
             continue
         receipt=ExecutionReceipt.from_dict(event['receipt'])
         if receipt.receipt_hash!=receipt.computed_receipt_hash():
-            raise ValueError('回执内容摘要不正确')
+            raise ValueError('Invalid receipt content digest')
         if not EthereumSigner.verify_bytes(receipt.contract_payload_hash(),receipt.signature,receipt.fep_address):
-            raise ValueError('FEP 回执签名不正确')
+            raise ValueError('Invalid FEP receipt signature')
         if sha256_hex(bytes.fromhex(event['backend_response_hex']))!=receipt.response_hash:
-            raise ValueError('原生响应与签名回执哈希不一致')
+            raise ValueError('The native response hash differs from the signed receipt')
     return summary
 
 
@@ -88,11 +88,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory')
     parser.add_argument('--write-paper',action='store_true')
-    parser.add_argument('--qbft-supplement',action='store_true',help='仅核验规则配置的真实链补充，不替代完整工作量对照')
+    parser.add_argument('--qbft-supplement',action='store_true',help='Verify the rules-only QBFT supplement separately from the full application comparison.')
     args=parser.parse_args()
     directory=ROOT/args.directory
     if args.qbft_supplement and args.write_paper:
-        parser.error('QBFT 补充不能替代完整 RQ1 论文宏')
+        parser.error('Generating the full RQ1 paper macros requires the complete comparison')
     summary=validate(directory,qbft_supplement=args.qbft_supplement)
     helpers=summary['additional_implementation_nonblank_lines']
     values={'OpenSourceChecks':51,'OpenSourceBusinessChecks':48,'OpenSourceIntegratedBusinessChecks':36,'OpenSourcePolicyChecks':3,

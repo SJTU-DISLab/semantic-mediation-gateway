@@ -1,4 +1,4 @@
-"""核验两种读形状的独立证据，生成新增宏；不改动已有结果宏。"""
+"""Verify both read sizes and export the backend comparison macros separately."""
 from __future__ import annotations
 
 import argparse
@@ -31,16 +31,16 @@ def validate(root):
     manifest = read(root / "checksums.json")["files"]
     expected_files = {row["path"] for row in manifest}
     actual_files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file() and path.name != "checksums.json"}
-    require(expected_files == actual_files, "证据文件集合与清单不一致")
+    require(expected_files == actual_files, "The evidence files differ from the manifest")
     for row in manifest:
         path = (root / row["path"]).resolve()
-        require(path.is_relative_to(root.resolve()) and digest(path) == row["sha256"], "证据校验失败: " + row["path"])
+        require(path.is_relative_to(root.resolve()) and digest(path) == row["sha256"], "Evidence checksum failed for " + row["path"])
     provenance, plan, summary = read(root / "provenance.json"), read(root / "plan.json"), read(root / "summary.json")
-    require(digest(root / "model.json") == provenance["model_sha256"], "模型校验失败")
-    require(digest(root / "plan.json") == provenance["plan_sha256"], "方案校验失败")
+    require(digest(root / "model.json") == provenance["model_sha256"], "Model checksum mismatch")
+    require(digest(root / "plan.json") == provenance["plan_sha256"], "Experiment plan checksum mismatch")
     for source in provenance["source_inventory"]:
-        require(digest(root / "sources" / source["path"]) == source["sha256"], "源文件快照校验失败")
-    require(provenance["ledger_mode"] == "spec", "当前报告器只核验本地预留规范实验")
+        require(digest(root / "sources" / source["path"]) == source["sha256"], "Source snapshot checksum mismatch")
+    require(provenance["ledger_mode"] == "spec", "This reporter supports only the local reservation specification")
     traces, rows = {}, []
     for backend in plan["backends"]:
         for mode in plan["recognizers"]:
@@ -49,23 +49,23 @@ def validate(root):
             arm = read(directory / "summary.json")
             events, workload = read(directory / "events.json"), read(directory / "workload.json")
             effects, checks = read(directory / "backend-events.json"), read(directory / "checks.json")
-            require(len(workload) == plan["cycles_per_arm"] * plan["requests_per_cycle"], "请求数不符合方案")
+            require(len(workload) == plan["cycles_per_arm"] * plan["requests_per_cycle"], "Request count differs from the plan")
             completed = sum(row["response_hex"] == row["expected_response_hex"] for row in workload)
-            require(completed == arm["business_passed"], "业务结果汇总不一致")
-            require(all(row["passed"] == (row["response_hex"] == row["expected_response_hex"]) for row in workload), "逐请求结果不一致")
-            require({row["name"] for row in checks} == set(plan["checks_per_arm"]), "缺少预定检查")
-            require(all(row["passed"] for row in checks) and arm["guard_passed"] == len(checks), "管理边界检查失败")
+            require(completed == arm["business_passed"], "Application outcome summary mismatch")
+            require(all(row["passed"] == (row["response_hex"] == row["expected_response_hex"]) for row in workload), "Per-request outcomes disagree with the response bytes")
+            require({row["name"] for row in checks} == set(plan["checks_per_arm"]), "Recorded checks differ from the plan")
+            require(all(row["passed"] for row in checks) and arm["guard_passed"] == len(checks), "A management boundary check failed or its count is incorrect")
             initial = events[:len(workload)]
-            require(len(initial) == len(workload), "缺少初始请求的执行记录")
+            require(len(initial) == len(workload), "Missing execution records for initial requests")
             traces[backend, mode] = [{"observation": event["observation"], "candidates": event["result"]["candidates"], "policy": event["policy"]} for event in initial]
-            require(traces[backend, mode] == arm["semantic_trace"], "语义轨迹汇总不一致")
+            require(traces[backend, mode] == arm["semantic_trace"], "Semantic trace summary mismatch")
             forwarded = [row["pdu_hex"] for row, event in zip(workload, initial, strict=True) if event["result"]["executed"]]
-            require(forwarded == [row["pdu_hex"] for row in effects], "服务端接收记录与准入决定不一致")
+            require(forwarded == [row["pdu_hex"] for row in effects], "Service records disagree with admission decisions")
             receipt_checks = 0
             for event in events:
                 envelope = OperationEnvelope.from_dict(event["envelope"])
                 observation = json.loads(json.dumps(asdict(ProtocolObservation.from_envelope(envelope))))
-                require(observation == event["observation"], "协议观测不一致")
+                require(observation == event["observation"], "Protocol observation mismatch")
                 result = event["result"]
                 if result.get("receipt"):
                     receipt = ExecutionReceipt.from_dict(result["receipt"])
@@ -74,23 +74,23 @@ def validate(root):
                             and receipt.request_hash == envelope.request_hash()
                             and receipt.response_hash == sha256_hex(bytes.fromhex(result["backend_response_hex"]))
                             and EthereumSigner.verify_bytes(receipt.contract_payload_hash(), receipt.signature, arm["execution_signer"]),
-                            "回执签名或请求绑定失败")
+                            "Invalid receipt signature or request binding")
                     if backend == "centralized":
                         require(receipt.chain_id == 0 and receipt.reservation_block == 0 and receipt.fence == 0,
-                                "集中式回执出现账本字段")
+                                "A centralized receipt contains nonzero ledger fields")
                     receipt_checks += 1
-            require(receipt_checks == arm["receipts"] == arm["verified_receipts"], "回执核验数量不一致")
+            require(receipt_checks == arm["receipts"] == arm["verified_receipts"], "Receipt verification count mismatch")
             abstained = sum(not event["result"]["candidates"] for event in initial)
-            require(completed + abstained == len(workload), "存在需要单独分析的错误或非空拒绝")
+            require(completed + abstained == len(workload), "Inspect the workload for errors or denials with a nonempty candidate set")
             rows.append({"backend": backend, "recognizer": mode, "completed": completed,
                          "abstained": abstained, "requests": len(workload), "guards": len(checks),
                          "receipt_checks": receipt_checks})
     paired = []
     for mode in plan["recognizers"]:
         left, right = traces["centralized", mode], traces["ledger", mode]
-        require(left == right, "管理后端之间的语义或策略决定不同")
+        require(left == right, "The two backends produced different candidate sets or policy decisions")
         paired.append({"recognizer": mode, "matched": len(left), "requests": len(left)})
-    require(paired == summary["semantic_pairs"], "语义匹配汇总不一致")
+    require(paired == summary["semantic_pairs"], "Summary of matched decisions differs from the traces")
     return {"read_quantity": plan.get("read_quantity", 1), "rows": rows, "paired": paired,
             "all_business_completed": all(row["completed"] == row["requests"] for row in rows)}
 
@@ -101,14 +101,14 @@ def main():
     parser.add_argument("--write-paper", action="store_true")
     args = parser.parse_args()
     validated = [validate(path.resolve()) for path in args.artifacts]
-    require([row["read_quantity"] for row in validated] == [1, 2], "须依次提供单寄存器和双寄存器证据")
-    require(validated[1]["all_business_completed"], "校准读形状的业务验收未全部通过")
+    require([row["read_quantity"] for row in validated] == [1, 2], "Supply the single-register run first and the two-register run second")
+    require(validated[1]["all_business_completed"], "Some requests with the calibrated read size did not complete")
     if args.write_paper:
         macros = {}
         for label, result in zip(("One", "Two"), validated, strict=True):
             for mode in ("rules", "learned"):
                 pair = [row for row in result["rows"] if row["recognizer"] == mode]
-                require(pair[0]["completed"] == pair[1]["completed"], "后端完成数不同")
+                require(pair[0]["completed"] == pair[1]["completed"], "The backends completed different numbers of requests")
                 macros[f"Reuse{label}{mode.title()}Completed"] = pair[0]["completed"]
             macros[f"Reuse{label}RequestsPerArm"] = result["rows"][0]["requests"]
             macros[f"Reuse{label}Matched"] = sum(row["matched"] for row in result["paired"])

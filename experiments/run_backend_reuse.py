@@ -1,4 +1,4 @@
-"""本地验证原生 Modbus 入口、冻结识别和策略在两类管理后端中的复用。"""
+"""Test the same native Modbus client, frozen recognizer, and policy with two local backends."""
 from __future__ import annotations
 
 import argparse
@@ -60,7 +60,7 @@ def load_frozen_model(path):
 
 
 class ModbusService:
-    """独立 TCP 测试服务，记录实际收到的 PDU、寄存器和值。"""
+    """Record the PDUs, registers, and values received by the independent TCP test service."""
     def __init__(self):
         self.registers = {}
         self.events = []

@@ -208,7 +208,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
             "median_ms": float(np.median(values)) if len(values) else None,
             "p95_ms": float(np.percentile(values, 95)) if len(values) else None,
             "p99_ms": float(np.percentile(values, 99)) if len(values) >= 10_000 else None,
-            # 包括停止发起新请求后，等待在途请求完成的时间。
+            # Include the time for outstanding requests to finish after submissions stop.
             "throughput_per_s": success / ((ended_utc_ns - started_utc_ns) / 1e9),
             "raw_file": raw.name,
         }

@@ -34,5 +34,5 @@ def test_rejects_changed_result_even_when_checksum_is_updated(tmp_path):
         if row["path"] == relative:
             row["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-    with pytest.raises(ValueError, match="业务结果汇总不一致"):
+    with pytest.raises(ValueError, match="Application outcome summary mismatch"):
         validate(target)

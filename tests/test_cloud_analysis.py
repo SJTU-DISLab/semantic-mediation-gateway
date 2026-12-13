@@ -339,7 +339,7 @@ def test_cloud_analysis_is_byte_deterministic(monkeypatch, tmp_path: Path):
     with (first / "performance-aggregate.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert len(rows) == 1 and rows[0]["p99_ms"] == ""
-    # 成功数含发起窗口结束后的完成操作，须按完整 360 秒归一化。
+    # Completions include the drain period, so normalize over all 360 seconds.
     assert float(rows[0]["throughput_per_s"]) == pytest.approx(10 / 360)
     with (first / "performance-phase-aggregate.csv").open(encoding="utf-8", newline="") as stream:
         phase_rows = list(csv.DictReader(stream))

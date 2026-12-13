@@ -52,7 +52,7 @@
     "The release retains processed measurements and original per-run evidence for the listed experiments. Deployment credentials, machine inventories, unrelated development runs and raw cloud performance streams are excluded.",
     "Local paths in python-wheel.log and web-build.log were replaced by <home> or <project>. The InvenTree acceptance manifest lists hashes for these public copies. No measurements or response digests were edited.",
     "The image and SDK identifiers in the latency results bind the original paired runs to the original InvenTree acceptance summary.",
-    "The FUXA manifests identify the validated sources. Apply the three files in source-overrides over the current source tree in a separate copy to recover those versions. Verification reads both trees without modifying either.",
+    "The FUXA manifests identify the validated sources. To recover those versions, copy the contents of source-overrides onto a separate copy of the working tree. The snapshots preserve the original scripts, including their messages, for checksum verification. Verification reads both trees without modifying either.",
     "The local workload generator hashes UTF-8 text with LF, while the original experiment also recorded the serialized file hash with CRLF. Both are checked.",
     "The repository uses the public npm registry with the locked package versions and integrity fields. Demo accounts are deterministic local test fixtures."
   ]

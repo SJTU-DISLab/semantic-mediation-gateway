@@ -293,7 +293,7 @@ def performance(
                         "median_ms": float(value["median_ms"]),
                         "p95_ms": float(value["p95_ms"]),
                         "p99_ms": value.get("p99_ms"),
-                        # 旧汇总使用固定发起窗口；按已记录的完整测量时长归一化。
+                        # Older summaries used the submission window. Normalize by the full recorded duration.
                         "throughput_per_s": success / elapsed_s,
                     }
                     block_rows.append(block_row)

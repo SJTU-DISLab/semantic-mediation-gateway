@@ -1,4 +1,4 @@
-"""从冻结的性能汇总绘制并发、吞吐和网络影响，不运行新实验。"""
+"""Plot concurrency, throughput, and network effects from the archived performance summary."""
 from __future__ import annotations
 
 import argparse

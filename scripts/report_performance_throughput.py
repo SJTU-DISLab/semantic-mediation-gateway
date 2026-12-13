@@ -1,4 +1,4 @@
-"""根据冻结测量块的起止时间生成论文吞吐结果，不覆盖原始证据。"""
+"""Compute throughput from the recorded start and end times of each archived block."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,7 @@ CONCURRENCY_NAMES = {1: "One", 8: "Eight", 32: "ThirtyTwo"}
 
 
 def elapsed_throughput(block: dict) -> tuple[float, float]:
-    """将窗口内发起且最终完成的请求除以包括排空在途请求的完整时长。"""
+    """Divide completions for requests submitted in the window by elapsed time including drain time."""
     elapsed = (int(block["ended_utc_ns"]) - int(block["started_utc_ns"])) / 1e9
     if elapsed <= 0 or int(block["success"]) < 0:
         raise ValueError("Invalid elapsed duration or success count")

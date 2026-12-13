@@ -1,4 +1,4 @@
-"""准备本地开源集成实验，固定源码/镜像版本；不调用云资源 API。"""
+"""Prepare the local FUXA and OpenPLC tests with pinned sources and images. No cloud APIs are used."""
 from __future__ import annotations
 import argparse
 import json
@@ -32,7 +32,7 @@ def main():
         if not directory.exists():
             command('git','clone','--depth','1','--branch',version['tag'],version['repository'],directory)
         if command('git','rev-parse','HEAD',cwd=directory)!=version['commit']:
-            raise RuntimeError('固定源码版本不匹配：'+name)
+            raise RuntimeError('Unexpected source revision for '+name)
     compiler=ROOT/'tmp/external/strucpp'
     if not (compiler/'dist/index.js').exists():
         npm='npm.cmd' if os.name=='nt' else 'npm'
@@ -51,9 +51,9 @@ def main():
         else:
             inspected=json.loads(command('docker','inspect',container))[0]
             if inspected['Config'].get('Labels',{}).get('intent-gateway.experiment')!='local-supplement':
-                raise RuntimeError('同名容器不属于本实验：'+container)
+                raise RuntimeError('An unrelated container already uses the name '+container)
             if inspected['Config']['Image']!=VERSIONS[name]['image']:
-                raise RuntimeError('容器镜像与固定版本不一致：'+container)
+                raise RuntimeError('The image differs from the pinned version for '+container)
             command('docker','start',container)
     command('docker','compose','-f','deploy/local/docker-compose.dependencies.yml','-f','deploy/local/docker-compose.qbft.yml','up','-d')
     session=requests.Session()
@@ -70,13 +70,13 @@ def main():
         installed=session.post('http://127.0.0.1:18811/api/plugins',json={'params':{**plugin,'version':'8.0.19'}},timeout=180)
         installed.raise_for_status()
     elif plugin['current']!='8.0.19':
-        raise RuntimeError('FUXA Modbus 插件版本不匹配')
+        raise RuntimeError('Unexpected FUXA Modbus plugin version')
     command('docker','cp','intent-local-fuxa:/usr/src/app/FUXA/server/runtime/devices/modbus/index.js',ROOT/'tmp/fuxa-image-modbus.js')
     native=(ROOT/'tmp/fuxa-image-modbus.js').read_text(encoding='utf8')
     if native!=(ROOT/'tmp/external/fuxa/server/runtime/devices/modbus/index.js').read_text(encoding='utf8'):
-        raise RuntimeError('FUXA 当前驱动不是固定的原始源码')
+        raise RuntimeError('The installed FUXA driver differs from the pinned upstream source')
     subprocess.run([sys.executable,'scripts/prepare_openplc_program.py'],cwd=ROOT,check=True)
-    print('本地依赖、固定版本和 PLC 程序已准备。实验私钥及账号仅位于 tmp/。')
+    print('Local dependencies, pinned versions, and the PLC program are ready. Test keys and credentials stay in tmp/.')
 
 
 if __name__=='__main__':

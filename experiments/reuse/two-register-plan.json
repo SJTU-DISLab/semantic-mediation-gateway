@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "purpose": "冻结模型在已有校准读形状上的后续配置复用验证；不重新训练、不调阈值、不覆盖首轮单寄存器弃权记录。",
-  "relationship_to_first_run": "在单寄存器读取发生弃权后固定本方案；与首轮分开报告，不作为预注册泛化结果。",
+  "purpose": "Test backend reuse with the frozen model on a read size present in calibration. Keep the model, thresholds, and original single-register abstention record unchanged.",
+  "relationship_to_first_run": "We fixed this follow-up plan after observing single-register abstentions. Report it separately. The follow-up cannot establish preregistered generalization.",
   "recognizers": ["rules", "learned"],
   "backends": ["centralized", "ledger"],
   "model": "artifacts/local_supplement/fuxa-openplc-verified-final-20261031/model.json",
-  "model_update": "不重新训练、校准或改动模型文件。",
+  "model_update": "Keep the original model file and calibration fixed.",
   "registers": [1028, 1029, 1030, 1031],
   "values": [29, 71, 113],
   "functions": [6, 16],
@@ -13,8 +13,8 @@
   "cycles_per_arm": 12,
   "requests_per_cycle": 2,
   "checks_per_arm": ["policy_denial", "unsupported_function", "same_envelope_recovery", "same_key_payload_conflict", "identity_conflict"],
-  "ledger_modes": {"spec": "本地可执行预留规范；不具有实链共识及多机故障保证"},
-  "storage": "每组独立文件型 SQLite，FULL 同步；集中式路径没有预留客户端或账本调用",
-  "transport": "原生 Modbus/TCP -> 可信 agent -> mTLS 入口 -> 管理后端 -> Modbus/TCP 测试服务",
-  "scope": "同一主机、受控协议服务；验证同一已校准请求域中的后端复用及业务响应"
+  "ledger_modes": {"spec": "Local executable reservation specification. Consensus and multi-host failover are outside this setting."},
+  "storage": "Each configuration uses a separate SQLite file with FULL synchronization. The centralized path uses no reservation client and makes no ledger calls.",
+  "transport": "Native Modbus/TCP -> trusted agent -> mTLS ingress -> management backend -> Modbus/TCP test service",
+  "scope": "Use a controlled service on one host to check backend reuse and application responses within the calibrated request domain."
 }

@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "purpose": "验证相同原生入口、冻结识别器和候选集策略在集中式管理与账本准入流程中的复用；不测跨域泛化、开发工时或后端性能优劣。",
+  "purpose": "Test whether a native client, frozen recognizer, and candidate-set policy can be reused with centralized and ledger-based admission. The comparison covers reuse only. It does not measure cross-domain generalization, development effort, or performance.",
   "recognizers": ["rules", "learned"],
   "backends": ["centralized", "ledger"],
   "model": "artifacts/local_supplement/fuxa-openplc-verified-final-20261031/model.json",
-  "model_update": "不重新训练、校准或按本次结果选择模型；直接复用已冻结的 FUXA 协议模型。",
+  "model_update": "Reuse the frozen FUXA model without retraining, recalibration, or model selection based on these results.",
   "registers": [1028, 1029, 1030, 1031],
   "values": [29, 71, 113],
   "functions": [6, 16],
   "cycles_per_arm": 12,
   "requests_per_cycle": 2,
   "checks_per_arm": ["policy_denial", "unsupported_function", "same_envelope_recovery", "same_key_payload_conflict", "identity_conflict"],
-  "ledger_modes": {"spec": "本地可执行预留规范；不具有实链共识及多机故障保证", "qbft": "本机四验证者 QBFT，四 RPC / 三节点最终性核验"},
-  "storage": "每组独立文件型 SQLite，FULL 同步；集中式路径没有预留客户端或账本调用",
-  "transport": "原生 Modbus/TCP -> 可信 agent -> mTLS 入口 -> 管理后端 -> Modbus/TCP 测试服务",
-  "scope": "同一主机、受控协议服务；测试配置复用，不等同于生产 PLC 迁移或不同工厂泛化"
+  "ledger_modes": {"spec": "Local executable reservation specification. Consensus and multi-host failover are outside this setting.", "qbft": "Local four-validator QBFT with four RPC endpoints and three matching observations for finality."},
+  "storage": "Each configuration uses a separate SQLite file with FULL synchronization. The centralized path uses no reservation client and makes no ledger calls.",
+  "transport": "Native Modbus/TCP -> trusted agent -> mTLS ingress -> management backend -> Modbus/TCP test service",
+  "scope": "Use a controlled service on one host to test configuration reuse. Production PLC migration and transfer across sites are outside the scope."
 }

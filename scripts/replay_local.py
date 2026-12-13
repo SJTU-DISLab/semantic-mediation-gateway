@@ -1,4 +1,4 @@
-"""在新目录中重新生成 RQ2、RQ3 本地拒绝用例及表 7 的两种请求形状。"""
+"""Replay RQ2, the local RQ3 rejections, and both Table 7 read sizes in a new directory."""
 from __future__ import annotations
 
 import asyncio

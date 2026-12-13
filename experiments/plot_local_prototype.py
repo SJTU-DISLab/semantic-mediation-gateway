@@ -27,7 +27,7 @@ def _save(fig: plt.Figure, directory: Path, stem: str, *, tight: bool = True) ->
 
 
 def results_figure(summary: dict, directory: Path) -> None:
-    """只展示识别决策的正确、错误与弃权，避免混合不同实验口径。"""
+    """Plot correct, incorrect, and abstaining decisions for the recognition experiment."""
     with plt.rc_context({
         "font.family": "DejaVu Sans", "font.size": 11,
         "axes.titlesize": 11, "axes.labelsize": 10, "pdf.fonttype": 42,
@@ -97,9 +97,9 @@ def _draw_results_figure(summary: dict, directory: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render the recognition results in Figure 4.")
     parser.add_argument("--summary", default="artifacts/local_prototype/results/benchmark_summary.json")
-    parser.add_argument("--figures-dir", help="图件输出目录；--publish 默认直接写入论文目录")
-    parser.add_argument("--results-only", action="store_true", help="只从冻结汇总重绘 Figure 4，不重新运行实验")
-    parser.add_argument("--publish", action="store_true", help="将 Figure 4 发布到论文目录，保留冻结实验文件与校验清单")
+    parser.add_argument("--figures-dir", help="Directory for figures. With --publish the default is the manuscript figure directory.")
+    parser.add_argument("--results-only", action="store_true", help="Regenerate Figure 4 from the archived summary without rerunning the experiment.")
+    parser.add_argument("--publish", action="store_true", help="Write Figure 4 to the manuscript directory and preserve archived results and checksums.")
     args = parser.parse_args()
     directory = Path(args.figures_dir) if args.figures_dir else ROOT / (
         "paper/figures" if args.publish else "artifacts/local_prototype/figures"

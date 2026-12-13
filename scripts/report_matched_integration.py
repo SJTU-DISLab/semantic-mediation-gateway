@@ -1,4 +1,4 @@
-"""核验配对实验的完整性，从原始记录重算统计并导出论文表格。"""
+"""Check paired runs, recompute statistics from raw records, and export the paper table."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -16,33 +16,33 @@ def validate(directory):
     plan, status, blocks = read('plan.json'), read('status.json'), read('blocks.json')
     rows = [json.loads(line) for line in (directory/'requests.jsonl').read_text(encoding='utf8').splitlines()]
     if not status.get('complete') or not all(r['success'] for r in rows):
-        raise ValueError('测量未完整成功')
+        raise ValueError('The run did not complete successfully')
     expected = {(mode, c, b) for mode in ('sdk','rules') for c in map(int, plan['concurrency'].split(',')) for b in range(plan['blocks'])}
     actual = {(b['mode'], b['concurrency'], b['block']) for b in blocks}
     if len(blocks) != len(expected) or actual != expected or not all(b['backend_readback_passed'] for b in blocks):
-        raise ValueError('配对块缺失、重复或读回未通过')
+        raise ValueError('A paired block is missing, duplicated, or failed readback')
     if len({r['operation_key'] for r in rows}) != len(rows):
-        raise ValueError('请求操作键重复')
+        raise ValueError('Duplicate operation key')
     measured = [r for r in rows if not r['warmup']]
     if len(measured) != sum(block['requests'] for block in blocks):
-        raise ValueError('存在未归入测量块的请求')
+        raise ValueError('Some requests do not belong to a measurement block')
     if status['measured_requests'] != len(measured) or status['successful_measured_requests'] != len(measured):
-        raise ValueError('请求计数不一致')
+        raise ValueError('Inconsistent request counts')
     for block in blocks:
         selected = [r for r in measured if (r['mode'], r['concurrency'], r['block']) == (block['mode'], block['concurrency'], block['block'])]
         if len(selected) != block['requests'] or not selected or block['elapsed_s'] <= 0:
-            raise ValueError('块记录与请求记录不一致')
+            raise ValueError('Block records disagree with the request records')
         if not plan['seconds']:
             expected_count = max(1, plan['requests']//block['concurrency'])*block['concurrency'] if plan['requests'] else block['concurrency']
             if len(selected) != expected_count:
-                raise ValueError('固定批次请求数量不正确')
+                raise ValueError('Unexpected request count in a fixed-size batch')
     if not plan.get('endpoints'):
         for name in ('plc-status-start.json','plc-status-end.json'):
             if read(name)['status'] != 'STATUS:RUNNING':
-                raise ValueError('本地 PLC 状态检查未通过')
+                raise ValueError('The local PLC state check failed')
     summary = summarize(rows, blocks, plan['seed'])
     if summary != read('summary.json'):
-        raise ValueError('统计重算与已保存汇总不一致')
+        raise ValueError('Recomputed statistics differ from the saved summary')
     manifest = {'measured_requests':len(measured), 'blocks':len(blocks),
         'sha256':{p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in sorted(directory.rglob('*')) if p.is_file() and p.name != 'manifest.json'},
@@ -56,14 +56,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+')
     parser.add_argument('--write-paper', action='store_true')
-    parser.add_argument('--memory-only', action='store_true', help='仅发布已完整验证的内存配对，不填入进行中的 QBFT 结果')
+    parser.add_argument('--memory-only', action='store_true', help='Report only the validated in-memory pairs and omit unfinished QBFT results.')
     args = parser.parse_args()
     validated = [validate(ROOT/d) for d in args.directories]
     if args.write_paper:
         by_chain = {plan['chain']:(plan, result, status) for plan, result, status in validated}
         chains=('memory',) if args.memory_only else ('memory','qbft')
         if set(by_chain) != set(chains) or len(validated) != len(chains):
-            raise ValueError('论文表需要所选择路径的完整对照')
+            raise ValueError('The paper table requires a complete comparison for the selected paths')
         lines = ['% Generated from independently validated paired local runs.']
         for chain, (_, _, status) in by_chain.items():
             prefix = 'MatchedMemory' if chain == 'memory' else 'MatchedQbft'
@@ -72,7 +72,7 @@ def main():
         for chain in chains:
             plan, summary, _ = by_chain[chain]
             if plan['blocks'] != 10 or plan['endpoints'] or plan['seconds'] or {cell['concurrency'] for cell in summary}!={1,8,32}:
-                raise ValueError('论文表要求本地十块有限批次实验')
+                raise ValueError('The paper table requires the local ten-block finite-batch experiment')
             prefix='MatchedMemory' if chain=='memory' else 'MatchedQbft'
             recognition=[cell['modes']['rules']['component_median_ms']['recognition'] for cell in summary]
             for suffix,value in (('RuleRecognitionMin',min(recognition)),('RuleRecognitionMax',max(recognition))):
